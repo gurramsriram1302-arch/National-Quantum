@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createRegistration, getRegistrationByEmail } from "@/lib/db";
+import { createRegistration } from "@/lib/db";
 import { RegistrationInput, ParticipantCategory } from "@/lib/types";
 
 const VALID_CATEGORIES: ParticipantCategory[] = [
@@ -94,19 +94,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Check duplicate
-    const existing = getRegistrationByEmail(email.trim());
-    if (existing) {
-      return NextResponse.json(
-        {
-          error: `This email (${email}) is already registered with Registration ID: ${existing.registrationId}. Please contact the organising committee if you require modifications.`,
-          alreadyRegistered: true,
-          registrationId: existing.registrationId
-        },
-        { status: 409 }
-      );
-    }
-
     const inputData: RegistrationInput = {
       fullName: fullName.trim(),
       email: email.trim().toLowerCase(),
@@ -119,7 +106,18 @@ export async function POST(req: NextRequest) {
       areasOfInterest: typeof areasOfInterest === "string" ? areasOfInterest.trim() : ""
     };
 
-    const result = createRegistration(inputData);
+    const result = await createRegistration(inputData);
+
+    if (result.alreadyRegistered) {
+      return NextResponse.json(
+        {
+          error: result.error,
+          alreadyRegistered: true,
+          registrationId: result.existingRegistrationId
+        },
+        { status: 409 }
+      );
+    }
 
     if (!result.success || !result.registration) {
       return NextResponse.json(
@@ -128,10 +126,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const whatsappGroupUrl =
+      process.env.NEXT_PUBLIC_WHATSAPP_GROUP_URL?.trim() ||
+      process.env.WHATSAPP_GROUP_URL?.trim() ||
+      "";
+
     return NextResponse.json(
       {
         message: "Registration successful! Welcome to the National Symposium on Quantum Computing 2026.",
-        registration: result.registration
+        registration: result.registration,
+        whatsappGroupUrl
       },
       { status: 201 }
     );

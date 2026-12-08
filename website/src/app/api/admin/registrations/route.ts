@@ -1,60 +1,56 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getRegistrations, updateRegistrationStatus, deleteRegistration, getAdminStats } from "@/lib/db";
+import { checkAdminAuth } from "@/lib/auth";
 import { RegistrationStatus } from "@/lib/types";
-
-function checkAdminAuth(req: NextRequest): boolean {
-  const cookie = req.cookies.get("nsqc_admin_auth");
-  const authHeader = req.headers.get("authorization");
-  const expectedKey = process.env.ADMIN_PASSWORD || "quantum2026admin";
-
-  if (cookie?.value === "authenticated_session_token_2026") return true;
-  if (authHeader && authHeader === `Bearer ${expectedKey}`) return true;
-  return false;
-}
 
 export async function GET(req: NextRequest) {
   if (!checkAdminAuth(req)) {
     return NextResponse.json({ error: "Unauthorized access" }, { status: 401 });
   }
 
-  const { searchParams } = new URL(req.url);
-  const search = searchParams.get("search")?.toLowerCase() || "";
-  const category = searchParams.get("category") || "";
-  const status = searchParams.get("status") || "";
-  const statsOnly = searchParams.get("stats") === "true";
+  try {
+    const { searchParams } = new URL(req.url);
+    const search = searchParams.get("search")?.toLowerCase() || "";
+    const category = searchParams.get("category") || "";
+    const status = searchParams.get("status") || "";
+    const statsOnly = searchParams.get("stats") === "true";
 
-  if (statsOnly) {
-    return NextResponse.json(getAdminStats());
+    if (statsOnly) {
+      return NextResponse.json(await getAdminStats());
+    }
+
+    let registrations = await getRegistrations();
+
+    if (search) {
+      registrations = registrations.filter(
+        (r) =>
+          r.fullName.toLowerCase().includes(search) ||
+          r.email.toLowerCase().includes(search) ||
+          r.institution.toLowerCase().includes(search) ||
+          r.registrationId.toLowerCase().includes(search) ||
+          r.cityState.toLowerCase().includes(search)
+      );
+    }
+
+    if (category && category !== "All") {
+      registrations = registrations.filter((r) => r.category === category);
+    }
+
+    if (status && status !== "All") {
+      registrations = registrations.filter((r) => r.status === status);
+    }
+
+    const stats = await getAdminStats();
+
+    return NextResponse.json({
+      registrations,
+      stats,
+      totalFiltered: registrations.length
+    });
+  } catch (err) {
+    console.error("Failed to load registrations:", err);
+    return NextResponse.json({ error: "Failed to load registrations" }, { status: 500 });
   }
-
-  let registrations = getRegistrations();
-
-  if (search) {
-    registrations = registrations.filter(
-      (r) =>
-        r.fullName.toLowerCase().includes(search) ||
-        r.email.toLowerCase().includes(search) ||
-        r.institution.toLowerCase().includes(search) ||
-        r.registrationId.toLowerCase().includes(search) ||
-        r.cityState.toLowerCase().includes(search)
-    );
-  }
-
-  if (category && category !== "All") {
-    registrations = registrations.filter((r) => r.category === category);
-  }
-
-  if (status && status !== "All") {
-    registrations = registrations.filter((r) => r.status === status);
-  }
-
-  const stats = getAdminStats();
-
-  return NextResponse.json({
-    registrations,
-    stats,
-    totalFiltered: registrations.length
-  });
 }
 
 export async function PATCH(req: NextRequest) {
@@ -70,7 +66,7 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: "Missing id or status" }, { status: 400 });
     }
 
-    const updated = updateRegistrationStatus(id, status as RegistrationStatus);
+    const updated = await updateRegistrationStatus(id, status as RegistrationStatus);
     if (!updated) {
       return NextResponse.json({ error: "Registration not found" }, { status: 404 });
     }
@@ -95,7 +91,7 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: "Missing registration id" }, { status: 400 });
     }
 
-    const deleted = deleteRegistration(id);
+    const deleted = await deleteRegistration(id);
     if (!deleted) {
       return NextResponse.json({ error: "Registration not found" }, { status: 404 });
     }

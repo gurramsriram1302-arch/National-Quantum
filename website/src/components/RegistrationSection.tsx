@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   UserPlus,
   Calendar,
@@ -17,7 +17,6 @@ import {
   Compass,
   Crosshair,
   AlertCircle,
-  CheckCircle2,
   Loader2,
 } from "lucide-react";
 import { ParticipantCategory, Registration } from "@/lib/types";
@@ -62,6 +61,29 @@ export default function RegistrationSection() {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [registeredItem, setRegisteredItem] = useState<Registration | null>(null);
+  const [whatsappUrl, setWhatsappUrl] = useState<string | undefined>(undefined);
+
+  // Restore confirmation modal if user navigates back after WhatsApp redirect
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        const saved = sessionStorage.getItem("nsqc_last_registration");
+        if (saved) {
+          const parsed = JSON.parse(saved) as {
+            registration?: Registration;
+            whatsappGroupUrl?: string;
+          };
+          if (parsed?.registration) {
+            setRegisteredItem(parsed.registration);
+            setWhatsappUrl(parsed.whatsappGroupUrl);
+          }
+        }
+      } catch {
+        // ignore storage failures
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -125,6 +147,18 @@ export default function RegistrationSection() {
       }
 
       setRegisteredItem(data.registration);
+      setWhatsappUrl(data.whatsappGroupUrl);
+      try {
+        sessionStorage.setItem(
+          "nsqc_last_registration",
+          JSON.stringify({
+            registration: data.registration,
+            whatsappGroupUrl: data.whatsappGroupUrl
+          })
+        );
+      } catch {
+        // ignore storage failures
+      }
       // Reset form
       setFormData({
         fullName: "",
@@ -484,7 +518,15 @@ export default function RegistrationSection() {
       {registeredItem && (
         <RegistrationSuccessModal
           registration={registeredItem}
-          onClose={() => setRegisteredItem(null)}
+          whatsappGroupUrl={whatsappUrl}
+          onClose={() => {
+            setRegisteredItem(null);
+            try {
+              sessionStorage.removeItem("nsqc_last_registration");
+            } catch {
+              // ignore
+            }
+          }}
         />
       )}
     </section>

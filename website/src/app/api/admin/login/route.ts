@@ -1,11 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
+import {
+  ADMIN_COOKIE_NAME,
+  getAdminSessionToken,
+  getExpectedAdminPassword
+} from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const { password } = body;
 
-    const expectedPassword = process.env.ADMIN_PASSWORD || "quantum2026admin";
+    const expectedPassword = getExpectedAdminPassword();
 
     if (!password || password !== expectedPassword) {
       return NextResponse.json(
@@ -20,10 +25,11 @@ export async function POST(req: NextRequest) {
     });
 
     // Set secure HTTP-only cookie
-    response.cookies.set("nsqc_admin_auth", "authenticated_session_token_2026", {
+    response.cookies.set(ADMIN_COOKIE_NAME, getAdminSessionToken(), {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
+      path: "/",
       maxAge: 60 * 60 * 24 // 24 hours
     });
 
@@ -36,6 +42,6 @@ export async function POST(req: NextRequest) {
 
 export async function DELETE() {
   const response = NextResponse.json({ success: true, message: "Logged out" });
-  response.cookies.delete("nsqc_admin_auth");
+  response.cookies.delete(ADMIN_COOKIE_NAME);
   return response;
 }

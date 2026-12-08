@@ -1,176 +1,174 @@
 import fs from "fs";
 import path from "path";
-import { Registration, RegistrationInput, AdminStats, ParticipantCategory, RegistrationStatus, Announcement } from "./types";
+import {
+  Registration,
+  RegistrationInput,
+  AdminStats,
+  ParticipantCategory,
+  RegistrationStatus,
+  Announcement
+} from "./types";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const REGISTRATIONS_FILE = path.join(DATA_DIR, "registrations.json");
 const ANNOUNCEMENTS_FILE = path.join(DATA_DIR, "announcements.json");
 
-// Ensure data folder and files exist
-function ensureDataFiles() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+const DEFAULT_ANNOUNCEMENTS: Announcement[] = [
+  {
+    id: "ann-1",
+    title: "Important Update",
+    message:
+      "The symposium dates have been updated to 28–29 December 2026. Registration is open with free participant entry.",
+    type: "info",
+    isActive: true,
+    createdAt: "2026-11-15T00:00:00Z"
+  }
+];
+
+function getGoogleSheetsWebhookUrl(): string | null {
+  const url = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim();
+  if (!url || url.includes("YOUR_SCRIPT_ID")) return null;
+  if (!/^https?:\/\//i.test(url)) return null;
+  return url;
+}
+
+export function isGoogleSheetsEnabled(): boolean {
+  return getGoogleSheetsWebhookUrl() !== null;
+}
+
+interface SheetsResponse<T = Record<string, unknown>> {
+  success?: boolean;
+  error?: string;
+  alreadyRegistered?: boolean;
+  existingRegistrationId?: string;
+  registration?: Registration;
+  registrations?: Registration[];
+  data?: T;
+}
+
+async function callGoogleSheets(payload: Record<string, unknown>): Promise<SheetsResponse> {
+  const webhookUrl = getGoogleSheetsWebhookUrl();
+  if (!webhookUrl) {
+    throw new Error("GOOGLE_SHEETS_WEBHOOK_URL is not configured.");
   }
 
-  if (!fs.existsSync(REGISTRATIONS_FILE)) {
-    // Seed with realistic demo sample data to showcase the dashboard immediately
-    const sampleRegistrations: Registration[] = [
-      {
-        id: "reg-demo-1",
-        registrationId: "NSQC-2026-1082",
-        fullName: "Dr. Arvind Radhakrishnan",
-        email: "arvind.r@iitb.ac.in",
-        mobileNumber: "+91 98451 22341",
-        institution: "IIT Bombay",
-        department: "Department of Physics & Quantum Computing Lab",
-        designation: "Associate Professor",
-        category: "Faculty Members",
-        cityState: "Mumbai, Maharashtra",
-        areasOfInterest: "Quantum Error Correction, Surface Codes, Neutral Atom Qubits",
-        status: "Confirmed",
-        createdAt: "2026-11-10T10:15:00Z"
-      },
-      {
-        id: "reg-demo-2",
-        registrationId: "NSQC-2026-1490",
-        fullName: "Sanyukta Sharma",
-        email: "sanyukta.sharma@research.tifr.res.in",
-        mobileNumber: "+91 97120 54321",
-        institution: "Tata Institute of Fundamental Research (TIFR)",
-        department: "School of Technology and Computer Science",
-        designation: "Research Scholar",
-        category: "Research Scholars",
-        cityState: "Mumbai, Maharashtra",
-        areasOfInterest: "Quantum Algorithms, Variational Quantum Eigensolvers (VQE)",
-        status: "Confirmed",
-        createdAt: "2026-11-11T14:30:00Z"
-      },
-      {
-        id: "reg-demo-3",
-        registrationId: "NSQC-2026-2104",
-        fullName: "Karthik Raja M",
-        email: "karthik.raja@vignan.ac.in",
-        mobileNumber: "+91 94432 87654",
-        institution: "Vignan's Foundation for Science, Technology & Research",
-        department: "Computer Science & Engineering",
-        designation: "Student (B.Tech)",
-        category: "Students",
-        cityState: "Guntur, Andhra Pradesh",
-        areasOfInterest: "Quantum Machine Learning, Qiskit, Quantum Circuits",
-        status: "Confirmed",
-        createdAt: "2026-11-12T09:40:00Z"
-      },
-      {
-        id: "reg-demo-4",
-        registrationId: "NSQC-2026-2850",
-        fullName: "Vikramaditya Sengupta",
-        email: "vikram.sengupta@ibm.quantum.com",
-        mobileNumber: "+91 99801 34567",
-        institution: "IBM Quantum Systems",
-        department: "Quantum System Architecture",
-        designation: "Senior Quantum Systems Engineer",
-        category: "Industry Professionals",
-        cityState: "Bengaluru, Karnataka",
-        areasOfInterest: "Superconducting Qubits, Cryogenic Control, Transmons",
-        status: "Confirmed",
-        createdAt: "2026-11-13T16:20:00Z"
-      },
-      {
-        id: "reg-demo-5",
-        registrationId: "NSQC-2026-3391",
-        fullName: "Pooja Hegde",
-        email: "pooja.hegde@iisc.ac.in",
-        mobileNumber: "+91 98234 11223",
-        institution: "Indian Institute of Science (IISc)",
-        department: "Centre for Quantum Information",
-        designation: "PhD Candidate",
-        category: "Research Scholars",
-        cityState: "Bengaluru, Karnataka",
-        areasOfInterest: "Quantum Key Distribution (QKD), Entanglement Routing",
-        status: "Confirmed",
-        createdAt: "2026-11-14T11:05:00Z"
-      }
-    ];
-    fs.writeFileSync(REGISTRATIONS_FILE, JSON.stringify(sampleRegistrations, null, 2), "utf-8");
-  }
+  const secret = process.env.GOOGLE_SHEETS_SECRET?.trim();
+  const body = secret ? { ...payload, secret } : payload;
 
-  if (!fs.existsSync(ANNOUNCEMENTS_FILE)) {
-    const defaultAnnouncements: Announcement[] = [
-      {
-        id: "ann-1",
-        title: "Important Update",
-        message: "The symposium dates have been updated to 28–29 December 2026. Registration is open with free participant entry.",
-        type: "info",
-        isActive: true,
-        createdAt: "2026-11-15T00:00:00Z"
-      }
-    ];
-    fs.writeFileSync(ANNOUNCEMENTS_FILE, JSON.stringify(defaultAnnouncements, null, 2), "utf-8");
+  const res = await fetch(webhookUrl, {
+    method: "POST",
+    headers: {
+      // text/plain avoids CORS/preflight quirks while Apps Script parses e.postData.contents as JSON
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify(body),
+    redirect: "follow",
+    cache: "no-store"
+  });
+
+  const text = await res.text();
+  try {
+    return JSON.parse(text) as SheetsResponse;
+  } catch {
+    throw new Error(
+      `Unexpected response from Google Sheets webhook (HTTP ${res.status}): ${text.slice(0, 160)}`
+    );
   }
 }
 
-// Read registrations
-export function getRegistrations(): Registration[] {
-  ensureDataFiles();
+// Ensure local JSON fallback folder and files exist
+function ensureDataFiles(): boolean {
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+
+    if (!fs.existsSync(REGISTRATIONS_FILE)) {
+      fs.writeFileSync(REGISTRATIONS_FILE, JSON.stringify([], null, 2), "utf-8");
+    }
+
+    if (!fs.existsSync(ANNOUNCEMENTS_FILE)) {
+      fs.writeFileSync(ANNOUNCEMENTS_FILE, JSON.stringify(DEFAULT_ANNOUNCEMENTS, null, 2), "utf-8");
+    }
+    return true;
+  } catch (error) {
+    console.error("Local data directory is not writable:", error);
+    return false;
+  }
+}
+
+function readLocalRegistrations(): Registration[] {
+  if (!ensureDataFiles()) return [];
   try {
     const data = fs.readFileSync(REGISTRATIONS_FILE, "utf-8");
     return JSON.parse(data) as Registration[];
   } catch (error) {
-    console.error("Error reading registrations:", error);
+    console.error("Error reading local registrations:", error);
     return [];
   }
 }
 
-// Find registration by email (case-insensitive)
-export function getRegistrationByEmail(email: string): Registration | undefined {
-  const registrations = getRegistrations();
-  const normalized = email.trim().toLowerCase();
-  return registrations.find((r) => r.email.trim().toLowerCase() === normalized);
-}
-
-// Find registration by registrationId (case-insensitive)
-export function getRegistrationById(regId: string): Registration | undefined {
-  const registrations = getRegistrations();
-  const normalized = regId.trim().toUpperCase();
-  return registrations.find((r) => r.registrationId.trim().toUpperCase() === normalized || r.id === regId);
-}
-
-// Generate unique sequential or randomized registration ID: NSQC-2026-XXXX
-export function generateRegistrationId(): string {
-  const registrations = getRegistrations();
-  const existingIds = new Set(registrations.map((r) => r.registrationId));
-
-  let attempts = 0;
-  while (attempts < 100) {
-    // 4-digit code between 1000 and 9999
+function generateCandidateRegistrationId(existingIds: Set<string>): string {
+  for (let attempts = 0; attempts < 100; attempts++) {
     const code = Math.floor(1000 + Math.random() * 9000);
     const candidate = `NSQC-2026-${code}`;
     if (!existingIds.has(candidate)) {
       return candidate;
     }
-    attempts++;
   }
   return `NSQC-2026-${Date.now().toString().slice(-4)}`;
 }
 
-// Create new registration
-export function createRegistration(input: RegistrationInput): { success: boolean; registration?: Registration; error?: string } {
-  ensureDataFiles();
-  const registrations = getRegistrations();
-
-  // Check duplicate email
-  const existing = getRegistrationByEmail(input.email);
-  if (existing) {
-    return {
-      success: false,
-      error: `An entry with email "${input.email}" is already registered with ID: ${existing.registrationId}. Please contact the organising team if you need to update your details.`
-    };
+/**
+ * Fetches all registrations (from Google Sheets when configured, or local JSON fallback).
+ */
+export async function getRegistrations(): Promise<Registration[]> {
+  if (isGoogleSheetsEnabled()) {
+    const res = await callGoogleSheets({ action: "list" });
+    if (!res.success) {
+      throw new Error(res.error || "Failed to fetch registrations from Google Sheets.");
+    }
+    return res.registrations || [];
   }
 
-  const registrationId = generateRegistrationId();
-  const newReg: Registration = {
-    id: `reg-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
-    registrationId,
+  return readLocalRegistrations();
+}
+
+/**
+ * Finds a registration by email (case-insensitive).
+ */
+export async function getRegistrationByEmail(email: string): Promise<Registration | undefined> {
+  const registrations = await getRegistrations();
+  const normalized = email.trim().toLowerCase();
+  return registrations.find((r) => r.email.trim().toLowerCase() === normalized);
+}
+
+/**
+ * Finds a registration by registrationId or internal id.
+ */
+export async function getRegistrationById(regId: string): Promise<Registration | undefined> {
+  const registrations = await getRegistrations();
+  const normalized = regId.trim().toUpperCase();
+  return registrations.find(
+    (r) => r.registrationId.trim().toUpperCase() === normalized || r.id === regId
+  );
+}
+
+export interface CreateRegistrationResult {
+  success: boolean;
+  registration?: Registration;
+  alreadyRegistered?: boolean;
+  existingRegistrationId?: string;
+  error?: string;
+}
+
+/**
+ * Creates a new registration with duplicate-email protection.
+ */
+export async function createRegistration(
+  input: RegistrationInput
+): Promise<CreateRegistrationResult> {
+  const normalizedInput: RegistrationInput = {
     fullName: input.fullName.trim(),
     email: input.email.trim().toLowerCase(),
     mobileNumber: input.mobileNumber.trim(),
@@ -179,7 +177,63 @@ export function createRegistration(input: RegistrationInput): { success: boolean
     designation: input.designation.trim(),
     category: input.category,
     cityState: input.cityState.trim(),
-    areasOfInterest: input.areasOfInterest?.trim() || "",
+    areasOfInterest: input.areasOfInterest?.trim() || ""
+  };
+
+  if (isGoogleSheetsEnabled()) {
+    const res = await callGoogleSheets({
+      action: "create",
+      registration: normalizedInput
+    });
+
+    if (res.alreadyRegistered) {
+      return {
+        success: false,
+        alreadyRegistered: true,
+        existingRegistrationId: res.existingRegistrationId,
+        error:
+          res.error ||
+          `This email (${normalizedInput.email}) is already registered with Registration ID: ${res.existingRegistrationId || "existing"}.`
+      };
+    }
+
+    if (!res.success || !res.registration) {
+      return {
+        success: false,
+        error: res.error || "Failed to save registration to Google Sheets."
+      };
+    }
+
+    return { success: true, registration: res.registration };
+  }
+
+  // Local JSON fallback
+  if (!ensureDataFiles()) {
+    return {
+      success: false,
+      error:
+        "Storage is not writable and GOOGLE_SHEETS_WEBHOOK_URL is not configured. Please configure Google Sheets."
+    };
+  }
+
+  const registrations = readLocalRegistrations();
+  const existing = registrations.find(
+    (r) => r.email.trim().toLowerCase() === normalizedInput.email
+  );
+  if (existing) {
+    return {
+      success: false,
+      alreadyRegistered: true,
+      existingRegistrationId: existing.registrationId,
+      error: `This email (${normalizedInput.email}) is already registered with Registration ID: ${existing.registrationId}. Please contact the organising committee if you require modifications.`
+    };
+  }
+
+  const existingIds = new Set(registrations.map((r) => r.registrationId));
+  const newReg: Registration = {
+    id: `reg-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
+    registrationId: generateCandidateRegistrationId(existingIds),
+    ...normalizedInput,
     status: "Confirmed",
     createdAt: new Date().toISOString()
   };
@@ -190,10 +244,24 @@ export function createRegistration(input: RegistrationInput): { success: boolean
   return { success: true, registration: newReg };
 }
 
-// Update registration status
-export function updateRegistrationStatus(idOrRegId: string, status: RegistrationStatus): boolean {
-  ensureDataFiles();
-  const registrations = getRegistrations();
+/**
+ * Updates a registration's status.
+ */
+export async function updateRegistrationStatus(
+  idOrRegId: string,
+  status: RegistrationStatus
+): Promise<boolean> {
+  if (isGoogleSheetsEnabled()) {
+    const res = await callGoogleSheets({
+      action: "updateStatus",
+      idOrRegId,
+      status
+    });
+    return Boolean(res.success);
+  }
+
+  if (!ensureDataFiles()) return false;
+  const registrations = readLocalRegistrations();
   const index = registrations.findIndex(
     (r) => r.id === idOrRegId || r.registrationId.toUpperCase() === idOrRegId.toUpperCase()
   );
@@ -206,10 +274,20 @@ export function updateRegistrationStatus(idOrRegId: string, status: Registration
   return true;
 }
 
-// Delete registration (for admin cleanup)
-export function deleteRegistration(idOrRegId: string): boolean {
-  ensureDataFiles();
-  const registrations = getRegistrations();
+/**
+ * Deletes a registration record.
+ */
+export async function deleteRegistration(idOrRegId: string): Promise<boolean> {
+  if (isGoogleSheetsEnabled()) {
+    const res = await callGoogleSheets({
+      action: "delete",
+      idOrRegId
+    });
+    return Boolean(res.success);
+  }
+
+  if (!ensureDataFiles()) return false;
+  const registrations = readLocalRegistrations();
   const filtered = registrations.filter(
     (r) => r.id !== idOrRegId && r.registrationId.toUpperCase() !== idOrRegId.toUpperCase()
   );
@@ -220,12 +298,14 @@ export function deleteRegistration(idOrRegId: string): boolean {
   return true;
 }
 
-// Compute Admin Stats
-export function getAdminStats(): AdminStats {
-  const registrations = getRegistrations();
+/**
+ * Computes aggregate admin dashboard statistics from stored registrations.
+ */
+export async function getAdminStats(): Promise<AdminStats> {
+  const registrations = await getRegistrations();
 
   const byCategory: Record<ParticipantCategory, number> = {
-    "Students": 0,
+    Students: 0,
     "Research Scholars": 0,
     "Faculty Members": 0,
     "Industry Professionals": 0,
@@ -233,10 +313,10 @@ export function getAdminStats(): AdminStats {
   };
 
   const byStatus: Record<RegistrationStatus, number> = {
-    "Confirmed": 0,
-    "Pending": 0,
-    "Waitlisted": 0,
-    "Cancelled": 0
+    Confirmed: 0,
+    Pending: 0,
+    Waitlisted: 0,
+    Cancelled: 0
   };
 
   const institutionCounts: Record<string, number> = {};
@@ -251,10 +331,10 @@ export function getAdminStats(): AdminStats {
     if (byStatus[r.status] !== undefined) {
       byStatus[r.status]++;
     } else {
-      byStatus["Confirmed"]++;
+      byStatus.Confirmed++;
     }
 
-    const inst = r.institution.trim();
+    const inst = (r.institution || "").trim();
     if (inst) {
       institutionCounts[inst] = (institutionCounts[inst] || 0) + 1;
     }
@@ -274,27 +354,35 @@ export function getAdminStats(): AdminStats {
   };
 }
 
-// Announcements
-export function getAnnouncements(): Announcement[] {
-  ensureDataFiles();
+/**
+ * Fetches announcements (local JSON with safe serverless fallback).
+ */
+export async function getAnnouncements(): Promise<Announcement[]> {
   try {
-    const data = fs.readFileSync(ANNOUNCEMENTS_FILE, "utf-8");
-    return JSON.parse(data) as Announcement[];
+    if (fs.existsSync(ANNOUNCEMENTS_FILE)) {
+      const data = fs.readFileSync(ANNOUNCEMENTS_FILE, "utf-8");
+      return JSON.parse(data) as Announcement[];
+    }
   } catch (error) {
     console.error("Error reading announcements:", error);
-    return [];
   }
+  return DEFAULT_ANNOUNCEMENTS;
 }
 
-export function saveAnnouncement(announcement: Omit<Announcement, "id" | "createdAt">): Announcement {
+/**
+ * Saves a new announcement locally.
+ */
+export async function saveAnnouncement(
+  announcement: Omit<Announcement, "id" | "createdAt">
+): Promise<Announcement> {
   ensureDataFiles();
-  const announcements = getAnnouncements();
+  const announcements = await getAnnouncements();
   const newAnn: Announcement = {
     ...announcement,
     id: `ann-${Date.now()}`,
     createdAt: new Date().toISOString()
   };
-  announcements.unshift(newAnn);
-  fs.writeFileSync(ANNOUNCEMENTS_FILE, JSON.stringify(announcements, null, 2), "utf-8");
+  const updated = [newAnn, ...announcements];
+  fs.writeFileSync(ANNOUNCEMENTS_FILE, JSON.stringify(updated, null, 2), "utf-8");
   return newAnn;
 }

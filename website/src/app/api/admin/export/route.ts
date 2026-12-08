@@ -1,22 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getRegistrations } from "@/lib/db";
-
-function checkAdminAuth(req: NextRequest): boolean {
-  const cookie = req.cookies.get("nsqc_admin_auth");
-  const authHeader = req.headers.get("authorization");
-  const expectedKey = process.env.ADMIN_PASSWORD || "quantum2026admin";
-
-  if (cookie?.value === "authenticated_session_token_2026") return true;
-  if (authHeader && authHeader === `Bearer ${expectedKey}`) return true;
-  return false;
-}
+import { checkAdminAuth } from "@/lib/auth";
 
 export async function GET(req: NextRequest) {
   if (!checkAdminAuth(req)) {
     return NextResponse.json({ error: "Unauthorized access" }, { status: 401 });
   }
 
-  const registrations = getRegistrations();
+  const registrations = await getRegistrations();
 
   const headers = [
     "Registration ID",

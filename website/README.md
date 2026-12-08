@@ -69,7 +69,7 @@ The website and admin portal are currently live and running locally:
 - **Icons:** Lucide React
 - **3D & Canvas:** HTML5 Canvas WebGL projection (Bloch Sphere + Wave field)
 - **Animation & FX:** Canvas-Confetti, CSS Keyframe rotations, smooth scroll
-- **Storage:** Local persistent JSON storage with atomic writes (zero setup needed) + Plug-and-play Supabase PostgreSQL schema (`src/lib/supabase-schema.sql`)
+- **Storage:** Google Sheets backend via Apps Script (`google-apps-script/Code.gs`) with local JSON fallback for offline development
 
 ---
 
@@ -102,19 +102,21 @@ website/
 │   │   ├── SpeakersSection.tsx           # Slide 3 speakers (TBA)
 │   │   ├── ScheduleSection.tsx           # Slide 3 two-day schedule
 │   │   ├── RegistrationSection.tsx       # Slide 4 registration form
-│   │   ├── RegistrationSuccessModal.tsx  # Delegate pass & confetti
+│   │   ├── RegistrationSuccessModal.tsx  # Delegate pass, WhatsApp redirect & QR code
 │   │   ├── ContactFaqSection.tsx         # Slide 4 contact & accordion
 │   │   ├── AnnouncementBanner.tsx        # Top notification bar
 │   │   └── Footer.tsx                    # Footer & legal
 │   └── lib/
+│       ├── auth.ts                       # Shared admin session auth helper
 │       ├── types.ts                      # Data definitions
-│       ├── db.ts                         # Storage layer
-│       └── supabase-schema.sql           # PostgreSQL table schema
+│       └── db.ts                         # Google Sheets + local JSON layer
+├── google-apps-script/
+│   └── Code.gs                           # Google Sheets Web App webhook script
 ├── data/
-│   ├── registrations.json                # Stored registrations
+│   ├── registrations.json                # Local fallback registrations
 │   └── announcements.json                # Stored announcements
 ├── public/
-│   └── images/                           # Extracted reference slide PNGs
+│   └── images/                           # University logo & static assets
 ├── .env.example                          # Environment config template
 └── package.json
 ```
