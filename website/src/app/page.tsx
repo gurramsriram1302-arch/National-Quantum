@@ -1,6 +1,5 @@
 import React from "react";
 import QuantumParticleCanvas from "@/components/QuantumParticleCanvas";
-import AnnouncementBanner from "@/components/AnnouncementBanner";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
@@ -16,9 +15,6 @@ export default function HomePage() {
     <div className="relative min-h-screen bg-[#060c1b] text-slate-100 flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
       {/* Interactive 3D Quantum Wave & Particle Mesh */}
       <QuantumParticleCanvas />
-
-      {/* Top Announcement Alert */}
-      <AnnouncementBanner />
 
       {/* Sticky Navigation Bar */}
       <Navbar />

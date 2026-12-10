@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createRegistration } from "@/lib/db";
+import { createRegistration, getWhatsappGroupUrl } from "@/lib/db";
 import { RegistrationInput, ParticipantCategory } from "@/lib/types";
 
 const VALID_CATEGORIES: ParticipantCategory[] = [
@@ -126,16 +126,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const whatsappGroupUrl =
-      process.env.NEXT_PUBLIC_WHATSAPP_GROUP_URL?.trim() ||
-      process.env.WHATSAPP_GROUP_URL?.trim() ||
-      "";
-
     return NextResponse.json(
       {
         message: "Registration successful! Welcome to the National Symposium on Quantum Computing 2026.",
         registration: result.registration,
-        whatsappGroupUrl
+        whatsappGroupUrl: getWhatsappGroupUrl()
       },
       { status: 201 }
     );

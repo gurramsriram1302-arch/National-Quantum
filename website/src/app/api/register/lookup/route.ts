@@ -1,0 +1,79 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getRegistrationByEmail, getWhatsappGroupUrl } from "@/lib/db";
+
+function matchesVerification(
+  storedPhone: string,
+  storedRegId: string,
+  credential: string
+): boolean {
+  const trimmed = credential.trim();
+  if (!trimmed) return false;
+
+  if (trimmed.toUpperCase() === storedRegId.trim().toUpperCase()) {
+    return true;
+  }
+
+  const storedDigits = storedPhone.replace(/[^0-9]/g, "");
+  const inputDigits = trimmed.replace(/[^0-9]/g, "");
+  if (inputDigits.length >= 7 && storedDigits.length >= 7) {
+    if (inputDigits === storedDigits) return true;
+    if (
+      inputDigits.length >= 10 &&
+      storedDigits.length >= 10 &&
+      inputDigits.slice(-10) === storedDigits.slice(-10)
+    ) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json();
+    const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+    const credential = typeof body.credential === "string" ? body.credential.trim() : "";
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return NextResponse.json(
+        { error: "Please enter your registered email address." },
+        { status: 400 }
+      );
+    }
+
+    if (!credential || credential.length < 4) {
+      return NextResponse.json(
+        { error: "Please enter your registered mobile number or Registration ID." },
+        { status: 400 }
+      );
+    }
+
+    const registration = await getRegistrationByEmail(email);
+
+    if (
+      !registration ||
+      !matchesVerification(registration.mobileNumber, registration.registrationId, credential)
+    ) {
+      return NextResponse.json(
+        {
+          error:
+            "No matching registration found. Please verify your registered email and mobile number (or Registration ID)."
+        },
+        { status: 401 }
+      );
+    }
+
+    return NextResponse.json({
+      message: "Delegate verified successfully.",
+      registration,
+      whatsappGroupUrl: getWhatsappGroupUrl()
+    });
+  } catch (err) {
+    console.error("Delegate lookup error:", err);
+    return NextResponse.json(
+      { error: "Unable to verify registration right now. Please try again." },
+      { status: 500 }
+    );
+  }
+}

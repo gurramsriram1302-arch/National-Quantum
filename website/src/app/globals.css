@@ -152,6 +152,30 @@
   animation: pulse-glow 4s ease-in-out infinite;
 }
 
+@keyframes quantum-wave-flow {
+  from {
+    transform: translateX(0px);
+  }
+  to {
+    transform: translateX(-50px);
+  }
+}
+
+.animate-quantum-wave {
+  animation: quantum-wave-flow 1.8s linear infinite;
+}
+
+.animate-quantum-wave-slow {
+  animation: quantum-wave-flow 3.2s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-quantum-wave,
+  .animate-quantum-wave-slow {
+    animation: none;
+  }
+}
+
 /* Isolated 1-page Delegate Pass printing */
 @media print {
   @page {

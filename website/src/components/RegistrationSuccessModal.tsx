@@ -18,7 +18,6 @@ import {
   Copy,
   Check,
   QrCode,
-  Pause,
   AlertTriangle,
 } from "lucide-react";
 import { Registration } from "@/lib/types";
@@ -53,10 +52,6 @@ export default function RegistrationSuccessModal({
     !resolvedUrl.includes("YOUR_GROUP_INVITE_CODE") &&
     /^https?:\/\//i.test(resolvedUrl);
 
-  const [countdown, setCountdown] = useState<number>(isWhatsAppConfigured ? 4 : 0);
-  const [autoRedirectCancelled, setAutoRedirectCancelled] = useState<boolean>(false);
-  const [redirectAttempted, setRedirectAttempted] = useState<boolean>(false);
-  const [popupBlocked, setPopupBlocked] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
 
   // Mark document body so Ctrl+P or "Save / Print Pass" prints ONLY the 1-page pass
@@ -79,30 +74,6 @@ export default function RegistrationSuccessModal({
       // ignore confetti failures
     }
   }, []);
-
-  useEffect(() => {
-    if (!isWhatsAppConfigured || autoRedirectCancelled || redirectAttempted || countdown <= 0) {
-      return;
-    }
-
-    const timer = window.setTimeout(() => {
-      const next = countdown - 1;
-      setCountdown(next);
-
-      if (next === 0) {
-        setRedirectAttempted(true);
-        // Try opening in a new tab first so the QR/URL modal remains visible if allowed
-        const newTab = window.open(resolvedUrl, "_blank", "noopener,noreferrer");
-        if (!newTab) {
-          setPopupBlocked(true);
-          // Navigate in current tab so mobile/strict browsers still reach WhatsApp
-          window.location.assign(resolvedUrl);
-        }
-      }
-    }, 1000);
-
-    return () => window.clearTimeout(timer);
-  }, [countdown, isWhatsAppConfigured, autoRedirectCancelled, redirectAttempted, resolvedUrl]);
 
   const handleCopyUrl = async () => {
     try {
@@ -315,47 +286,14 @@ export default function RegistrationSuccessModal({
               </div>
             </div>
 
-            {/* Live Redirect Status Bar */}
-            {isWhatsAppConfigured ? (
-              <div className="mb-3">
-                {!autoRedirectCancelled && !redirectAttempted && (
-                  <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-xs text-emerald-200">
-                    <span>
-                      Redirecting to WhatsApp in{" "}
-                      <strong className="font-mono text-white">{countdown}s</strong>...
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setAutoRedirectCancelled(true)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-[11px] font-medium transition-colors"
-                    >
-                      <Pause className="w-3 h-3" />
-                      <span>Stay here</span>
-                    </button>
-                  </div>
-                )}
-
-                {autoRedirectCancelled && !redirectAttempted && (
-                  <p className="text-[11px] text-slate-300 px-1">
-                    Auto-redirect paused. Use the button, link, or QR code below whenever you&apos;re ready.
-                  </p>
-                )}
-
-                {redirectAttempted && (
-                  <p className="text-[11px] text-emerald-300 px-1">
-                    {popupBlocked
-                      ? "Opening WhatsApp... If nothing happened, tap the button or scan the QR code below."
-                      : "WhatsApp group opened in a new tab! You can also scan the QR code or copy the link below."}
-                  </p>
-                )}
-              </div>
-            ) : (
+            {/* WhatsApp Link Configuration Warning (only shown if unconfigured) */}
+            {!isWhatsAppConfigured && (
               <div className="mb-3 flex items-start gap-2 px-3 py-2 rounded-xl bg-amber-950/50 border border-amber-500/40 text-[11px] text-amber-200">
                 <AlertTriangle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
                 <span>
                   WhatsApp invite link is not configured yet. Set{" "}
                   <code className="font-mono text-amber-100">NEXT_PUBLIC_WHATSAPP_GROUP_URL</code>{" "}
-                  in <code className="font-mono text-amber-100">.env</code> to enable live redirect.
+                  in <code className="font-mono text-amber-100">.env</code> to enable the live link.
                 </span>
               </div>
             )}
@@ -365,7 +303,6 @@ export default function RegistrationSuccessModal({
               href={resolvedUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => setAutoRedirectCancelled(true)}
               className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(16,185,129,0.35)] transition-all"
             >
               <MessageCircle className="w-4 h-4" />

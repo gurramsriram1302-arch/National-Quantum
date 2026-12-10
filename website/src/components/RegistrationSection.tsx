@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import {
   UserPlus,
   Calendar,
@@ -18,6 +18,9 @@ import {
   Crosshair,
   AlertCircle,
   Loader2,
+  LogIn,
+  KeyRound,
+  ArrowRight,
 } from "lucide-react";
 import { ParticipantCategory, Registration } from "@/lib/types";
 import RegistrationSuccessModal from "./RegistrationSuccessModal";
@@ -58,32 +61,26 @@ export default function RegistrationSection() {
     areasOfInterest: "",
   });
 
+  const [activeTab, setActiveTab] = useState<"register" | "login">("register");
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [showAlreadyRegisteredCta, setShowAlreadyRegisteredCta] = useState(false);
   const [registeredItem, setRegisteredItem] = useState<Registration | null>(null);
   const [whatsappUrl, setWhatsappUrl] = useState<string | undefined>(undefined);
 
-  // Restore confirmation modal if user navigates back after WhatsApp redirect
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      try {
-        const saved = sessionStorage.getItem("nsqc_last_registration");
-        if (saved) {
-          const parsed = JSON.parse(saved) as {
-            registration?: Registration;
-            whatsappGroupUrl?: string;
-          };
-          if (parsed?.registration) {
-            setRegisteredItem(parsed.registration);
-            setWhatsappUrl(parsed.whatsappGroupUrl);
-          }
-        }
-      } catch {
-        // ignore storage failures
-      }
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, []);
+  const [loginData, setLoginData] = useState({
+    email: "",
+    credential: "",
+  });
+
+  const switchTab = (tab: "register" | "login", prefillEmail?: string) => {
+    setActiveTab(tab);
+    setErrorMsg(null);
+    setShowAlreadyRegisteredCta(false);
+    if (tab === "login" && prefillEmail) {
+      setLoginData((prev) => ({ ...prev, email: prefillEmail }));
+    }
+  };
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -96,6 +93,7 @@ export default function RegistrationSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
+    setShowAlreadyRegisteredCta(false);
 
     // Client-side validations
     if (!formData.fullName.trim()) {
@@ -143,22 +141,14 @@ export default function RegistrationSection() {
       const data = await res.json();
 
       if (!res.ok) {
+        if (res.status === 409 || data.alreadyRegistered) {
+          setShowAlreadyRegisteredCta(true);
+        }
         throw new Error(data.error || "Registration failed. Please try again.");
       }
 
       setRegisteredItem(data.registration);
       setWhatsappUrl(data.whatsappGroupUrl);
-      try {
-        sessionStorage.setItem(
-          "nsqc_last_registration",
-          JSON.stringify({
-            registration: data.registration,
-            whatsappGroupUrl: data.whatsappGroupUrl
-          })
-        );
-      } catch {
-        // ignore storage failures
-      }
       // Reset form
       setFormData({
         fullName: "",
@@ -176,6 +166,45 @@ export default function RegistrationSection() {
         setErrorMsg(err.message);
       } else {
         setErrorMsg("An unexpected error occurred. Please try again.");
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleLookupSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg(null);
+
+    if (!loginData.email.trim() || !loginData.email.includes("@")) {
+      setErrorMsg("Please enter your registered email address.");
+      return;
+    }
+    if (!loginData.credential.trim() || loginData.credential.trim().length < 4) {
+      setErrorMsg("Please enter your registered mobile number or Registration ID.");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const res = await fetch("/api/register/lookup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(loginData),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Unable to find matching registration.");
+      }
+
+      setRegisteredItem(data.registration);
+      setWhatsappUrl(data.whatsappGroupUrl);
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        setErrorMsg(err.message);
+      } else {
+        setErrorMsg("Unable to verify registration. Please try again.");
       }
     } finally {
       setLoading(false);
@@ -257,48 +286,128 @@ export default function RegistrationSection() {
           <div className="lg:col-span-7">
             <div className="glass-panel rounded-3xl p-6 sm:p-9 border border-cyan-500/30 shadow-[0_0_40px_rgba(56,189,248,0.15)] relative overflow-hidden">
               {/* Form Title & Top Wave Graphic */}
-              <div className="flex items-center justify-between pb-6 mb-6 border-b border-slate-800">
+              <div className="flex items-center justify-between pb-5 mb-5 border-b border-slate-800">
                 <div className="flex items-center gap-3">
                   <div className="p-2 rounded-xl bg-cyan-950/70 border border-cyan-400/40 text-cyan-400">
-                    <UserPlus className="w-5 h-5" />
+                    {activeTab === "register" ? (
+                      <UserPlus className="w-5 h-5" />
+                    ) : (
+                      <LogIn className="w-5 h-5" />
+                    )}
                   </div>
                   <div>
                     <h3 className="text-xl font-bold text-white tracking-wide">
-                      Participant Registration
+                      {activeTab === "register" ? "Participant Registration" : "Already Registered?"}
                     </h3>
                     <p className="text-xs text-slate-400">
-                      All fields marked with <span className="text-cyan-400">*</span> are mandatory
+                      {activeTab === "register" ? (
+                        <>
+                          All fields marked with <span className="text-cyan-400">*</span> are mandatory
+                        </>
+                      ) : (
+                        "Sign in with your email and mobile number or Delegate ID to view your pass & WhatsApp group"
+                      )}
                     </p>
                   </div>
                 </div>
 
-                {/* Decorative neon quantum wave */}
-                <div className="hidden sm:block">
-                  <svg width="100" height="24" viewBox="0 0 100 24" fill="none">
-                    <path
-                      d="M0 12C20 0 30 24 50 12C70 0 80 24 100 12"
-                      stroke="url(#neon-wave)"
-                      strokeWidth="2.5"
-                    />
+                {/* Animated neon quantum wave */}
+                <div
+                  className="hidden sm:block flex-shrink-0 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]"
+                  aria-hidden="true"
+                >
+                  <svg
+                    width="110"
+                    height="28"
+                    viewBox="0 0 100 28"
+                    fill="none"
+                    className="drop-shadow-[0_0_8px_rgba(56,189,248,0.55)]"
+                  >
+                    {/* Secondary subtle harmonic wave */}
+                    <g className="animate-quantum-wave-slow opacity-45">
+                      <path
+                        d="M0 14 C10 6 15 6 25 14 C35 22 40 22 50 14 C60 6 65 6 75 14 C85 22 90 22 100 14 C110 6 115 6 125 14 C135 22 140 22 150 14"
+                        stroke="url(#neon-wave-secondary)"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                      />
+                    </g>
+
+                    {/* Primary continuous oscillating quantum wave */}
+                    <g className="animate-quantum-wave">
+                      <path
+                        d="M0 14 C10 2 15 2 25 14 C35 26 40 26 50 14 C60 2 65 2 75 14 C85 26 90 26 100 14 C110 2 115 2 125 14 C135 26 140 26 150 14"
+                        stroke="url(#neon-wave)"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                      />
+                    </g>
+
                     <defs>
                       <linearGradient id="neon-wave" x1="0" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
                         <stop stopColor="#38bdf8" />
+                        <stop offset="0.5" stopColor="#818cf8" />
                         <stop offset="1" stopColor="#c084fc" />
+                      </linearGradient>
+                      <linearGradient id="neon-wave-secondary" x1="0" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop stopColor="#c084fc" />
+                        <stop offset="1" stopColor="#38bdf8" />
                       </linearGradient>
                     </defs>
                   </svg>
                 </div>
               </div>
 
+              {/* Mode Switcher Tabs: New Registration vs Already Registered Login */}
+              <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-950/70 border border-slate-800 mb-6">
+                <button
+                  type="button"
+                  onClick={() => switchTab("register")}
+                  className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all ${
+                    activeTab === "register"
+                      ? "bg-gradient-to-r from-cyan-500/20 to-purple-600/25 text-white border border-cyan-400/40 shadow-[0_0_15px_rgba(56,189,248,0.2)]"
+                      : "text-slate-400 hover:text-slate-200"
+                  }`}
+                >
+                  <UserPlus className="w-4 h-4 text-cyan-400" />
+                  <span>New Registration</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => switchTab("login")}
+                  className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all ${
+                    activeTab === "login"
+                      ? "bg-gradient-to-r from-purple-600/25 to-cyan-500/20 text-white border border-purple-400/40 shadow-[0_0_15px_rgba(139,92,246,0.2)]"
+                      : "text-slate-400 hover:text-slate-200"
+                  }`}
+                >
+                  <LogIn className="w-4 h-4 text-purple-400" />
+                  <span>Already Registered</span>
+                </button>
+              </div>
+
               {/* Error Message Box */}
               {errorMsg && (
-                <div className="mb-6 p-4 rounded-xl bg-red-950/50 border border-red-500/40 text-red-200 text-xs flex items-start gap-3">
-                  <AlertCircle className="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0" />
-                  <span>{errorMsg}</span>
+                <div className="mb-6 p-4 rounded-xl bg-red-950/50 border border-red-500/40 text-red-200 text-xs space-y-2.5">
+                  <div className="flex items-start gap-3">
+                    <AlertCircle className="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0" />
+                    <span>{errorMsg}</span>
+                  </div>
+                  {showAlreadyRegisteredCta && activeTab === "register" && (
+                    <button
+                      type="button"
+                      onClick={() => switchTab("login", formData.email)}
+                      className="ml-7 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 font-semibold transition-colors"
+                    >
+                      <span>Access Your Existing Pass &amp; WhatsApp Group</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  )}
                 </div>
               )}
 
-              {/* Form Element */}
+              {activeTab === "register" ? (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Full Name */}
@@ -509,6 +618,75 @@ export default function RegistrationSection() {
                   </button>
                 </div>
               </form>
+              ) : (
+              <form onSubmit={handleLookupSubmit} className="space-y-5">
+                <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                  Already submitted your registration? Enter the <strong className="text-white">Email Address</strong> and either your <strong className="text-cyan-300">Mobile Number</strong> or <strong className="text-cyan-300">Delegate ID (NSQC-2026-XXXX)</strong> to download your 1-page pass and access the WhatsApp group QR code.
+                </div>
+
+                {/* Registered Email */}
+                <div>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    Registered Email Address <span className="text-cyan-400">*</span>
+                  </label>
+                  <div className="relative">
+                    <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="email"
+                      placeholder="Enter the email used during registration"
+                      value={loginData.email}
+                      onChange={(e) => {
+                        setLoginData((prev) => ({ ...prev, email: e.target.value }));
+                        if (errorMsg) setErrorMsg(null);
+                      }}
+                      required
+                      className="glass-input w-full pl-10 pr-3.5 py-3 rounded-xl text-xs sm:text-sm placeholder:text-slate-500"
+                    />
+                  </div>
+                </div>
+
+                {/* Mobile Number or Registration ID */}
+                <div>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    Mobile Number or Registration ID <span className="text-cyan-400">*</span>
+                  </label>
+                  <div className="relative">
+                    <KeyRound className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      placeholder="e.g. +91 9876543210 or NSQC-2026-1234"
+                      value={loginData.credential}
+                      onChange={(e) => {
+                        setLoginData((prev) => ({ ...prev, credential: e.target.value }));
+                        if (errorMsg) setErrorMsg(null);
+                      }}
+                      required
+                      className="glass-input w-full pl-10 pr-3.5 py-3 rounded-xl text-xs sm:text-sm placeholder:text-slate-500"
+                    />
+                  </div>
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full quantum-btn-gradient text-white text-sm sm:text-base font-bold py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(124,58,237,0.5)] hover:shadow-[0_0_35px_rgba(56,189,248,0.7)] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {loading ? (
+                      <>
+                        <Loader2 className="w-5 h-5 animate-spin" />
+                        <span>Verifying Delegate...</span>
+                      </>
+                    ) : (
+                      <>
+                        <LogIn className="w-4 h-4" />
+                        <span>Access Delegate Pass &amp; WhatsApp Group</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
+              )}
             </div>
           </div>
         </div>
@@ -519,14 +697,7 @@ export default function RegistrationSection() {
         <RegistrationSuccessModal
           registration={registeredItem}
           whatsappGroupUrl={whatsappUrl}
-          onClose={() => {
-            setRegisteredItem(null);
-            try {
-              sessionStorage.removeItem("nsqc_last_registration");
-            } catch {
-              // ignore
-            }
-          }}
+          onClose={() => setRegisteredItem(null)}
         />
       )}
     </section>

@@ -36,6 +36,14 @@ export function isGoogleSheetsEnabled(): boolean {
   return getGoogleSheetsWebhookUrl() !== null;
 }
 
+export function getWhatsappGroupUrl(): string {
+  return (
+    process.env.NEXT_PUBLIC_WHATSAPP_GROUP_URL?.trim() ||
+    process.env.WHATSAPP_GROUP_URL?.trim() ||
+    ""
+  );
+}
+
 interface SheetsResponse<T = Record<string, unknown>> {
   success?: boolean;
   error?: string;
