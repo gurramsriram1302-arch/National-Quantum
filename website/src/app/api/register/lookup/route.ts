@@ -1,8 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getRegistrationByEmail, getWhatsappGroupUrl } from "@/lib/db";
 
+function matchesPhone(storedPhone: string | undefined, inputDigits: string): boolean {
+  if (!storedPhone || inputDigits.length < 7) return false;
+  const storedDigits = storedPhone.replace(/[^0-9]/g, "");
+  if (storedDigits.length < 7) return false;
+  if (inputDigits === storedDigits) return true;
+  return (
+    inputDigits.length >= 10 &&
+    storedDigits.length >= 10 &&
+    inputDigits.slice(-10) === storedDigits.slice(-10)
+  );
+}
+
 function matchesVerification(
   storedPhone: string,
+  storedWhatsapp: string | undefined,
   storedRegId: string,
   credential: string
 ): boolean {
@@ -13,20 +26,11 @@ function matchesVerification(
     return true;
   }
 
-  const storedDigits = storedPhone.replace(/[^0-9]/g, "");
   const inputDigits = trimmed.replace(/[^0-9]/g, "");
-  if (inputDigits.length >= 7 && storedDigits.length >= 7) {
-    if (inputDigits === storedDigits) return true;
-    if (
-      inputDigits.length >= 10 &&
-      storedDigits.length >= 10 &&
-      inputDigits.slice(-10) === storedDigits.slice(-10)
-    ) {
-      return true;
-    }
-  }
-
-  return false;
+  return (
+    matchesPhone(storedPhone, inputDigits) ||
+    matchesPhone(storedWhatsapp, inputDigits)
+  );
 }
 
 export async function POST(req: NextRequest) {
@@ -53,7 +57,12 @@ export async function POST(req: NextRequest) {
 
     if (
       !registration ||
-      !matchesVerification(registration.mobileNumber, registration.registrationId, credential)
+      !matchesVerification(
+        registration.mobileNumber,
+        registration.whatsappNumber,
+        registration.registrationId,
+        credential
+      )
     ) {
       return NextResponse.json(
         {

@@ -625,14 +625,18 @@ export default function AdminPage() {
             </div>
 
             <div className="py-5 space-y-3.5 text-xs text-slate-300">
-              <div className="grid grid-cols-2 gap-3 p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 rounded-xl bg-slate-900/60 border border-slate-800">
                 <div>
                   <span className="text-[10px] font-mono uppercase text-slate-500 block">Email Address</span>
-                  <span className="font-semibold text-white">{selectedReg.email}</span>
+                  <span className="font-semibold text-white break-all">{selectedReg.email}</span>
                 </div>
                 <div>
                   <span className="text-[10px] font-mono uppercase text-slate-500 block">Mobile Number</span>
                   <span className="font-semibold text-white">{selectedReg.mobileNumber}</span>
+                </div>
+                <div>
+                  <span className="text-[10px] font-mono uppercase text-slate-500 block">WhatsApp Number</span>
+                  <span className="font-semibold text-emerald-300">{selectedReg.whatsappNumber || "—"}</span>
                 </div>
               </div>
 

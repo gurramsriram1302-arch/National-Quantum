@@ -181,9 +181,15 @@ export default function RegistrationSuccessModal({
 
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
               <span className="text-[10px] font-mono uppercase text-slate-500 block mb-0.5">
-                Mobile Number
+                Mobile / WhatsApp
               </span>
-              <span className="font-semibold text-slate-900">{registration.mobileNumber}</span>
+              <span className="font-semibold text-slate-900">
+                {registration.mobileNumber}
+                {registration.whatsappNumber &&
+                registration.whatsappNumber !== registration.mobileNumber
+                  ? ` / WA: ${registration.whatsappNumber}`
+                  : ""}
+              </span>
             </div>
 
             {registration.areasOfInterest && (

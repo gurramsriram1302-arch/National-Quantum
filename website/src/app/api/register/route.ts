@@ -29,6 +29,7 @@ export async function POST(req: NextRequest) {
       fullName,
       email,
       mobileNumber,
+      whatsappNumber,
       institution,
       department,
       designation,
@@ -55,6 +56,13 @@ export async function POST(req: NextRequest) {
     if (!mobileNumber || typeof mobileNumber !== "string" || !isValidPhone(mobileNumber.trim())) {
       return NextResponse.json(
         { error: "Please provide a valid mobile or phone number." },
+        { status: 400 }
+      );
+    }
+
+    if (!whatsappNumber || typeof whatsappNumber !== "string" || !isValidPhone(whatsappNumber.trim())) {
+      return NextResponse.json(
+        { error: "Please provide a valid WhatsApp number." },
         { status: 400 }
       );
     }
@@ -98,6 +106,7 @@ export async function POST(req: NextRequest) {
       fullName: fullName.trim(),
       email: email.trim().toLowerCase(),
       mobileNumber: mobileNumber.trim(),
+      whatsappNumber: whatsappNumber.trim(),
       institution: institution.trim(),
       department: department.trim(),
       designation: designation.trim(),

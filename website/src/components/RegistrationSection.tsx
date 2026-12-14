@@ -21,6 +21,7 @@ import {
   LogIn,
   KeyRound,
   ArrowRight,
+  MessageCircle,
 } from "lucide-react";
 import { ParticipantCategory, Registration } from "@/lib/types";
 import RegistrationSuccessModal from "./RegistrationSuccessModal";
@@ -53,6 +54,7 @@ export default function RegistrationSection() {
     fullName: "",
     email: "",
     mobileNumber: "",
+    whatsappNumber: "",
     institution: "",
     department: "",
     designation: "",
@@ -60,6 +62,7 @@ export default function RegistrationSection() {
     cityState: "",
     areasOfInterest: "",
   });
+  const [sameAsMobile, setSameAsMobile] = useState(false);
 
   const [activeTab, setActiveTab] = useState<"register" | "login">("register");
   const [loading, setLoading] = useState(false);
@@ -86,8 +89,25 @@ export default function RegistrationSection() {
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFormData((prev) => {
+      const updated = { ...prev, [name]: value };
+      if (name === "mobileNumber" && sameAsMobile) {
+        updated.whatsappNumber = value;
+      }
+      return updated;
+    });
+    if (name === "whatsappNumber" && sameAsMobile && value !== formData.mobileNumber) {
+      setSameAsMobile(false);
+    }
     if (errorMsg) setErrorMsg(null);
+  };
+
+  const handleToggleSameAsMobile = () => {
+    const next = !sameAsMobile;
+    setSameAsMobile(next);
+    if (next) {
+      setFormData((prev) => ({ ...prev, whatsappNumber: prev.mobileNumber }));
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -106,6 +126,10 @@ export default function RegistrationSection() {
     }
     if (!formData.mobileNumber.trim() || formData.mobileNumber.trim().length < 7) {
       setErrorMsg("Please enter a valid mobile number.");
+      return;
+    }
+    if (!formData.whatsappNumber.trim() || formData.whatsappNumber.trim().length < 7) {
+      setErrorMsg("Please enter a valid WhatsApp number.");
       return;
     }
     if (!formData.institution.trim()) {
@@ -154,6 +178,7 @@ export default function RegistrationSection() {
         fullName: "",
         email: "",
         mobileNumber: "",
+        whatsappNumber: "",
         institution: "",
         department: "",
         designation: "",
@@ -161,6 +186,7 @@ export default function RegistrationSection() {
         cityState: "",
         areasOfInterest: "",
       });
+      setSameAsMobile(false);
     } catch (err: unknown) {
       if (err instanceof Error) {
         setErrorMsg(err.message);
@@ -279,6 +305,17 @@ export default function RegistrationSection() {
                 Paper &amp; Abstract Submissions:
               </strong>
               Paper and abstract submission arrangements are pending confirmation. Submission portal guidelines and deadlines will be announced shortly.
+            </div>
+
+            {/* Accommodation Not Provided Notice */}
+            <div className="p-4 rounded-xl bg-amber-950/30 border border-amber-500/35 text-xs text-amber-100/90 leading-relaxed flex items-start gap-2.5">
+              <AlertCircle className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
+              <div>
+                <strong className="text-amber-300 block mb-0.5">
+                  Accommodation Notice:
+                </strong>
+                <strong>Accommodation is NOT provided</strong> by the symposium or university. Outstation participants are requested to make their own stay and travel arrangements.
+              </div>
             </div>
           </div>
 
@@ -469,6 +506,40 @@ export default function RegistrationSection() {
                     </div>
                   </div>
 
+                  {/* WhatsApp Number */}
+                  <div>
+                    <div className="flex items-center justify-between mb-1.5">
+                      <label className="block text-xs font-semibold text-slate-300">
+                        WhatsApp Number <span className="text-cyan-400">*</span>
+                      </label>
+                      <button
+                        type="button"
+                        onClick={handleToggleSameAsMobile}
+                        className={`text-[10px] font-mono px-2 py-0.5 rounded-full border transition-colors ${
+                          sameAsMobile
+                            ? "bg-emerald-500/20 border-emerald-400/50 text-emerald-300"
+                            : "bg-slate-900/70 border-slate-700 text-slate-400 hover:text-cyan-300 hover:border-cyan-500/40"
+                        }`}
+                      >
+                        {sameAsMobile ? "✓ Same as mobile" : "Same as mobile"}
+                      </button>
+                    </div>
+                    <div className="relative">
+                      <MessageCircle className="w-4 h-4 text-emerald-400/70 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="tel"
+                        name="whatsappNumber"
+                        placeholder="Enter your WhatsApp number"
+                        value={formData.whatsappNumber}
+                        onChange={handleChange}
+                        required
+                        className="glass-input w-full pl-10 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm placeholder:text-slate-500"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Institution / Organisation */}
                   <div>
                     <label className="block text-xs font-semibold text-slate-300 mb-1.5">
@@ -487,9 +558,7 @@ export default function RegistrationSection() {
                       />
                     </div>
                   </div>
-                </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Department */}
                   <div>
                     <label className="block text-xs font-semibold text-slate-300 mb-1.5">
@@ -508,7 +577,9 @@ export default function RegistrationSection() {
                       />
                     </div>
                   </div>
+                </div>
 
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Designation Dropdown */}
                   <div>
                     <label className="block text-xs font-semibold text-slate-300 mb-1.5">
@@ -532,9 +603,7 @@ export default function RegistrationSection() {
                       </select>
                     </div>
                   </div>
-                </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Participant Category Dropdown */}
                   <div>
                     <label className="block text-xs font-semibold text-slate-300 mb-1.5">
@@ -558,24 +627,24 @@ export default function RegistrationSection() {
                       </select>
                     </div>
                   </div>
+                </div>
 
-                  {/* City & State */}
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                      City &amp; State <span className="text-cyan-400">*</span>
-                    </label>
-                    <div className="relative">
-                      <Compass className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                      <input
-                        type="text"
-                        name="cityState"
-                        placeholder="Enter city and state"
-                        value={formData.cityState}
-                        onChange={handleChange}
-                        required
-                        className="glass-input w-full pl-10 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm placeholder:text-slate-500"
-                      />
-                    </div>
+                {/* City & State */}
+                <div>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    City &amp; State <span className="text-cyan-400">*</span>
+                  </label>
+                  <div className="relative">
+                    <Compass className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      name="cityState"
+                      placeholder="Enter city and state"
+                      value={formData.cityState}
+                      onChange={handleChange}
+                      required
+                      className="glass-input w-full pl-10 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm placeholder:text-slate-500"
+                    />
                   </div>
                 </div>
 

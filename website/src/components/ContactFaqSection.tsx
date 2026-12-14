@@ -10,7 +10,6 @@ import {
   Users,
   HelpCircle,
   ChevronDown,
-  ExternalLink,
 } from "lucide-react";
 
 const FAQ_ITEMS = [
@@ -33,6 +32,10 @@ const FAQ_ITEMS = [
   {
     q: "Will certificates be provided to attendees?",
     a: "Yes. All registered attendees who participate in the technical sessions across both symposium days (28–29 December 2026) will be awarded an official Certificate of Participation issued by Vignan's Foundation for Science, Technology & Research."
+  },
+  {
+    q: "Is accommodation provided for participants?",
+    a: "No. Accommodation is NOT provided by the symposium or Vignan's Foundation for Science, Technology & Research. Outstation participants are requested to make their own stay and travel arrangements in Guntur or Vijayawada."
   },
   {
     q: "Where is the venue and how do I reach it?",

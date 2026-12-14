@@ -13,6 +13,7 @@ export interface Registration {
   fullName: string;
   email: string;
   mobileNumber: string;
+  whatsappNumber?: string;
   institution: string;
   department: string;
   designation: string;
@@ -28,6 +29,7 @@ export interface RegistrationInput {
   fullName: string;
   email: string;
   mobileNumber: string;
+  whatsappNumber: string;
   institution: string;
   department: string;
   designation: string;

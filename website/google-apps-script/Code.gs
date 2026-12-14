@@ -30,7 +30,8 @@ var HEADERS = [
   "Areas of Interest",
   "Status",
   "Created At",
-  "Updated At"
+  "Updated At",
+  "WhatsApp Number"
 ];
 
 function jsonResponse(obj) {
@@ -52,6 +53,12 @@ function getOrCreateSheet() {
     headerRange.setBackground("#0f172a");
     headerRange.setFontColor("#38bdf8");
     sheet.setFrozenRows(1);
+  } else if (!sheet.getRange(1, HEADERS.length).getValue()) {
+    sheet.getRange(1, HEADERS.length).setValue(HEADERS[HEADERS.length - 1]);
+    var newHeaderCell = sheet.getRange(1, HEADERS.length);
+    newHeaderCell.setFontWeight("bold");
+    newHeaderCell.setBackground("#0f172a");
+    newHeaderCell.setFontColor("#38bdf8");
   }
   return sheet;
 }
@@ -71,7 +78,8 @@ function rowToObject(row) {
     areasOfInterest: String(row[10] || ""),
     status: String(row[11] || "Confirmed"),
     createdAt: String(row[12] || ""),
-    updatedAt: row[13] ? String(row[13]) : undefined
+    updatedAt: row[13] ? String(row[13]) : undefined,
+    whatsappNumber: row[14] ? String(row[14]) : ""
   };
 }
 
@@ -174,7 +182,8 @@ function doPost(e) {
         String(input.areasOfInterest || "").trim(),
         "Confirmed",
         now,
-        ""
+        "",
+        String(input.whatsappNumber || "").trim()
       ];
 
       sheet.appendRow(newRow);

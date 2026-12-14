@@ -180,6 +180,7 @@ export async function createRegistration(
     fullName: input.fullName.trim(),
     email: input.email.trim().toLowerCase(),
     mobileNumber: input.mobileNumber.trim(),
+    whatsappNumber: input.whatsappNumber.trim(),
     institution: input.institution.trim(),
     department: input.department.trim(),
     designation: input.designation.trim(),
