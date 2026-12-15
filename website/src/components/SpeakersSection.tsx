@@ -16,6 +16,8 @@ import {
   Send,
   UserCheck,
   Building2,
+  Phone,
+  Mail,
 } from "lucide-react";
 import MiniQuantumSphere from "./MiniQuantumSphere";
 import PsiProcessorChip from "./PsiProcessorChip";
@@ -48,6 +50,141 @@ const CONFIRMED_SPEAKERS: ConfirmedSpeaker[] = [
     roleLabel: "Resource Person",
     imageSrc: "/images/speakers/dr-kumar-gautam.png",
     accent: "purple",
+  },
+];
+
+interface LeadershipMember {
+  name: string;
+  designation: string;
+  imageSrc: string;
+}
+
+interface LeadershipGroup {
+  id: string;
+  title: string;
+  members: LeadershipMember[];
+  columns: 2 | 3;
+}
+
+const LEADERSHIP_GROUPS: LeadershipGroup[] = [
+  {
+    id: "chief-patrons",
+    title: "Chief Patrons",
+    columns: 3,
+    members: [
+      {
+        name: "Dr. Lavu Rathaiah",
+        designation: "Chairman of Vignan Groups",
+        imageSrc: "/images/leadership/lavu-rathaiah.png",
+      },
+      {
+        name: "Sri. Lavu Srikrishna Devarayulu",
+        designation: "Vice-Chairman, VFSTR",
+        imageSrc: "/images/leadership/lavu-srikrishna-devarayulu.png",
+      },
+      {
+        name: "Dr. Meghana",
+        designation: "CEO, VFSTR",
+        imageSrc: "/images/leadership/meghana.png",
+      },
+    ],
+  },
+  {
+    id: "patrons",
+    title: "Patrons",
+    columns: 3,
+    members: [
+      {
+        name: "Prof. P. Subba Rao",
+        designation: "Chancellor, VFSTR",
+        imageSrc: "/images/leadership/subba-rao.png",
+      },
+      {
+        name: "Prof. K.V. Krishna Kishore",
+        designation: "Vice Chancellor, VFSTR",
+        imageSrc: "/images/leadership/krishna-kishore.png",
+      },
+      {
+        name: "Prof. P.M.V Rao",
+        designation: "Registrar, VFSTR",
+        imageSrc: "/images/leadership/pmv-rao.png",
+      },
+    ],
+  },
+  {
+    id: "programme-chair",
+    title: "Programme Chair",
+    columns: 2,
+    members: [
+      {
+        name: "Dr. S.V. Phani Kumar",
+        designation: "Professor & HoD, CSE",
+        imageSrc: "/images/leadership/phani-kumar.png",
+      },
+      {
+        name: "Dr. S. Deva Kumar",
+        designation: "Associate Professor & Deputy HoD, CSE",
+        imageSrc: "/images/leadership/deva-kumar.png",
+      },
+    ],
+  },
+];
+
+interface Convener {
+  id: string;
+  role: string;
+  name: string;
+  designation: string;
+  phone: string;
+  email: string;
+  imageSrc: string;
+}
+
+const CONVENERS: Convener[] = [
+  {
+    id: "veeranjaneyulu",
+    role: "Convener",
+    name: "Dr J. Veeranjaneyulu",
+    designation: "Associate Professor",
+    phone: "9492246551",
+    email: "jangam.vfstr@gmail.com",
+    imageSrc: "/images/leadership/j-veeranjaneyulu.png",
+  },
+  {
+    id: "rajesh",
+    role: "Co-Convener",
+    name: "Dr T.R.RAJESH",
+    designation: "Associate Professor",
+    phone: "9676560542",
+    email: "trr_cse@vignan.ac.in",
+    imageSrc: "/images/leadership/tr-rajesh.png",
+  },
+  {
+    id: "bhaskaru-obulapu",
+    role: "Co-Convener",
+    name: "Dr BHASKARU OBULAPU",
+    designation: "Associate Professor",
+    phone: "+91 63015 77419",
+    email: "drob_it@vignan.ac.in",
+    imageSrc: "/images/leadership/bhaskaru-obulapu.png",
+  },
+  {
+    id: "md-oqail-ahmad",
+    role: "Co-Convener",
+    name: "Dr MD OQAIL AHMAD",
+    designation: "Assistant Professor",
+    phone: "1111111111",
+    email: "drmoa@vignan.ac.in",
+    imageSrc: "/images/leadership/md-oqail-ahmad.png",
+  },
+  {
+    id: "prashant-upadhyay",
+    role: "Co-Convener",
+    name: "Dr Prashant Upadhyay",
+    designation: "Associate Professor",
+    phone: "9805406546",
+    email: "drpu_cse@vignan.ac.in",
+    imageSrc: "/images/leadership/prashant-upadhyay.png",
   },
 ];
 
@@ -292,6 +429,117 @@ export default function SpeakersSection() {
             </div>
           </div>
         </div>
+
+        {/* Symposium leadership */}
+        <div className="space-y-7 mb-14">
+          {LEADERSHIP_GROUPS.map((group) => (
+            <section
+              key={group.id}
+              aria-labelledby={`${group.id}-heading`}
+              className="glass-panel rounded-3xl p-5 sm:p-8 border border-cyan-500/15"
+            >
+              <div className="flex flex-col items-center mb-6">
+                <h3
+                  id={`${group.id}-heading`}
+                  className="text-xl sm:text-2xl font-bold text-cyan-200 text-center"
+                >
+                  {group.title}
+                </h3>
+                <span className="mt-2.5 h-1 w-12 rounded-full bg-cyan-400/80" />
+              </div>
+
+              <div
+                className={`grid grid-cols-1 sm:grid-cols-2 ${
+                  group.columns === 3
+                    ? "lg:grid-cols-3"
+                    : "lg:grid-cols-2 max-w-4xl mx-auto"
+                } gap-4 sm:gap-5`}
+              >
+                {group.members.map((member) => (
+                  <article
+                    key={member.name}
+                    className="glass-panel-hover rounded-2xl p-5 sm:p-6 flex flex-col items-center text-center border border-slate-700/70 bg-slate-900/35 group"
+                  >
+                    <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-cyan-300/50 shadow-[0_0_20px_rgba(56,189,248,0.12)] bg-slate-900">
+                      <Image
+                        src={member.imageSrc}
+                        alt={member.name}
+                        width={256}
+                        height={256}
+                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                    <h4 className="mt-4 text-base sm:text-lg font-bold text-white tracking-tight">
+                      {member.name}
+                    </h4>
+                    <p className="mt-1.5 text-sm text-slate-300 leading-relaxed">
+                      {member.designation}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+
+        <section
+          aria-labelledby="conveners-heading"
+          className="glass-panel rounded-3xl p-5 sm:p-8 mb-14 border border-cyan-500/15"
+        >
+          <div className="flex flex-col items-center mb-6">
+            <h3
+              id="conveners-heading"
+              className="text-xl sm:text-2xl font-bold text-cyan-200 text-center"
+            >
+              Convener &amp; Co-Conveners
+            </h3>
+            <span className="mt-2.5 h-1 w-12 rounded-full bg-cyan-400/80" />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {CONVENERS.map((convener) => (
+              <article
+                key={convener.id}
+                className="glass-panel-hover rounded-2xl p-5 sm:p-6 flex flex-col items-center text-center border border-slate-700/70 bg-slate-900/35 group"
+              >
+                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-cyan-300/50 shadow-[0_0_20px_rgba(56,189,248,0.12)] bg-slate-900">
+                  <Image
+                    src={convener.imageSrc}
+                    alt={convener.name}
+                    width={256}
+                    height={256}
+                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <p className="mt-4 text-sm font-bold text-cyan-300">
+                  {convener.role}
+                </p>
+                <h4 className="mt-1 text-base sm:text-lg font-bold text-white tracking-tight">
+                  {convener.name}
+                </h4>
+                <p className="mt-1.5 text-sm text-slate-300">
+                  {convener.designation}
+                </p>
+                <div className="mt-4 flex flex-col items-center gap-2 text-sm text-slate-300">
+                  <a
+                    href={`tel:${convener.phone.replace(/[^\d+]/g, "")}`}
+                    className="inline-flex items-center gap-2 hover:text-cyan-300 transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-cyan-400" aria-hidden="true" />
+                    <span>Phone: {convener.phone}</span>
+                  </a>
+                  <a
+                    href={`mailto:${convener.email}`}
+                    className="inline-flex items-center gap-2 hover:text-cyan-300 transition-colors break-all"
+                  >
+                    <Mail className="w-4 h-4 flex-shrink-0 text-cyan-400" aria-hidden="true" />
+                    <span>Email: {convener.email}</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
 
         {/* 5 Category Cards (Slide 3 layout) with Dynamic Micro-Interactions */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">

@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import confetti from "canvas-confetti";
-import { QRCodeSVG } from "qrcode.react";
+import Image from "next/image";
 import {
   CheckCircle2,
   Calendar,
@@ -21,6 +21,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { Registration } from "@/lib/types";
+import { DEFAULT_WHATSAPP_GROUP_URL } from "@/lib/constants";
 
 interface RegistrationSuccessModalProps {
   registration: Registration;
@@ -28,7 +29,6 @@ interface RegistrationSuccessModalProps {
   onClose: () => void;
 }
 
-const DEFAULT_PLACEHOLDER = "https://chat.whatsapp.com/YOUR_GROUP_INVITE_CODE";
 const emptySubscribe = () => () => {};
 
 export default function RegistrationSuccessModal({
@@ -42,15 +42,15 @@ export default function RegistrationSuccessModal({
     () => false
   );
 
-  const resolvedUrl =
+  const configuredUrl =
     whatsappGroupUrl?.trim() ||
-    process.env.NEXT_PUBLIC_WHATSAPP_GROUP_URL?.trim() ||
-    DEFAULT_PLACEHOLDER;
+    process.env.NEXT_PUBLIC_WHATSAPP_GROUP_URL?.trim();
+  const resolvedUrl =
+    configuredUrl && !configuredUrl.includes("YOUR_GROUP_INVITE_CODE")
+      ? configuredUrl
+      : DEFAULT_WHATSAPP_GROUP_URL;
 
-  const isWhatsAppConfigured =
-    Boolean(resolvedUrl) &&
-    !resolvedUrl.includes("YOUR_GROUP_INVITE_CODE") &&
-    /^https?:\/\//i.test(resolvedUrl);
+  const isWhatsAppConfigured = /^https?:\/\//i.test(resolvedUrl);
 
   const [copied, setCopied] = useState<boolean>(false);
 
@@ -220,12 +220,11 @@ export default function RegistrationSuccessModal({
             </div>
 
             <div className="flex flex-col items-center flex-shrink-0 p-2.5 rounded-xl border border-slate-200 bg-slate-50">
-              <QRCodeSVG
-                value={resolvedUrl}
-                size={88}
-                level="M"
-                bgColor="#ffffff"
-                fgColor="#071426"
+              <Image
+                src="/images/whatsapp-group-qr.png"
+                alt="Scan to join the symposium WhatsApp group"
+                width={88}
+                height={88}
               />
               <span className="text-[9px] font-mono uppercase tracking-wider text-slate-600 mt-1.5">
                 WhatsApp Group
@@ -326,12 +325,12 @@ export default function RegistrationSuccessModal({
               <div className="flex flex-col sm:flex-row items-center gap-4">
                 {/* Scannable QR Code */}
                 <div className="p-2.5 rounded-2xl bg-white shadow-md flex-shrink-0">
-                  <QRCodeSVG
-                    value={resolvedUrl}
-                    size={118}
-                    level="M"
-                    bgColor="#ffffff"
-                    fgColor="#071426"
+                  <Image
+                    src="/images/whatsapp-group-qr.png"
+                    alt="Scan to join the symposium WhatsApp group"
+                    width={118}
+                    height={118}
+                    className="rounded-lg"
                   />
                 </div>
 

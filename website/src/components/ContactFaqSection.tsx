@@ -43,6 +43,14 @@ const FAQ_ITEMS = [
   }
 ];
 
+const COORDINATORS = [
+  { name: "G.Sri Ram", phone: "8688150840" },
+  { name: "Divyanshu Raj", phone: "8809264126" },
+  { name: "T.Srivalli", phone: "8309783707" },
+  { name: "Nirmala", phone: "9603584365" },
+  { name: "Sk.Reshma", phone: "9885366384" },
+];
+
 export default function ContactFaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -145,6 +153,32 @@ export default function ContactFaqSection() {
                   </div>
                 </div>
               </div>
+            </div>
+
+            {/* Coordinators */}
+            <div className="mt-6 p-4 rounded-2xl bg-gradient-to-r from-cyan-950/40 to-blue-950/40 border border-cyan-500/25">
+              <div className="flex items-center gap-2 mb-3 text-cyan-300">
+                <Users className="w-4 h-4" />
+                <h4 className="text-xs font-bold uppercase tracking-wider">
+                  Coordinators
+                </h4>
+              </div>
+              <ul className="space-y-2">
+                {COORDINATORS.map((coordinator) => (
+                  <li
+                    key={coordinator.phone}
+                    className="flex items-center justify-between gap-3 text-xs sm:text-sm"
+                  >
+                    <span className="text-slate-200">{coordinator.name}</span>
+                    <a
+                      href={`tel:${coordinator.phone}`}
+                      className="text-slate-300 hover:text-cyan-300 transition-colors whitespace-nowrap"
+                    >
+                      {coordinator.phone}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             {/* Organising Committee Card (matching Slide 4) */}
