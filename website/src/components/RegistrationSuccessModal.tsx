@@ -31,6 +31,7 @@ interface RegistrationSuccessModalProps {
   registration: Registration;
   whatsappGroupUrl?: string;
   onClose: () => void;
+  onOpenAlreadyRegistered?: () => void;
 }
 
 const emptySubscribe = () => () => {};
@@ -39,6 +40,7 @@ export default function RegistrationSuccessModal({
   registration,
   whatsappGroupUrl,
   onClose,
+  onOpenAlreadyRegistered,
 }: RegistrationSuccessModalProps) {
   const isClient = useSyncExternalStore(
     emptySubscribe,
@@ -406,7 +408,18 @@ export default function RegistrationSuccessModal({
                       Once an admin confirms your payment
                     </strong>
                     , return to the{" "}
-                    <strong className="text-white">Already Registered</strong> tab (using your email and mobile/WhatsApp/ID) to download your{" "}
+                    {onOpenAlreadyRegistered ? (
+                      <button
+                        type="button"
+                        onClick={onOpenAlreadyRegistered}
+                        className="font-bold text-cyan-300 hover:text-cyan-200 underline underline-offset-2 cursor-pointer transition-colors"
+                      >
+                        Already Registered
+                      </button>
+                    ) : (
+                      <strong className="text-white">Already Registered</strong>
+                    )}{" "}
+                    tab (using your email and mobile/WhatsApp/ID) to download your{" "}
                     <strong className="text-white">Official Delegate Pass</strong> and join the{" "}
                     <strong className="text-emerald-300">WhatsApp Group</strong>.
                   </p>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import {
   UserPlus,
@@ -133,17 +133,24 @@ export default function RegistrationSection() {
   const [registeredItem, setRegisteredItem] = useState<Registration | null>(null);
   const [whatsappUrl, setWhatsappUrl] = useState<string | undefined>(undefined);
 
+  const formCardRef = useRef<HTMLDivElement | null>(null);
+
   const [loginData, setLoginData] = useState({
     email: "",
     credential: "",
   });
 
-  const switchTab = (tab: "register" | "login", prefillEmail?: string) => {
+  const switchTab = (tab: "register" | "login", prefillEmail?: string, shouldScroll = false) => {
     setActiveTab(tab);
     setErrorMsg(null);
     setShowAlreadyRegisteredCta(false);
     if (tab === "login" && prefillEmail) {
       setLoginData((prev) => ({ ...prev, email: prefillEmail }));
+    }
+    if (shouldScroll) {
+      window.setTimeout(() => {
+        formCardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 40);
     }
   };
 
@@ -432,7 +439,15 @@ export default function RegistrationSection() {
               </div>
 
               <p className="text-[11px] text-slate-400 leading-relaxed">
-                Pay via UPI QR inside the form and submit your <strong className="text-slate-200">12-digit UTR</strong>. Once manually verified by our team, log in under <strong className="text-cyan-300">Already Registered</strong> to unlock your Delegate Pass &amp; WhatsApp group.
+                Pay via UPI QR inside the form and submit your <strong className="text-slate-200">12-digit UTR</strong>. Once manually verified by our team, log in under{" "}
+                <button
+                  type="button"
+                  onClick={() => switchTab("login", formData.email, true)}
+                  className="font-bold text-cyan-300 hover:text-cyan-200 underline underline-offset-2 cursor-pointer transition-colors"
+                >
+                  Already Registered
+                </button>{" "}
+                to unlock your Delegate Pass &amp; WhatsApp group.
               </p>
             </div>
 
@@ -457,8 +472,8 @@ export default function RegistrationSection() {
           </div>
 
           {/* Right Column: Participant Registration Form (Slide 4 Right Layout) */}
-          <div className="lg:col-span-7">
-            <div className="glass-panel rounded-3xl p-6 sm:p-9 border border-cyan-500/30 shadow-[0_0_40px_rgba(56,189,248,0.15)] relative overflow-hidden">
+          <div className="lg:col-span-7" ref={formCardRef}>
+            <div className="glass-panel scroll-mt-24 rounded-3xl p-6 sm:p-9 border border-cyan-500/30 shadow-[0_0_40px_rgba(56,189,248,0.15)] relative overflow-hidden">
               {/* Form Title & Top Wave Graphic */}
               <div className="flex items-center justify-between pb-5 mb-5 border-b border-slate-800">
                 <div className="flex items-center gap-3">
@@ -911,7 +926,15 @@ export default function RegistrationSection() {
                       />
                     </div>
                     <p className="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
-                      Your UTR will be verified manually by the organising team. Once approved, log in via <strong className="text-cyan-300">Already Registered</strong> to unlock your Delegate Pass and WhatsApp group.
+                      Your UTR will be verified manually by the organising team. Once approved, log in via{" "}
+                      <button
+                        type="button"
+                        onClick={() => switchTab("login", formData.email, true)}
+                        className="font-bold text-cyan-300 hover:text-cyan-200 underline underline-offset-2 cursor-pointer transition-colors"
+                      >
+                        Already Registered
+                      </button>{" "}
+                      to unlock your Delegate Pass and WhatsApp group.
                     </p>
                   </div>
 
@@ -1076,6 +1099,11 @@ export default function RegistrationSection() {
           registration={registeredItem}
           whatsappGroupUrl={whatsappUrl}
           onClose={() => setRegisteredItem(null)}
+          onOpenAlreadyRegistered={() => {
+            const emailToPrefill = registeredItem.email;
+            setRegisteredItem(null);
+            switchTab("login", emailToPrefill, true);
+          }}
         />
       )}
     </section>
