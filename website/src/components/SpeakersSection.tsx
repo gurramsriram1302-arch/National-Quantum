@@ -8,8 +8,6 @@ import {
   CheckCircle2,
   Clock,
   Building2,
-  Phone,
-  Mail,
 } from "lucide-react";
 import MiniQuantumSphere from "./MiniQuantumSphere";
 import PsiProcessorChip from "./PsiProcessorChip";
@@ -18,7 +16,8 @@ interface ConfirmedSpeaker {
   id: string;
   name: string;
   designation: string;
-  affiliation: string;
+  affiliation?: string;
+  specialization?: string;
   roleLabel: string;
   imageSrc: string;
   accent: "cyan" | "purple";
@@ -41,6 +40,24 @@ const CONFIRMED_SPEAKERS: ConfirmedSpeaker[] = [
     affiliation: "RMoC (AIM–NITI Aayog)",
     roleLabel: "Resource Person",
     imageSrc: "/images/speakers/dr-kumar-gautam.png",
+    accent: "purple",
+  },
+  {
+    id: "ravi-a",
+    name: "Dr. Ravi A",
+    designation: "HoD - ECE, School of Engineering & Technology",
+    affiliation: "MANUU, Darbhanga",
+    roleLabel: "Resource Person",
+    imageSrc: "/images/speakers/dr-ravi-a.jpg",
+    accent: "cyan",
+  },
+  {
+    id: "gv-eswara-rao",
+    name: "Dr. G.V. Eswara Rao",
+    designation: "Assistant Professor",
+    specialization: "Quantum Machine Learning, Medical Imaging, Computer Vision & AI",
+    roleLabel: "Resource Person",
+    imageSrc: "/images/speakers/dr-gv-eswara-rao.jpg",
     accent: "purple",
   },
 ];
@@ -127,8 +144,6 @@ interface Convener {
   role: string;
   name: string;
   designation: string;
-  phone: string;
-  email: string;
   imageSrc: string;
 }
 
@@ -138,8 +153,6 @@ const CONVENERS: Convener[] = [
     role: "Convener",
     name: "Dr J. Veeranjaneyulu",
     designation: "Associate Professor",
-    phone: "9492246551",
-    email: "jangam.vfstr@gmail.com",
     imageSrc: "/images/leadership/j-veeranjaneyulu.png",
   },
   {
@@ -147,8 +160,6 @@ const CONVENERS: Convener[] = [
     role: "Co-Convener",
     name: "Dr T.R.RAJESH",
     designation: "Associate Professor",
-    phone: "9676560542",
-    email: "trr_cse@vignan.ac.in",
     imageSrc: "/images/leadership/tr-rajesh.png",
   },
   {
@@ -156,8 +167,6 @@ const CONVENERS: Convener[] = [
     role: "Co-Convener",
     name: "Dr BHASKARU OBULAPU",
     designation: "Associate Professor",
-    phone: "+91 63015 77419",
-    email: "drob_it@vignan.ac.in",
     imageSrc: "/images/leadership/bhaskaru-obulapu.png",
   },
   {
@@ -165,8 +174,6 @@ const CONVENERS: Convener[] = [
     role: "Co-Convener",
     name: "Dr MD OQAIL AHMAD",
     designation: "Assistant Professor",
-    phone: "1111111111",
-    email: "drmoa@vignan.ac.in",
     imageSrc: "/images/leadership/md-oqail-ahmad.png",
   },
   {
@@ -174,8 +181,6 @@ const CONVENERS: Convener[] = [
     role: "Co-Convener",
     name: "Dr Prashant Upadhyay",
     designation: "Associate Professor",
-    phone: "9805406546",
-    email: "drpu_cse@vignan.ac.in",
     imageSrc: "/images/leadership/prashant-upadhyay.png",
   },
 ];
@@ -232,7 +237,7 @@ export default function SpeakersSection() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto">
             {CONFIRMED_SPEAKERS.map((speaker) => {
               const isCyan = speaker.accent === "cyan";
               return (
@@ -289,44 +294,56 @@ export default function SpeakersSection() {
                     </div>
                   </div>
 
-                  {/* Speaker Name & Affiliation */}
+                  {/* Speaker Name & Affiliation / Specialization */}
                   <h3 className="text-lg font-extrabold text-white tracking-tight group-hover:text-cyan-200 transition-colors">
                     {speaker.name}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-snug">
                     {speaker.designation}
                   </p>
-                  <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-900/70 border border-slate-700/70 text-xs font-semibold text-slate-200">
-                    <Building2
-                      className={`w-3.5 h-3.5 flex-shrink-0 ${
-                        isCyan ? "text-cyan-400" : "text-purple-400"
-                      }`}
-                    />
-                    <span>{speaker.affiliation}</span>
-                  </div>
+                  {speaker.affiliation && (
+                    <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-900/70 border border-slate-700/70 text-xs font-semibold text-slate-200">
+                      <Building2
+                        className={`w-3.5 h-3.5 flex-shrink-0 ${
+                          isCyan ? "text-cyan-400" : "text-purple-400"
+                        }`}
+                      />
+                      <span>{speaker.affiliation}</span>
+                    </div>
+                  )}
+                  {speaker.specialization && (
+                    <div className="mt-2.5 px-3 py-1.5 rounded-xl bg-slate-900/70 border border-slate-700/70 text-[11px] text-slate-300 leading-relaxed">
+                      <span className="font-mono uppercase text-[9px] tracking-wider text-purple-300 block mb-0.5">
+                        Specialization
+                      </span>
+                      <span>{speaker.specialization}</span>
+                    </div>
+                  )}
                 </div>
               );
             })}
+          </div>
 
-            {/* Card 3: More Speakers Yet To Be Announced */}
-            <div className="glass-panel rounded-3xl p-6 flex flex-col items-center justify-center text-center border border-dashed border-slate-700/80 hover:border-cyan-500/45 transition-all duration-300 relative overflow-hidden">
-              <div className="w-20 h-20 rounded-full bg-slate-900/80 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-4 shadow-[0_0_20px_rgba(56,189,248,0.15)]">
-                <Users className="w-9 h-9" />
+          {/* Upcoming Speakers Banner */}
+          <div className="mt-6 max-w-2xl mx-auto glass-panel rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 border border-dashed border-slate-700/80 hover:border-cyan-500/45 transition-all duration-300">
+            <div className="flex items-center gap-3.5 text-center sm:text-left flex-col sm:flex-row">
+              <div className="w-12 h-12 rounded-full bg-slate-900/80 border border-cyan-500/30 flex items-center justify-center text-cyan-400 flex-shrink-0 shadow-[0_0_20px_rgba(56,189,248,0.15)]">
+                <Users className="w-6 h-6" />
               </div>
-
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-950/50 border border-cyan-400/30 text-cyan-300 text-[10px] font-mono uppercase tracking-wider mb-3">
-                <Clock className="w-3 h-3" />
-                <span>Upcoming Lineup</span>
-              </span>
-
-              <h3 className="text-base font-bold text-white mb-2">
-                More Speakers &amp; Guests
-              </h3>
-              <p className="text-xs text-slate-400 leading-relaxed max-w-[230px]">
-                Additional keynote, plenary, and invited resource persons are{" "}
-                <strong className="text-cyan-300 font-medium">yet to be announced</strong>.
-              </p>
+              <div>
+                <h3 className="text-sm font-bold text-white">
+                  More Speakers &amp; Guests
+                </h3>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Additional keynote, plenary, and invited resource persons are{" "}
+                  <strong className="text-cyan-300 font-medium">yet to be announced</strong>.
+                </p>
+              </div>
             </div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-950/50 border border-cyan-400/30 text-cyan-300 text-[10px] font-mono uppercase tracking-wider flex-shrink-0">
+              <Clock className="w-3 h-3" />
+              <span>Upcoming Lineup</span>
+            </span>
           </div>
         </div>
 
@@ -420,22 +437,6 @@ export default function SpeakersSection() {
                 <p className="mt-1.5 text-sm text-slate-300">
                   {convener.designation}
                 </p>
-                <div className="mt-4 flex flex-col items-center gap-2 text-sm text-slate-300">
-                  <a
-                    href={`tel:${convener.phone.replace(/[^\d+]/g, "")}`}
-                    className="inline-flex items-center gap-2 hover:text-cyan-300 transition-colors"
-                  >
-                    <Phone className="w-4 h-4 text-cyan-400" aria-hidden="true" />
-                    <span>Phone: {convener.phone}</span>
-                  </a>
-                  <a
-                    href={`mailto:${convener.email}`}
-                    className="inline-flex items-center gap-2 hover:text-cyan-300 transition-colors break-all"
-                  >
-                    <Mail className="w-4 h-4 flex-shrink-0 text-cyan-400" aria-hidden="true" />
-                    <span>Email: {convener.email}</span>
-                  </a>
-                </div>
               </article>
             ))}
           </div>
