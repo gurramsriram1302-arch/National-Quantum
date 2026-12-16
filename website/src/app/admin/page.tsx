@@ -224,9 +224,6 @@ export default function AdminPage() {
                   className="glass-input w-full pl-10 pr-3.5 py-3 rounded-xl text-sm placeholder:text-slate-500"
                 />
               </div>
-              <p className="text-[11px] text-slate-500 font-mono mt-1.5">
-                Default Access Key: <code className="text-cyan-300 font-bold">quantum2026admin</code>
-              </p>
             </div>
 
             <button

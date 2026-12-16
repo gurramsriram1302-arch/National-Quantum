@@ -295,7 +295,7 @@ export default function RegistrationSection() {
                 To Be Announced
               </h3>
               <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                Registration is currently expected to be <strong className="text-cyan-300">FREE</strong> of charge for verified delegates, subject to university confirmation. No payment is required at this stage.
+                Registration fee details for each participant category are being finalised by the university and will be announced shortly. Payment instructions will be shared once confirmed.
               </p>
             </div>
 

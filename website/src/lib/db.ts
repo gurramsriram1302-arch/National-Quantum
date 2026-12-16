@@ -19,7 +19,7 @@ const DEFAULT_ANNOUNCEMENTS: Announcement[] = [
     id: "ann-1",
     title: "Important Update",
     message:
-      "The symposium dates have been updated to 28–29 December 2026. Registration is open with free participant entry.",
+      "The symposium dates have been updated to 28–29 December 2026. Online registration is now open.",
     type: "info",
     isActive: true,
     createdAt: "2026-11-15T00:00:00Z"

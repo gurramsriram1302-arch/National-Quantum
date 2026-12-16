@@ -8,7 +8,7 @@ export default function AnnouncementBanner() {
   const [announcement, setAnnouncement] = useState<Announcement | null>({
     id: "ann-default",
     title: "Official Update",
-    message: "Symposium dates confirmed for 28–29 December 2026. Online registration is now open with free delegate entry.",
+    message: "Symposium dates confirmed for 28–29 December 2026. Online registration is now open.",
     type: "info",
     isActive: true,
     createdAt: "2026-11-15T00:00:00Z",

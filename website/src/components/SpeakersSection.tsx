@@ -3,10 +3,8 @@
 import React from "react";
 import Image from "next/image";
 import {
-  Users,
   Sparkles,
   CheckCircle2,
-  Clock,
   Building2,
 } from "lucide-react";
 import MiniQuantumSphere from "./MiniQuantumSphere";
@@ -322,28 +320,6 @@ export default function SpeakersSection() {
                 </div>
               );
             })}
-          </div>
-
-          {/* Upcoming Speakers Banner */}
-          <div className="mt-6 max-w-2xl mx-auto glass-panel rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 border border-dashed border-slate-700/80 hover:border-cyan-500/45 transition-all duration-300">
-            <div className="flex items-center gap-3.5 text-center sm:text-left flex-col sm:flex-row">
-              <div className="w-12 h-12 rounded-full bg-slate-900/80 border border-cyan-500/30 flex items-center justify-center text-cyan-400 flex-shrink-0 shadow-[0_0_20px_rgba(56,189,248,0.15)]">
-                <Users className="w-6 h-6" />
-              </div>
-              <div>
-                <h3 className="text-sm font-bold text-white">
-                  More Speakers &amp; Guests
-                </h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  Additional keynote, plenary, and invited resource persons are{" "}
-                  <strong className="text-cyan-300 font-medium">yet to be announced</strong>.
-                </p>
-              </div>
-            </div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-950/50 border border-cyan-400/30 text-cyan-300 text-[10px] font-mono uppercase tracking-wider flex-shrink-0">
-              <Clock className="w-3 h-3" />
-              <span>Upcoming Lineup</span>
-            </span>
           </div>
         </div>
 

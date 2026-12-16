@@ -2,8 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import VignanLogo from "./VignanLogo";
-import { Menu, X, ArrowUpRight, ShieldCheck } from "lucide-react";
-import Link from "next/link";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 
 const NAV_LINKS = [
   { name: "Home", href: "#hero" },
@@ -78,17 +77,8 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Action Button & Admin Link */}
-        <div className="hidden md:flex items-center gap-3">
-          <Link
-            href="/admin"
-            className="text-[11px] font-mono text-slate-400 hover:text-cyan-300 flex items-center gap-1 px-2.5 py-1.5 rounded-lg hover:bg-slate-800/50 transition-colors border border-transparent hover:border-slate-700"
-            title="Organiser Admin Portal"
-          >
-            <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
-            <span>Admin</span>
-          </Link>
-
+        {/* Action Button */}
+        <div className="hidden md:flex items-center">
           <a
             href="#registration"
             className="quantum-btn-gradient text-white text-xs font-semibold px-4 py-2 rounded-full flex items-center gap-1.5 shadow-[0_0_20px_rgba(124,58,237,0.4)] hover:shadow-[0_0_25px_rgba(56,189,248,0.6)] transition-all"
@@ -128,15 +118,7 @@ export default function Navbar() {
               </a>
             );
           })}
-          <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
-            <Link
-              href="/admin"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-xs font-mono text-slate-400 hover:text-cyan-300 flex items-center gap-1.5"
-            >
-              <ShieldCheck className="w-4 h-4 text-cyan-400" />
-              <span>Admin Portal</span>
-            </Link>
+          <div className="pt-3 border-t border-slate-800 flex items-center justify-end">
             <a
               href="#registration"
               onClick={() => setMobileMenuOpen(false)}

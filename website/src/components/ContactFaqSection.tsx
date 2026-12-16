@@ -19,7 +19,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Is there a registration fee?",
-    a: "Registration is currently expected to be FREE for all participant categories, subject to university confirmation. No payment gateway or fee collection is active at this stage. Any updates will be officially notified to registered delegates."
+    a: "Yes. Registration fee details for each participant category are being finalised by the university and will be announced shortly. No online payment is collected on this form at this stage; payment details will be shared on this website and with registered participants."
   },
   {
     q: "Will there be a paper submission?",
