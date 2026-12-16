@@ -14,6 +14,7 @@
  */
 
 var SHEET_NAME = "Registrations";
+var SCREENSHOT_FOLDER_NAME = "NSQC 2026 Payment Screenshots";
 var SHARED_SECRET = ""; // Optional: set a secret string to match GOOGLE_SHEETS_SECRET
 
 var HEADERS = [
@@ -34,7 +35,8 @@ var HEADERS = [
   "WhatsApp Number",
   "UTR Number",
   "Amount (INR)",
-  "Payment Status"
+  "Payment Status",
+  "Payment Screenshot"
 ];
 
 function jsonResponse(obj) {
@@ -89,8 +91,30 @@ function rowToObject(row) {
     whatsappNumber: row[14] ? String(row[14]) : "",
     utrNumber: row[15] ? String(row[15]) : "",
     paymentAmount: row[16] !== "" && row[16] !== undefined ? Number(row[16]) : undefined,
-    paymentStatus: row[17] ? String(row[17]) : "Pending Verification"
+    paymentStatus: row[17] ? String(row[17]) : "Pending Verification",
+    paymentScreenshotUrl: row[18] ? String(row[18]) : ""
   };
+}
+
+function saveScreenshotToDrive(dataUrl, regId, fullName) {
+  if (!dataUrl || typeof dataUrl !== "string") return "";
+  var match = dataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+  if (!match) return "";
+
+  var mimeType = match[1];
+  var base64Body = match[2];
+  var ext = mimeType.indexOf("png") !== -1 ? "png" : mimeType.indexOf("webp") !== -1 ? "webp" : "jpg";
+  var safeName = String(fullName || "Delegate").replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 40);
+  var fileName = regId + "_" + safeName + "." + ext;
+
+  var folders = DriveApp.getFoldersByName(SCREENSHOT_FOLDER_NAME);
+  var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(SCREENSHOT_FOLDER_NAME);
+
+  var bytes = Utilities.base64Decode(base64Body);
+  var blob = Utilities.newBlob(bytes, mimeType, fileName);
+  var file = folder.createFile(blob);
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  return file.getUrl();
 }
 
 function listRegistrations(sheet) {
@@ -191,6 +215,7 @@ function doPost(e) {
       var now = new Date().toISOString();
       var internalId = "reg-" + Date.now() + "-" + Math.random().toString(36).substring(2, 7);
       var regId = generateUniqueRegId(existingRows);
+      var screenshotUrl = saveScreenshotToDrive(input.paymentScreenshot, regId, input.fullName);
 
       var newRow = [
         internalId,
@@ -210,7 +235,8 @@ function doPost(e) {
         String(input.whatsappNumber || "").trim(),
         utr,
         input.paymentAmount !== undefined ? Number(input.paymentAmount) : 0,
-        "Pending Verification"
+        "Pending Verification",
+        screenshotUrl
       ];
 
       sheet.appendRow(newRow);

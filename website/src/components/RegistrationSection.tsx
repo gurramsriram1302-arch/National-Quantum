@@ -29,6 +29,9 @@ import {
   Check,
   ExternalLink,
   ShieldCheck,
+  Upload,
+  Image as ImageIcon,
+  X,
 } from "lucide-react";
 import { ParticipantCategory, Registration } from "@/lib/types";
 import {
@@ -62,6 +65,44 @@ const DESIGNATIONS = [
   "Other",
 ];
 
+const MAX_RAW_FILE_BYTES = 8 * 1024 * 1024;
+
+function compressImageToDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Could not read the selected image."));
+    reader.onload = () => {
+      const result = typeof reader.result === "string" ? reader.result : "";
+      if (!result) {
+        reject(new Error("Empty image data."));
+        return;
+      }
+
+      const img = new window.Image();
+      img.onerror = () => reject(new Error("Invalid image file."));
+      img.onload = () => {
+        const maxWidth = 1200;
+        const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+        const width = Math.round(img.width * scale);
+        const height = Math.round(img.height * scale);
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          resolve(result);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL("image/jpeg", 0.82));
+      };
+      img.src = result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 export default function RegistrationSection() {
   const [formData, setFormData] = useState({
     fullName: "",
@@ -78,6 +119,8 @@ export default function RegistrationSection() {
   });
   const [sameAsMobile, setSameAsMobile] = useState(false);
   const [copiedUpi, setCopiedUpi] = useState(false);
+  const [paymentScreenshot, setPaymentScreenshot] = useState<string>("");
+  const [screenshotName, setScreenshotName] = useState<string>("");
 
   const { upiId, payeeName, isDemo: isDemoUpi } = getUpiConfig();
   const selectedFee = formData.category ? getFeeForCategory(formData.category) : null;
@@ -117,6 +160,8 @@ export default function RegistrationSection() {
     });
     if (name === "whatsappNumber" && sameAsMobile && value !== formData.mobileNumber) {
       setSameAsMobile(false);
+      setPaymentScreenshot("");
+      setScreenshotName("");
     }
     if (errorMsg) setErrorMsg(null);
   };
@@ -136,6 +181,34 @@ export default function RegistrationSection() {
       window.setTimeout(() => setCopiedUpi(false), 2000);
     } catch {
       // ignore clipboard errors
+    }
+  };
+
+  const handleScreenshotChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setErrorMsg(null);
+
+    if (!/^image\/(png|jpeg|jpg|webp)$/i.test(file.type)) {
+      setErrorMsg("Please upload a PNG, JPG, or WEBP screenshot of your payment.");
+      e.target.value = "";
+      return;
+    }
+
+    if (file.size > MAX_RAW_FILE_BYTES) {
+      setErrorMsg("Screenshot file is too large (max 8 MB).");
+      e.target.value = "";
+      return;
+    }
+
+    try {
+      const compressed = await compressImageToDataUrl(file);
+      setPaymentScreenshot(compressed);
+      setScreenshotName(file.name);
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error ? err.message : "Failed to process payment screenshot."
+      );
     }
   };
 
@@ -192,13 +265,18 @@ export default function RegistrationSection() {
       return;
     }
 
+    if (!paymentScreenshot) {
+      setErrorMsg("Please upload a screenshot of your UPI payment receipt.");
+      return;
+    }
+
     setLoading(true);
 
     try {
       const res = await fetch("/api/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, paymentScreenshot }),
       });
 
       const data = await res.json();
@@ -227,6 +305,8 @@ export default function RegistrationSection() {
         utrNumber: "",
       });
       setSameAsMobile(false);
+      setPaymentScreenshot("");
+      setScreenshotName("");
     } catch (err: unknown) {
       if (err instanceof Error) {
         setErrorMsg(err.message);
@@ -356,12 +436,12 @@ export default function RegistrationSection() {
               </p>
             </div>
 
-            {/* Paper & Abstract Submission Notice */}
+            {/* No Paper / Abstract Submission Notice */}
             <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800 text-xs text-slate-400 leading-relaxed">
               <strong className="text-slate-200 block mb-1">
                 Paper &amp; Abstract Submissions:
               </strong>
-              Paper and abstract submission arrangements are pending confirmation. Submission portal guidelines and deadlines will be announced shortly.
+              There is <strong className="text-slate-200">no paper or abstract submission</strong> for this symposium. Registration is for participant attendance across all technical sessions and talks.
             </div>
 
             {/* Accommodation Not Provided Notice */}
@@ -833,6 +913,65 @@ export default function RegistrationSection() {
                     <p className="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
                       Your UTR will be verified manually by the organising team. Once approved, log in via <strong className="text-cyan-300">Already Registered</strong> to unlock your Delegate Pass and WhatsApp group.
                     </p>
+                  </div>
+
+                  {/* Payment Screenshot Upload */}
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      Payment Screenshot <span className="text-cyan-400">*</span>
+                    </label>
+
+                    {!paymentScreenshot ? (
+                      <label className="flex flex-col items-center justify-center gap-2 p-4 rounded-xl border border-dashed border-cyan-500/40 bg-slate-950/70 hover:bg-slate-900/80 hover:border-cyan-400/70 cursor-pointer transition-all text-center">
+                        <div className="p-2 rounded-lg bg-cyan-950/60 text-cyan-300 border border-cyan-400/30">
+                          <Upload className="w-4 h-4" />
+                        </div>
+                        <div className="text-xs text-slate-300">
+                          <span className="font-semibold text-cyan-300">Click to upload</span> UPI payment screenshot
+                        </div>
+                        <span className="text-[10px] font-mono text-slate-500">
+                          PNG, JPG or WEBP (GPay / PhonePe / Paytm receipt)
+                        </span>
+                        <input
+                          type="file"
+                          accept="image/png,image/jpeg,image/webp"
+                          onChange={handleScreenshotChange}
+                          className="hidden"
+                        />
+                      </label>
+                    ) : (
+                      <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950/80 border border-emerald-500/40">
+                        <div className="flex items-center gap-3 min-w-0">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={paymentScreenshot}
+                            alt="Uploaded payment screenshot preview"
+                            className="w-12 h-12 rounded-lg object-cover border border-slate-700 flex-shrink-0"
+                          />
+                          <div className="min-w-0">
+                            <p className="text-xs font-semibold text-emerald-300 flex items-center gap-1">
+                              <ImageIcon className="w-3.5 h-3.5 flex-shrink-0" />
+                              <span>Screenshot attached</span>
+                            </p>
+                            <p className="text-[11px] text-slate-400 truncate font-mono">
+                              {screenshotName}
+                            </p>
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPaymentScreenshot("");
+                            setScreenshotName("");
+                          }}
+                          className="p-1.5 rounded-lg bg-slate-800 hover:bg-red-900/50 text-slate-400 hover:text-red-300 transition-colors flex-shrink-0"
+                          title="Remove screenshot"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
 

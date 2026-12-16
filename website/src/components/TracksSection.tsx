@@ -287,7 +287,7 @@ export default function TracksSection() {
             {/* Footer Buttons */}
             <div className="flex items-center justify-between pt-4 border-t border-slate-800">
               <span className="text-[11px] text-slate-400 font-mono">
-                Call for papers to be announced
+                Symposium Thematic Track
               </span>
               <a
                 href="#registration"

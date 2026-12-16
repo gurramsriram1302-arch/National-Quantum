@@ -27,6 +27,7 @@ import {
   MessageCircle,
   XCircle,
   Check,
+  ExternalLink,
 } from "lucide-react";
 import { Registration, AdminStats, ParticipantCategory, RegistrationStatus } from "@/lib/types";
 import { DEFAULT_WHATSAPP_GROUP_URL } from "@/lib/constants";
@@ -520,8 +521,19 @@ export default function AdminPage() {
                             <div className="font-mono text-cyan-200 font-semibold">
                               {r.utrNumber || "—"}
                             </div>
-                            <div className="text-[11px] text-slate-400 font-mono">
-                              {r.paymentAmount !== undefined ? `₹${r.paymentAmount}` : "—"}
+                            <div className="text-[11px] text-slate-400 font-mono flex items-center gap-2">
+                              <span>{r.paymentAmount !== undefined ? `₹${r.paymentAmount}` : "—"}</span>
+                              {r.paymentScreenshotUrl && (
+                                <a
+                                  href={r.paymentScreenshotUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="text-cyan-300 hover:text-cyan-200 underline inline-flex items-center gap-0.5"
+                                >
+                                  <span>Proof</span>
+                                  <ExternalLink className="w-2.5 h-2.5" />
+                                </a>
+                              )}
                             </div>
                           </td>
                           <td className="py-3.5 px-4">
@@ -726,23 +738,39 @@ export default function AdminPage() {
               )}
 
               {/* Payment & UTR Details */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 rounded-xl bg-slate-900/60 border border-cyan-500/25">
-                <div>
-                  <span className="text-[10px] font-mono uppercase text-slate-500 block">UTR Number</span>
-                  <span className="font-mono font-bold text-cyan-300">{selectedReg.utrNumber || "—"}</span>
+              <div className="p-3 rounded-xl bg-slate-900/60 border border-cyan-500/25 space-y-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <span className="text-[10px] font-mono uppercase text-slate-500 block">UTR Number</span>
+                    <span className="font-mono font-bold text-cyan-300">{selectedReg.utrNumber || "—"}</span>
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-mono uppercase text-slate-500 block">Amount</span>
+                    <span className="font-mono font-bold text-white">
+                      {selectedReg.paymentAmount !== undefined ? `₹${selectedReg.paymentAmount}` : "—"}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-mono uppercase text-slate-500 block">Payment Status</span>
+                    <span className="font-semibold text-emerald-300">
+                      {selectedReg.paymentStatus || "Pending Verification"}
+                    </span>
+                  </div>
                 </div>
-                <div>
-                  <span className="text-[10px] font-mono uppercase text-slate-500 block">Amount</span>
-                  <span className="font-mono font-bold text-white">
-                    {selectedReg.paymentAmount !== undefined ? `₹${selectedReg.paymentAmount}` : "—"}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-[10px] font-mono uppercase text-slate-500 block">Payment Status</span>
-                  <span className="font-semibold text-emerald-300">
-                    {selectedReg.paymentStatus || "Pending Verification"}
-                  </span>
-                </div>
+                {selectedReg.paymentScreenshotUrl && (
+                  <div className="pt-2 border-t border-slate-800 flex items-center justify-between">
+                    <span className="text-[11px] text-slate-400">Payment Receipt Screenshot</span>
+                    <a
+                      href={selectedReg.paymentScreenshotUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3 py-1.5 rounded-lg bg-cyan-950/70 hover:bg-cyan-900/70 border border-cyan-400/40 text-cyan-200 text-xs font-semibold inline-flex items-center gap-1.5"
+                    >
+                      <span>Open Payment Screenshot</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                )}
               </div>
 
               {/* Status Manager */}

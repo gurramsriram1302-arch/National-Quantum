@@ -25,6 +25,7 @@ export interface Registration {
   utrNumber?: string;
   paymentAmount?: number;
   paymentStatus?: PaymentStatus;
+  paymentScreenshotUrl?: string;
   status: RegistrationStatus;
   createdAt: string;
   updatedAt?: string;
@@ -43,6 +44,7 @@ export interface RegistrationInput {
   areasOfInterest?: string;
   utrNumber: string;
   paymentAmount?: number;
+  paymentScreenshot?: string;
 }
 
 export interface SpeakerCategory {

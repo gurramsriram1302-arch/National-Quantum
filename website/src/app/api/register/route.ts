@@ -32,6 +32,14 @@ function isValidUtr(utr: string): boolean {
   return true;
 }
 
+function isValidScreenshot(dataUrl: unknown): dataUrl is string {
+  if (typeof dataUrl !== "string") return false;
+  const match = dataUrl.match(/^data:image\/(png|jpeg|jpg|webp);base64,([A-Za-z0-9+/=]+)$/i);
+  if (!match) return false;
+  // ~3 MB max base64 payload
+  return match[2].length <= 4_200_000;
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
@@ -46,7 +54,8 @@ export async function POST(req: NextRequest) {
       category,
       cityState,
       areasOfInterest,
-      utrNumber
+      utrNumber,
+      paymentScreenshot
     } = body;
 
     // Field validations
@@ -120,6 +129,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (!isValidScreenshot(paymentScreenshot)) {
+      return NextResponse.json(
+        {
+          error:
+            "Please upload a valid payment screenshot (PNG, JPG, or WEBP under 3 MB)."
+        },
+        { status: 400 }
+      );
+    }
+
     const parsedCategory = category as ParticipantCategory;
     const paymentAmount = getFeeForCategory(parsedCategory);
 
@@ -135,7 +154,8 @@ export async function POST(req: NextRequest) {
       cityState: cityState.trim(),
       areasOfInterest: typeof areasOfInterest === "string" ? areasOfInterest.trim() : "",
       utrNumber: utrNumber.replace(/[\s-]/g, "").toUpperCase(),
-      paymentAmount
+      paymentAmount,
+      paymentScreenshot
     };
 
     const result = await createRegistration(inputData);

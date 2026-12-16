@@ -85,10 +85,10 @@ const DAY_1_SCHEDULE: ScheduleItem[] = [
     day: 1,
     date: "28 December 2026",
     time: "13:45 – 15:15",
-    title: "Paper Session PS-1",
+    title: "Technical Session TS-1",
     type: "paper-session",
     venue: "Parallel Halls A & B",
-    notes: "Contributed research paper presentations: Quantum Algorithms & Hardware Platforms."
+    notes: "Expert technical sessions: Quantum Algorithms & Hardware Platforms."
   },
   {
     id: "d1-7",
@@ -155,10 +155,10 @@ const DAY_2_SCHEDULE: ScheduleItem[] = [
     day: 2,
     date: "29 December 2026",
     time: "11:05 – 12:35",
-    title: "Paper Session PS-2",
+    title: "Technical Session TS-2",
     type: "paper-session",
     venue: "Parallel Halls A & B",
-    notes: "Contributed paper presentations: Quantum Applications, Chemistry Simulations & QML."
+    notes: "Technical talks & demonstrations: Quantum Applications, Chemistry Simulations & QML."
   },
   {
     id: "d2-5",
@@ -188,10 +188,10 @@ const DAY_2_SCHEDULE: ScheduleItem[] = [
     day: 2,
     date: "29 December 2026",
     time: "14:15 – 15:45",
-    title: "Paper Session PS-3 & Panel Discussion",
+    title: "Technical Session TS-3 & Panel Discussion",
     type: "panel",
     venue: "Main Auditorium",
-    notes: "Selected oral presentations followed by panel discussion on 'The Quantum Leap: Academia & Industry Roadmap'."
+    notes: "Special technical talks followed by panel discussion on 'The Quantum Leap: Academia & Industry Roadmap'."
   },
   {
     id: "d2-8",
@@ -201,7 +201,7 @@ const DAY_2_SCHEDULE: ScheduleItem[] = [
     title: "Valedictory Session",
     type: "valedictory",
     venue: "Main Auditorium",
-    notes: "Best paper awards, symposium concluding remarks, feedback collection, and distribution of participation certificates."
+    notes: "Symposium concluding remarks, feedback collection, and distribution of participation certificates."
   },
 ];
 
@@ -391,7 +391,7 @@ END:VCALENDAR`;
           </h2>
 
           <p className="mt-4 text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed">
-            A two-day scientific programme featuring keynote talks, plenary sessions, paper presentations, panel discussions and interactions.
+            A two-day scientific programme featuring keynote talks, plenary sessions, technical sessions, panel discussions and interactions.
           </p>
 
           {/* Caution Alert Pill */}
@@ -421,7 +421,7 @@ END:VCALENDAR`;
               {[
                 { id: "all", label: "All Sessions" },
                 { id: "keynote", label: "Keynotes & Plenary" },
-                { id: "papers", label: "Paper Sessions" },
+                { id: "papers", label: "Technical Sessions" },
                 { id: "breaks", label: "Networking & Breaks" },
               ].map((f) => (
                 <button

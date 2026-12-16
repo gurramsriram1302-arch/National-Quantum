@@ -193,7 +193,8 @@ export async function createRegistration(
     cityState: input.cityState.trim(),
     areasOfInterest: input.areasOfInterest?.trim() || "",
     utrNumber: input.utrNumber.replace(/[\s-]/g, "").toUpperCase(),
-    paymentAmount: input.paymentAmount ?? 0
+    paymentAmount: input.paymentAmount ?? 0,
+    paymentScreenshot: input.paymentScreenshot
   };
 
   if (isGoogleSheetsEnabled()) {
@@ -269,10 +270,38 @@ export async function createRegistration(
   }
 
   const existingIds = new Set(registrations.map((r) => r.registrationId));
+  const registrationId = generateCandidateRegistrationId(existingIds);
+
+  let paymentScreenshotUrl = "";
+  if (normalizedInput.paymentScreenshot) {
+    const match = normalizedInput.paymentScreenshot.match(
+      /^data:(image\/(?:png|jpeg|jpg|webp));base64,(.+)$/i
+    );
+    if (match) {
+      try {
+        const mime = match[1].toLowerCase();
+        const ext = mime.includes("png") ? "png" : mime.includes("webp") ? "webp" : "jpg";
+        const uploadDir = path.join(process.cwd(), "public", "uploads", "payments");
+        if (!fs.existsSync(uploadDir)) {
+          fs.mkdirSync(uploadDir, { recursive: true });
+        }
+        const fileName = `${registrationId}.${ext}`;
+        fs.writeFileSync(path.join(uploadDir, fileName), Buffer.from(match[2], "base64"));
+        paymentScreenshotUrl = `/uploads/payments/${fileName}`;
+      } catch (err) {
+        console.error("Failed to save local payment screenshot:", err);
+      }
+    }
+  }
+
+  const { paymentScreenshot: _unusedScreenshot, ...restInput } = normalizedInput;
+  void _unusedScreenshot;
+
   const newReg: Registration = {
     id: `reg-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
-    registrationId: generateCandidateRegistrationId(existingIds),
-    ...normalizedInput,
+    registrationId,
+    ...restInput,
+    paymentScreenshotUrl,
     paymentStatus: "Pending Verification",
     status: "Pending",
     createdAt: new Date().toISOString()

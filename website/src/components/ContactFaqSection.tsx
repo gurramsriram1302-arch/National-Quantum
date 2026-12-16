@@ -22,8 +22,8 @@ const FAQ_ITEMS = [
     a: "Yes. Registration fee details for each participant category are being finalised by the university and will be announced shortly. No online payment is collected on this form at this stage; payment details will be shared on this website and with registered participants."
   },
   {
-    q: "Will there be a paper submission?",
-    a: "Paper and abstract submission arrangements are pending confirmation by the technical program committee. Official call-for-papers guidelines, formatting templates, and review timelines will be announced on this website shortly."
+    q: "Is there any paper or abstract submission?",
+    a: "No. There is no paper or abstract submission for this symposium. Registration covers full participation in keynote talks, technical sessions, and interactive discussions across both days."
   },
   {
     q: "How will I receive my registration confirmation?",

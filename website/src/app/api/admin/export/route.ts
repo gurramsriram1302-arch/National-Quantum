@@ -24,6 +24,7 @@ export async function GET(req: NextRequest) {
     "UTR Number",
     "Amount (INR)",
     "Payment Status",
+    "Payment Screenshot",
     "Status",
     "Registration Date"
   ];
@@ -46,6 +47,7 @@ export async function GET(req: NextRequest) {
       `"${(r.utrNumber || "").replace(/"/g, '""')}"`,
       `"${r.paymentAmount !== undefined ? r.paymentAmount : ""}"`,
       `"${(r.paymentStatus || "Pending Verification").replace(/"/g, '""')}"`,
+      `"${(r.paymentScreenshotUrl || "").replace(/"/g, '""')}"`,
       `"${r.status.replace(/"/g, '""')}"`,
       `"${new Date(r.createdAt).toLocaleString("en-IN")}"`
     ];
