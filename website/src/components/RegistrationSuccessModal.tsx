@@ -4,6 +4,7 @@ import React, { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import confetti from "canvas-confetti";
 import Image from "next/image";
+import { QRCodeSVG } from "qrcode.react";
 import {
   CheckCircle2,
   Calendar,
@@ -21,7 +22,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { Registration } from "@/lib/types";
-import { DEFAULT_WHATSAPP_GROUP_URL } from "@/lib/constants";
+import { DEFAULT_WHATSAPP_GROUP_URL, VENUE_MAP_URL } from "@/lib/constants";
 
 interface RegistrationSuccessModalProps {
   registration: Registration;
@@ -123,8 +124,8 @@ export default function RegistrationSuccessModal({
         </div>
 
         {/* Delegate Details Body */}
-        <div className="p-6 space-y-5 bg-white">
-          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div className="p-5 space-y-4 bg-white">
+          <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
             <div>
               <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block">
                 Participant Name
@@ -202,9 +203,9 @@ export default function RegistrationSuccessModal({
             )}
           </div>
 
-          {/* Event Schedule & WhatsApp QR Footer */}
-          <div className="flex items-center justify-between gap-5 pt-4 border-t border-slate-200">
-            <div className="space-y-1.5 text-xs text-slate-700">
+          {/* Event Schedule, Venue Map & WhatsApp QR Footer */}
+          <div className="flex items-center justify-between gap-4 pt-3.5 border-t border-slate-200">
+            <div className="space-y-1 text-xs text-slate-700 min-w-0">
               <p className="font-bold text-slate-900 text-sm">Symposium Details</p>
               <p>
                 <strong>Dates:</strong> 28–29 December 2026
@@ -213,22 +214,46 @@ export default function RegistrationSuccessModal({
                 <strong>Venue:</strong> Vignan&apos;s Foundation for Science, Technology &amp;
                 Research, Vadlamudi, Guntur, Andhra Pradesh
               </p>
-              <p className="text-[11px] text-slate-500 pt-1">
+              <p className="break-all">
+                <strong>Directions:</strong>{" "}
+                <a
+                  href={VENUE_MAP_URL}
+                  className="text-sky-700 underline font-mono text-[11px]"
+                >
+                  {VENUE_MAP_URL}
+                </a>
+              </p>
+              <p className="text-[11px] text-slate-500 pt-0.5">
                 Please present your Delegate ID (<strong>{registration.registrationId}</strong>) at
                 the registration desk during event check-in.
               </p>
             </div>
 
-            <div className="flex flex-col items-center flex-shrink-0 p-2.5 rounded-xl border border-slate-200 bg-slate-50">
-              <Image
-                src="/images/whatsapp-group-qr.png"
-                alt="Scan to join the symposium WhatsApp group"
-                width={88}
-                height={88}
-              />
-              <span className="text-[9px] font-mono uppercase tracking-wider text-slate-600 mt-1.5">
-                WhatsApp Group
-              </span>
+            <div className="flex items-center gap-2.5 flex-shrink-0">
+              <div className="flex flex-col items-center p-2 rounded-xl border border-slate-200 bg-slate-50">
+                <QRCodeSVG
+                  value={VENUE_MAP_URL}
+                  size={78}
+                  level="M"
+                  bgColor="#ffffff"
+                  fgColor="#071426"
+                />
+                <span className="text-[9px] font-mono uppercase tracking-wider text-slate-600 mt-1">
+                  Venue Map
+                </span>
+              </div>
+
+              <div className="flex flex-col items-center p-2 rounded-xl border border-slate-200 bg-slate-50">
+                <Image
+                  src="/images/whatsapp-group-qr.png"
+                  alt="Scan to join the symposium WhatsApp group"
+                  width={78}
+                  height={78}
+                />
+                <span className="text-[9px] font-mono uppercase tracking-wider text-slate-600 mt-1">
+                  WhatsApp Group
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -386,25 +411,55 @@ export default function RegistrationSuccessModal({
                   <Calendar className="w-3 h-3 text-cyan-400" />
                   28–29 Dec 2026
                 </span>
-                <span className="hidden sm:inline-flex items-center gap-1">
+                <a
+                  href={VENUE_MAP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden sm:inline-flex items-center gap-1 hover:text-cyan-300 transition-colors"
+                >
                   <MapPin className="w-3 h-3 text-purple-400" />
-                  Vignan&apos;s, Vadlamudi
-                </span>
+                  <span>Vignan&apos;s, Vadlamudi</span>
+                </a>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
-              <div className="flex items-center gap-2 text-white font-semibold truncate">
-                <User className="w-3.5 h-3.5 text-purple-400 flex-shrink-0" />
-                <span className="truncate">{registration.fullName}</span>
+            <div className="flex items-center justify-between gap-3">
+              <div className="grid grid-cols-1 gap-1.5 text-xs min-w-0 flex-1">
+                <div className="flex items-center gap-2 text-white font-semibold truncate">
+                  <User className="w-3.5 h-3.5 text-purple-400 flex-shrink-0" />
+                  <span className="truncate">{registration.fullName}</span>
+                </div>
+                <div className="flex items-center gap-2 text-slate-300 truncate">
+                  <Tag className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" />
+                  <span className="truncate">{registration.category}</span>
+                </div>
+                <div className="flex items-center gap-2 text-slate-400 truncate">
+                  <Building className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                  <span className="truncate">{registration.institution}</span>
+                </div>
+                <a
+                  href={VENUE_MAP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[11px] font-mono text-cyan-300 hover:text-cyan-200 underline underline-offset-2 truncate pt-0.5"
+                >
+                  <MapPin className="w-3.5 h-3.5 text-purple-400 flex-shrink-0" />
+                  <span className="truncate">Venue Directions (Google Maps)</span>
+                  <ExternalLink className="w-3 h-3 flex-shrink-0" />
+                </a>
               </div>
-              <div className="flex items-center gap-2 text-slate-300 truncate">
-                <Tag className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" />
-                <span className="truncate">{registration.category}</span>
-              </div>
-              <div className="flex items-center gap-2 text-slate-400 sm:col-span-2 truncate">
-                <Building className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
-                <span className="truncate">{registration.institution}</span>
+
+              <div className="flex flex-col items-center flex-shrink-0 p-1.5 rounded-xl bg-white shadow">
+                <QRCodeSVG
+                  value={VENUE_MAP_URL}
+                  size={56}
+                  level="M"
+                  bgColor="#ffffff"
+                  fgColor="#071426"
+                />
+                <span className="text-[8px] font-mono font-bold uppercase text-slate-700 mt-0.5">
+                  Venue QR
+                </span>
               </div>
             </div>
           </div>
