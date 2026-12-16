@@ -73,10 +73,15 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const isConfirmed = registration.status === "Confirmed";
+
     return NextResponse.json({
-      message: "Delegate verified successfully.",
+      message: isConfirmed
+        ? "Delegate verified successfully."
+        : "Registration found — payment verification is currently pending.",
       registration,
-      whatsappGroupUrl: getWhatsappGroupUrl()
+      // Gate WhatsApp group invite behind Confirmed status
+      whatsappGroupUrl: isConfirmed ? getWhatsappGroupUrl() : undefined
     });
   } catch (err) {
     console.error("Delegate lookup error:", err);

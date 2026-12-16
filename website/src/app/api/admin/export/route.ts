@@ -21,6 +21,9 @@ export async function GET(req: NextRequest) {
     "Category",
     "City & State",
     "Areas of Interest",
+    "UTR Number",
+    "Amount (INR)",
+    "Payment Status",
     "Status",
     "Registration Date"
   ];
@@ -40,6 +43,9 @@ export async function GET(req: NextRequest) {
       `"${r.category.replace(/"/g, '""')}"`,
       `"${r.cityState.replace(/"/g, '""')}"`,
       `"${(r.areasOfInterest || "").replace(/"/g, '""')}"`,
+      `"${(r.utrNumber || "").replace(/"/g, '""')}"`,
+      `"${r.paymentAmount !== undefined ? r.paymentAmount : ""}"`,
+      `"${(r.paymentStatus || "Pending Verification").replace(/"/g, '""')}"`,
       `"${r.status.replace(/"/g, '""')}"`,
       `"${new Date(r.createdAt).toLocaleString("en-IN")}"`
     ];

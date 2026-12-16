@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { QRCodeSVG } from "qrcode.react";
 import {
   UserPlus,
   Calendar,
@@ -22,8 +23,20 @@ import {
   KeyRound,
   ArrowRight,
   MessageCircle,
+  QrCode,
+  IndianRupee,
+  Copy,
+  Check,
+  ExternalLink,
+  ShieldCheck,
 } from "lucide-react";
 import { ParticipantCategory, Registration } from "@/lib/types";
+import {
+  PARTICIPANT_FEES,
+  getFeeForCategory,
+  getUpiConfig,
+  buildUpiPaymentUri,
+} from "@/lib/constants";
 import RegistrationSuccessModal from "./RegistrationSuccessModal";
 
 const PARTICIPANT_CATEGORIES: ParticipantCategory[] = [
@@ -61,8 +74,14 @@ export default function RegistrationSection() {
     category: "" as ParticipantCategory | "",
     cityState: "",
     areasOfInterest: "",
+    utrNumber: "",
   });
   const [sameAsMobile, setSameAsMobile] = useState(false);
+  const [copiedUpi, setCopiedUpi] = useState(false);
+
+  const { upiId, payeeName, isDemo: isDemoUpi } = getUpiConfig();
+  const selectedFee = formData.category ? getFeeForCategory(formData.category) : null;
+  const upiUri = selectedFee !== null ? buildUpiPaymentUri(selectedFee) : "";
 
   const [activeTab, setActiveTab] = useState<"register" | "login">("register");
   const [loading, setLoading] = useState(false);
@@ -110,6 +129,16 @@ export default function RegistrationSection() {
     }
   };
 
+  const handleCopyUpi = async () => {
+    try {
+      await navigator.clipboard.writeText(upiId);
+      setCopiedUpi(true);
+      window.setTimeout(() => setCopiedUpi(false), 2000);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
@@ -153,6 +182,16 @@ export default function RegistrationSection() {
       return;
     }
 
+    const cleanUtr = formData.utrNumber.replace(/[\s-]/g, "");
+    if (
+      !/^[A-Za-z0-9]{10,24}$/.test(cleanUtr) ||
+      /^(.)\1+$/.test(cleanUtr) ||
+      ["1234567890", "123456789012", "0987654321", "9876543210"].includes(cleanUtr)
+    ) {
+      setErrorMsg("Please complete the UPI payment and enter a valid 12-digit UTR / Transaction ID.");
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -185,6 +224,7 @@ export default function RegistrationSection() {
         category: "",
         cityState: "",
         areasOfInterest: "",
+        utrNumber: "",
       });
       setSameAsMobile(false);
     } catch (err: unknown) {
@@ -281,21 +321,38 @@ export default function RegistrationSection() {
               </div>
             </div>
 
-            {/* Registration Fee Highlight Card (Slide 4 Left) */}
-            <div className="rounded-2xl p-6 bg-gradient-to-r from-purple-950/50 via-slate-900/60 to-cyan-950/50 border border-purple-500/30 shadow-[0_0_25px_rgba(139,92,246,0.2)]">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="p-2 rounded-lg bg-purple-900/60 text-purple-300">
-                  <Ticket className="w-5 h-5" />
+            {/* Registration Fee Highlight Card (UPI QR + UTR Verification) */}
+            <div className="rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-purple-950/50 via-slate-900/60 to-cyan-950/50 border border-purple-500/30 shadow-[0_0_25px_rgba(139,92,246,0.2)]">
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <div className="flex items-center gap-2.5">
+                  <div className="p-2 rounded-lg bg-purple-900/60 text-purple-300">
+                    <Ticket className="w-5 h-5" />
+                  </div>
+                  <span className="text-xs font-mono uppercase tracking-wider text-purple-300 font-semibold">
+                    Registration Fee (UPI)
+                  </span>
                 </div>
-                <span className="text-xs font-mono uppercase tracking-wider text-purple-300 font-semibold">
-                  Registration Fee
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-950/60 border border-amber-400/40 text-amber-300">
+                  Indicative
                 </span>
               </div>
-              <h3 className="text-2xl font-black text-white">
-                To Be Announced
-              </h3>
-              <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                Registration fee details for each participant category are being finalised by the university and will be announced shortly. Payment instructions will be shared once confirmed.
+
+              <div className="space-y-1.5 text-xs mb-3">
+                {PARTICIPANT_CATEGORIES.map((cat) => (
+                  <div
+                    key={cat}
+                    className="flex items-center justify-between py-1 border-b border-slate-800/70 last:border-b-0"
+                  >
+                    <span className="text-slate-300">{cat}</span>
+                    <span className="font-mono font-bold text-cyan-300">
+                      ₹{PARTICIPANT_FEES[cat]}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <p className="text-[11px] text-slate-400 leading-relaxed">
+                Pay via UPI QR inside the form and submit your <strong className="text-slate-200">12-digit UTR</strong>. Once manually verified by our team, log in under <strong className="text-cyan-300">Already Registered</strong> to unlock your Delegate Pass &amp; WhatsApp group.
               </p>
             </div>
 
@@ -666,6 +723,119 @@ export default function RegistrationSection() {
                   </div>
                 </div>
 
+                {/* Step 2: UPI Payment QR & UTR Verification */}
+                <div className="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-slate-900/85 via-[#0b1936]/90 to-purple-950/40 border border-cyan-500/30 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <div className="p-1.5 rounded-lg bg-cyan-950/70 border border-cyan-400/40 text-cyan-300">
+                        <QrCode className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-300 block">
+                          Payment &amp; Verification
+                        </span>
+                        <h4 className="text-sm font-bold text-white">
+                          Scan UPI QR &amp; Enter UTR Number
+                        </h4>
+                      </div>
+                    </div>
+
+                    {selectedFee !== null && (
+                      <div className="px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-400/40 text-emerald-300 text-xs font-mono font-bold flex items-center gap-1">
+                        <IndianRupee className="w-3.5 h-3.5" />
+                        <span>{selectedFee}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {selectedFee === null ? (
+                    <div className="p-4 rounded-xl bg-slate-950/70 border border-dashed border-slate-700 text-center text-xs text-slate-400">
+                      Select your <strong className="text-cyan-300">Participant Category</strong> above to generate the UPI payment QR code for your fee amount.
+                    </div>
+                  ) : (
+                    <div className="flex flex-col sm:flex-row items-center gap-4 p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                      {/* Dynamic UPI QR Code */}
+                      <div className="p-2.5 rounded-2xl bg-white shadow-md flex-shrink-0 flex flex-col items-center">
+                        <QRCodeSVG
+                          value={upiUri}
+                          size={124}
+                          level="M"
+                          bgColor="#ffffff"
+                          fgColor="#071426"
+                        />
+                        <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-slate-700 mt-1">
+                          ₹{selectedFee} • UPI QR
+                        </span>
+                      </div>
+
+                      {/* Payee Account Details & Mobile UPI Button */}
+                      <div className="flex-1 w-full space-y-2.5 text-center sm:text-left">
+                        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                          <span className="text-xs font-bold text-white">{payeeName}</span>
+                          {isDemoUpi && (
+                            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-950/60 border border-amber-400/40 text-amber-300">
+                              Demo Placeholder QR
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex items-center gap-2 p-2 rounded-lg bg-slate-900/90 border border-slate-700/80">
+                          <span className="flex-1 text-left text-[11px] font-mono text-cyan-300 truncate">
+                            {upiId}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={handleCopyUpi}
+                            className="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-white inline-flex items-center gap-1 flex-shrink-0"
+                          >
+                            {copiedUpi ? (
+                              <>
+                                <Check className="w-3 h-3 text-emerald-400" />
+                                <span className="text-emerald-300">Copied</span>
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="w-3 h-3 text-cyan-400" />
+                                <span>Copy ID</span>
+                              </>
+                            )}
+                          </button>
+                        </div>
+
+                        <a
+                          href={upiUri}
+                          className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors"
+                        >
+                          <span>Pay ₹{selectedFee} via UPI App</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* UTR / Transaction ID Input */}
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                      12-Digit UTR / UPI Transaction Reference ID <span className="text-cyan-400">*</span>
+                    </label>
+                    <div className="relative">
+                      <ShieldCheck className="w-4 h-4 text-cyan-400/80 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="text"
+                        name="utrNumber"
+                        placeholder="Enter 12-digit UTR after completing payment (e.g. 435112345678)"
+                        value={formData.utrNumber}
+                        onChange={handleChange}
+                        required
+                        className="glass-input w-full pl-10 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-mono placeholder:text-slate-500 placeholder:font-sans"
+                      />
+                    </div>
+                    <p className="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
+                      Your UTR will be verified manually by the organising team. Once approved, log in via <strong className="text-cyan-300">Already Registered</strong> to unlock your Delegate Pass and WhatsApp group.
+                    </p>
+                  </div>
+                </div>
+
                 {/* Submit Button */}
                 <div className="pt-3">
                   <button
@@ -690,7 +860,7 @@ export default function RegistrationSection() {
               ) : (
               <form onSubmit={handleLookupSubmit} className="space-y-5">
                 <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-xs text-slate-300 leading-relaxed">
-                  Already submitted your registration? Enter the <strong className="text-white">Email Address</strong> and either your <strong className="text-cyan-300">Mobile Number</strong> or <strong className="text-cyan-300">Delegate ID (NSQC-2026-XXXX)</strong> to download your 1-page pass and access the WhatsApp group QR code.
+                  Already submitted your registration &amp; UTR? Enter your <strong className="text-white">Email Address</strong> and either your <strong className="text-cyan-300">Mobile / WhatsApp Number</strong> or <strong className="text-cyan-300">Delegate ID (NSQC-2026-XXXX)</strong> to check verification status, download your 1-page pass, and join the WhatsApp group once approved.
                 </div>
 
                 {/* Registered Email */}

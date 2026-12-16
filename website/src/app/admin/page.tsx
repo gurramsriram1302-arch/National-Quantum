@@ -24,8 +24,12 @@ import {
   Calendar,
   Sparkles,
   Megaphone,
+  MessageCircle,
+  XCircle,
+  Check,
 } from "lucide-react";
 import { Registration, AdminStats, ParticipantCategory, RegistrationStatus } from "@/lib/types";
+import { DEFAULT_WHATSAPP_GROUP_URL } from "@/lib/constants";
 
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
@@ -123,7 +127,16 @@ export default function AdminPage() {
       if (res.ok) {
         fetchRegistrations();
         if (selectedReg && selectedReg.id === id) {
-          setSelectedReg({ ...selectedReg, status: newStatus });
+          setSelectedReg({
+            ...selectedReg,
+            status: newStatus,
+            paymentStatus:
+              newStatus === "Confirmed"
+                ? "Verified"
+                : newStatus === "Cancelled"
+                ? "Rejected"
+                : "Pending Verification",
+          });
         }
       }
     } catch (err) {
@@ -170,6 +183,15 @@ export default function AdminPage() {
     } catch (err) {
       console.error("Announcement error:", err);
     }
+  };
+
+  const buildWhatsappInviteLink = (reg: Registration) => {
+    const raw = (reg.whatsappNumber || reg.mobileNumber || "").replace(/[^0-9]/g, "");
+    const phone = raw.length === 10 ? `91${raw}` : raw;
+    const groupUrl =
+      process.env.NEXT_PUBLIC_WHATSAPP_GROUP_URL?.trim() || DEFAULT_WHATSAPP_GROUP_URL;
+    const msg = `Hello ${reg.fullName}, your payment for NSQC 2026 (Delegate ID: ${reg.registrationId}) has been verified! Join the official symposium WhatsApp group here: ${groupUrl}`;
+    return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
   };
 
   // 1. Login View
@@ -460,6 +482,7 @@ export default function AdminPage() {
                       <th className="py-3.5 px-4">Participant</th>
                       <th className="py-3.5 px-4">Category &amp; Role</th>
                       <th className="py-3.5 px-4">Institution</th>
+                      <th className="py-3.5 px-4">UTR &amp; Fee</th>
                       <th className="py-3.5 px-4">Status</th>
                       <th className="py-3.5 px-4">Registered Date</th>
                       <th className="py-3.5 px-4 text-right">Actions</th>
@@ -468,7 +491,7 @@ export default function AdminPage() {
                   <tbody className="divide-y divide-slate-800/60 font-sans">
                     {registrations.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="py-12 text-center text-slate-500 font-mono">
+                        <td colSpan={8} className="py-12 text-center text-slate-500 font-mono">
                           {loadingData ? "Loading records..." : "No registrations found matching criteria."}
                         </td>
                       </tr>
@@ -494,12 +517,22 @@ export default function AdminPage() {
                             <div className="text-[11px] text-slate-400 truncate">{r.cityState}</div>
                           </td>
                           <td className="py-3.5 px-4">
+                            <div className="font-mono text-cyan-200 font-semibold">
+                              {r.utrNumber || "—"}
+                            </div>
+                            <div className="text-[11px] text-slate-400 font-mono">
+                              {r.paymentAmount !== undefined ? `₹${r.paymentAmount}` : "—"}
+                            </div>
+                          </td>
+                          <td className="py-3.5 px-4">
                             <span
                               className={`px-2.5 py-1 rounded-full text-[10px] font-mono font-bold inline-flex items-center gap-1 ${
                                 r.status === "Confirmed"
                                   ? "bg-emerald-950/60 text-emerald-400 border border-emerald-500/30"
                                   : r.status === "Pending"
                                   ? "bg-amber-950/60 text-amber-400 border border-amber-500/30"
+                                  : r.status === "Cancelled"
+                                  ? "bg-red-950/60 text-red-400 border border-red-500/30"
                                   : "bg-blue-950/60 text-blue-400 border border-blue-500/30"
                               }`}
                             >
@@ -511,7 +544,35 @@ export default function AdminPage() {
                             {new Date(r.createdAt).toLocaleDateString("en-IN")}
                           </td>
                           <td className="py-3.5 px-4 text-right">
-                            <div className="flex items-center justify-end gap-2">
+                            <div className="flex items-center justify-end gap-1.5">
+                              {r.status !== "Confirmed" ? (
+                                <button
+                                  onClick={() => handleStatusChange(r.id, "Confirmed")}
+                                  className="p-1.5 rounded-lg bg-emerald-950/60 hover:bg-emerald-800/60 text-emerald-300 border border-emerald-500/30 transition-colors"
+                                  title="Verify UTR & Approve"
+                                >
+                                  <Check className="w-3.5 h-3.5" />
+                                </button>
+                              ) : (
+                                <a
+                                  href={buildWhatsappInviteLink(r)}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="p-1.5 rounded-lg bg-emerald-950/60 hover:bg-emerald-800/60 text-emerald-300 border border-emerald-500/30 transition-colors"
+                                  title="Send WhatsApp Group Invite"
+                                >
+                                  <MessageCircle className="w-3.5 h-3.5" />
+                                </a>
+                              )}
+                              {r.status === "Pending" && (
+                                <button
+                                  onClick={() => handleStatusChange(r.id, "Cancelled")}
+                                  className="p-1.5 rounded-lg bg-red-950/50 hover:bg-red-900/50 text-red-300 border border-red-500/30 transition-colors"
+                                  title="Reject Invalid UTR"
+                                >
+                                  <XCircle className="w-3.5 h-3.5" />
+                                </button>
+                              )}
                               <button
                                 onClick={() => setSelectedReg(r)}
                                 className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-cyan-300 transition-colors"
@@ -664,11 +725,31 @@ export default function AdminPage() {
                 </div>
               )}
 
+              {/* Payment & UTR Details */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3 rounded-xl bg-slate-900/60 border border-cyan-500/25">
+                <div>
+                  <span className="text-[10px] font-mono uppercase text-slate-500 block">UTR Number</span>
+                  <span className="font-mono font-bold text-cyan-300">{selectedReg.utrNumber || "—"}</span>
+                </div>
+                <div>
+                  <span className="text-[10px] font-mono uppercase text-slate-500 block">Amount</span>
+                  <span className="font-mono font-bold text-white">
+                    {selectedReg.paymentAmount !== undefined ? `₹${selectedReg.paymentAmount}` : "—"}
+                  </span>
+                </div>
+                <div>
+                  <span className="text-[10px] font-mono uppercase text-slate-500 block">Payment Status</span>
+                  <span className="font-semibold text-emerald-300">
+                    {selectedReg.paymentStatus || "Pending Verification"}
+                  </span>
+                </div>
+              </div>
+
               {/* Status Manager */}
-              <div className="pt-2 flex items-center justify-between">
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs text-slate-400">Change Status:</span>
-                <div className="flex items-center gap-1.5">
-                  {(["Confirmed", "Pending", "Waitlisted"] as RegistrationStatus[]).map((st) => (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {(["Confirmed", "Pending", "Waitlisted", "Cancelled"] as RegistrationStatus[]).map((st) => (
                     <button
                       key={st}
                       onClick={() => handleStatusChange(selectedReg.id, st)}
@@ -685,7 +766,27 @@ export default function AdminPage() {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-800 flex justify-end">
+            <div className="pt-4 border-t border-slate-800 flex items-center justify-between gap-3">
+              {selectedReg.status === "Confirmed" ? (
+                <a
+                  href={buildWhatsappInviteLink(selectedReg)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>Send WhatsApp Invite</span>
+                </a>
+              ) : (
+                <button
+                  onClick={() => handleStatusChange(selectedReg.id, "Confirmed")}
+                  className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                >
+                  <Check className="w-3.5 h-3.5" />
+                  <span>Approve UTR &amp; Allow WhatsApp</span>
+                </button>
+              )}
+
               <button
                 onClick={() => setSelectedReg(null)}
                 className="quantum-btn-gradient text-white text-xs font-semibold px-5 py-2.5 rounded-xl"

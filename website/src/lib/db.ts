@@ -51,6 +51,7 @@ interface SheetsResponse<T = Record<string, unknown>> {
   success?: boolean;
   error?: string;
   alreadyRegistered?: boolean;
+  duplicateUtr?: boolean;
   existingRegistrationId?: string;
   registration?: Registration;
   registrations?: Registration[];
@@ -169,12 +170,13 @@ export interface CreateRegistrationResult {
   success: boolean;
   registration?: Registration;
   alreadyRegistered?: boolean;
+  duplicateUtr?: boolean;
   existingRegistrationId?: string;
   error?: string;
 }
 
 /**
- * Creates a new registration with duplicate-email protection.
+ * Creates a new registration with duplicate-email & duplicate-UTR protection.
  */
 export async function createRegistration(
   input: RegistrationInput
@@ -189,7 +191,9 @@ export async function createRegistration(
     designation: input.designation.trim(),
     category: input.category,
     cityState: input.cityState.trim(),
-    areasOfInterest: input.areasOfInterest?.trim() || ""
+    areasOfInterest: input.areasOfInterest?.trim() || "",
+    utrNumber: input.utrNumber.replace(/[\s-]/g, "").toUpperCase(),
+    paymentAmount: input.paymentAmount ?? 0
   };
 
   if (isGoogleSheetsEnabled()) {
@@ -206,6 +210,16 @@ export async function createRegistration(
         error:
           res.error ||
           `This email (${normalizedInput.email}) is already registered with Registration ID: ${res.existingRegistrationId || "existing"}.`
+      };
+    }
+
+    if (res.duplicateUtr) {
+      return {
+        success: false,
+        duplicateUtr: true,
+        error:
+          res.error ||
+          `This UTR / Transaction ID (${normalizedInput.utrNumber}) has already been used for another registration.`
       };
     }
 
@@ -237,7 +251,20 @@ export async function createRegistration(
       success: false,
       alreadyRegistered: true,
       existingRegistrationId: existing.registrationId,
-      error: `This email (${normalizedInput.email}) is already registered with Registration ID: ${existing.registrationId}. Please contact the organising committee if you require modifications.`
+      error: `This email (${normalizedInput.email}) is already registered with Registration ID: ${existing.registrationId}. Use Already Registered login to check your verification status.`
+    };
+  }
+
+  const duplicateUtr = registrations.find(
+    (r) =>
+      r.utrNumber &&
+      r.utrNumber.replace(/[\s-]/g, "").toUpperCase() === normalizedInput.utrNumber
+  );
+  if (duplicateUtr) {
+    return {
+      success: false,
+      duplicateUtr: true,
+      error: `This UTR / Transaction ID (${normalizedInput.utrNumber}) has already been used for another registration.`
     };
   }
 
@@ -246,7 +273,8 @@ export async function createRegistration(
     id: `reg-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
     registrationId: generateCandidateRegistrationId(existingIds),
     ...normalizedInput,
-    status: "Confirmed",
+    paymentStatus: "Pending Verification",
+    status: "Pending",
     createdAt: new Date().toISOString()
   };
 
@@ -281,6 +309,12 @@ export async function updateRegistrationStatus(
   if (index === -1) return false;
 
   registrations[index].status = status;
+  registrations[index].paymentStatus =
+    status === "Confirmed"
+      ? "Verified"
+      : status === "Cancelled"
+      ? "Rejected"
+      : "Pending Verification";
   registrations[index].updatedAt = new Date().toISOString();
   fs.writeFileSync(REGISTRATIONS_FILE, JSON.stringify(registrations, null, 2), "utf-8");
   return true;

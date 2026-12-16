@@ -20,9 +20,12 @@ import {
   Check,
   QrCode,
   AlertTriangle,
+  Clock,
+  ShieldAlert,
+  IndianRupee,
 } from "lucide-react";
 import { Registration } from "@/lib/types";
-import { DEFAULT_WHATSAPP_GROUP_URL, VENUE_MAP_URL } from "@/lib/constants";
+import { VENUE_MAP_URL } from "@/lib/constants";
 
 interface RegistrationSuccessModalProps {
   registration: Registration;
@@ -43,27 +46,23 @@ export default function RegistrationSuccessModal({
     () => false
   );
 
-  const configuredUrl =
-    whatsappGroupUrl?.trim() ||
-    process.env.NEXT_PUBLIC_WHATSAPP_GROUP_URL?.trim();
-  const resolvedUrl =
-    configuredUrl && !configuredUrl.includes("YOUR_GROUP_INVITE_CODE")
-      ? configuredUrl
-      : DEFAULT_WHATSAPP_GROUP_URL;
-
-  const isWhatsAppConfigured = /^https?:\/\//i.test(resolvedUrl);
+  const isConfirmed = registration.status === "Confirmed";
+  const isRejected = registration.status === "Cancelled";
+  const resolvedUrl = isConfirmed ? whatsappGroupUrl?.trim() || "" : "";
 
   const [copied, setCopied] = useState<boolean>(false);
 
   // Mark document body so Ctrl+P or "Save / Print Pass" prints ONLY the 1-page pass
   useEffect(() => {
+    if (!isConfirmed) return;
     document.body.classList.add("has-delegate-pass");
     return () => {
       document.body.classList.remove("has-delegate-pass");
     };
-  }, []);
+  }, [isConfirmed]);
 
   useEffect(() => {
+    if (!isConfirmed) return;
     try {
       confetti({
         particleCount: 80,
@@ -74,9 +73,10 @@ export default function RegistrationSuccessModal({
     } catch {
       // ignore confetti failures
     }
-  }, []);
+  }, [isConfirmed]);
 
   const handleCopyUrl = async () => {
+    if (!resolvedUrl) return;
     try {
       await navigator.clipboard.writeText(resolvedUrl);
       setCopied(true);
@@ -87,11 +87,12 @@ export default function RegistrationSuccessModal({
   };
 
   const handlePrint = () => {
+    if (!isConfirmed) return;
     document.body.classList.add("has-delegate-pass");
     window.print();
   };
 
-  const printablePass = (
+  const printablePass = isConfirmed ? (
     <div id="printable-delegate-pass" className="hidden print:block bg-white text-slate-900">
       <div className="border-2 border-slate-800 rounded-2xl overflow-hidden shadow-none">
         {/* Top Banner */}
@@ -137,7 +138,7 @@ export default function RegistrationSuccessModal({
             </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 text-xs">
+          <div className="grid grid-cols-2 gap-3.5 text-xs">
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
               <span className="text-[10px] font-mono uppercase text-slate-500 block mb-0.5">
                 Category
@@ -192,6 +193,29 @@ export default function RegistrationSuccessModal({
                   : ""}
               </span>
             </div>
+
+            {registration.utrNumber && (
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 col-span-2 flex items-center justify-between gap-4">
+                <div>
+                  <span className="text-[10px] font-mono uppercase text-slate-500 block mb-0.5">
+                    Payment Receipt (UTR)
+                  </span>
+                  <span className="font-mono font-bold text-slate-900">
+                    {registration.utrNumber}
+                  </span>
+                </div>
+                {registration.paymentAmount !== undefined && (
+                  <div className="text-right">
+                    <span className="text-[10px] font-mono uppercase text-slate-500 block mb-0.5">
+                      Fee Paid
+                    </span>
+                    <span className="font-mono font-bold text-emerald-700">
+                      ₹{registration.paymentAmount} ({registration.paymentStatus || "Verified"})
+                    </span>
+                  </div>
+                )}
+              </div>
+            )}
 
             {registration.areasOfInterest && (
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 col-span-2">
@@ -259,11 +283,11 @@ export default function RegistrationSuccessModal({
         </div>
       </div>
     </div>
-  );
+  ) : null;
 
   return (
     <>
-      {isClient && createPortal(printablePass, document.body)}
+      {isClient && printablePass && createPortal(printablePass, document.body)}
 
       <div
         className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200 overflow-y-auto print:hidden"
@@ -282,205 +306,332 @@ export default function RegistrationSuccessModal({
             <X className="w-5 h-5" />
           </button>
 
-          {/* Success Header */}
-          <div className="flex flex-col items-center text-center mb-5">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500/20 to-cyan-500/30 border border-emerald-400/50 flex items-center justify-center text-emerald-300 shadow-[0_0_20px_rgba(16,185,129,0.35)] mb-2.5">
-              <CheckCircle2 className="w-7 h-7" />
-            </div>
-
-            <h3 className="text-xl sm:text-2xl font-extrabold text-white">
-              Registration Confirmed!
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1">
-              Delegate ID:{" "}
-              <strong className="text-cyan-300 font-mono">{registration.registrationId}</strong>{" "}
-              • {registration.fullName}
-            </p>
-          </div>
-
-          {/* Option 1: Direct Redirect to WhatsApp Group */}
-          <div className="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-emerald-950/60 via-slate-900/80 to-cyan-950/50 border border-emerald-500/40 mb-4">
-            <div className="flex items-start justify-between gap-3 mb-3">
-              <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300">
-                  <MessageCircle className="w-5 h-5" />
+          {!isConfirmed ? (
+            /* =========================================================
+               GATED VIEW: Pending Verification or Rejected (No WhatsApp Access)
+               ========================================================= */
+            <div className="space-y-5">
+              <div className="flex flex-col items-center text-center pt-2">
+                <div
+                  className={`w-14 h-14 rounded-2xl border flex items-center justify-center mb-3 ${
+                    isRejected
+                      ? "bg-red-500/20 border-red-400/50 text-red-300 shadow-[0_0_20px_rgba(248,113,113,0.3)]"
+                      : "bg-amber-500/20 border-amber-400/50 text-amber-300 shadow-[0_0_20px_rgba(251,191,36,0.3)]"
+                  }`}
+                >
+                  {isRejected ? (
+                    <ShieldAlert className="w-8 h-8" />
+                  ) : (
+                    <Clock className="w-8 h-8" />
+                  )}
                 </div>
-                <div>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-300 block">
-                    Step 2 • Join Community
-                  </span>
-                  <h4 className="text-sm sm:text-base font-bold text-white">
-                    Join Official Symposium WhatsApp Group
-                  </h4>
-                </div>
-              </div>
-            </div>
 
-            {/* WhatsApp Link Configuration Warning (only shown if unconfigured) */}
-            {!isWhatsAppConfigured && (
-              <div className="mb-3 flex items-start gap-2 px-3 py-2 rounded-xl bg-amber-950/50 border border-amber-500/40 text-[11px] text-amber-200">
-                <AlertTriangle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
-                <span>
-                  WhatsApp invite link is not configured yet. Set{" "}
-                  <code className="font-mono text-amber-100">NEXT_PUBLIC_WHATSAPP_GROUP_URL</code>{" "}
-                  in <code className="font-mono text-amber-100">.env</code> to enable the live link.
+                <span
+                  className={`text-[10px] font-mono uppercase tracking-widest px-3 py-1 rounded-full border mb-2 ${
+                    isRejected
+                      ? "bg-red-950/60 border-red-500/40 text-red-300"
+                      : "bg-amber-950/60 border-amber-500/40 text-amber-300"
+                  }`}
+                >
+                  {isRejected ? "Verification Rejected" : "Payment Verification Pending"}
                 </span>
-              </div>
-            )}
 
-            {/* Option 1 Primary CTA */}
-            <a
-              href={resolvedUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(16,185,129,0.35)] transition-all"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>Open WhatsApp &amp; Join Group</span>
-              <ExternalLink className="w-4 h-4" />
-            </a>
-
-            {/* Option 2: Can't find WhatsApp? URL + QR Code */}
-            <div className="mt-4 pt-4 border-t border-slate-700/60">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-200 mb-3">
-                <QrCode className="w-4 h-4 text-cyan-400" />
-                <span>Can&apos;t open WhatsApp here? Scan QR or copy the group URL:</span>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-white">
+                  {isRejected
+                    ? "UTR Verification Failed"
+                    : "Registration Submitted!"}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                  Delegate ID:{" "}
+                  <strong className="text-cyan-300 font-mono">
+                    {registration.registrationId}
+                  </strong>{" "}
+                  • {registration.fullName}
+                </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-center gap-4">
-                {/* Scannable QR Code */}
-                <div className="p-2.5 rounded-2xl bg-white shadow-md flex-shrink-0">
-                  <Image
-                    src="/images/whatsapp-group-qr.png"
-                    alt="Scan to join the symposium WhatsApp group"
-                    width={118}
-                    height={118}
-                    className="rounded-lg"
-                  />
+              {/* Submitted Payment Summary */}
+              <div className="rounded-2xl p-4 bg-slate-900/75 border border-slate-800 space-y-2.5 text-xs">
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-400">Category</span>
+                  <span className="font-semibold text-white">{registration.category}</span>
+                </div>
+                {registration.paymentAmount !== undefined && (
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-400">Registration Fee</span>
+                    <span className="font-mono font-bold text-cyan-300 flex items-center gap-0.5">
+                      <IndianRupee className="w-3 h-3" />
+                      {registration.paymentAmount}
+                    </span>
+                  </div>
+                )}
+                {registration.utrNumber && (
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-400">Submitted UTR</span>
+                    <span className="font-mono font-bold text-white">
+                      {registration.utrNumber}
+                    </span>
+                  </div>
+                )}
+                <div className="flex items-center justify-between pt-2 border-t border-slate-800">
+                  <span className="text-slate-400">Verification Status</span>
+                  <span
+                    className={`font-mono font-bold ${
+                      isRejected ? "text-red-300" : "text-amber-300"
+                    }`}
+                  >
+                    {registration.paymentStatus || "Pending Verification"}
+                  </span>
+                </div>
+              </div>
+
+              {/* Explanation */}
+              <div
+                className={`rounded-2xl p-4 border text-xs leading-relaxed ${
+                  isRejected
+                    ? "bg-red-950/35 border-red-500/35 text-red-100"
+                    : "bg-cyan-950/35 border-cyan-500/35 text-slate-200"
+                }`}
+              >
+                {isRejected ? (
+                  <p>
+                    We could not verify your submitted UTR against our bank records. Please contact the symposium coordinators in the{" "}
+                    <strong className="text-white">Contact</strong> section with your payment proof and Delegate ID (
+                    <strong className="font-mono text-red-200">{registration.registrationId}</strong>).
+                  </p>
+                ) : (
+                  <p>
+                    Our organising team is verifying your UPI UTR payment manually.{" "}
+                    <strong className="text-cyan-300">
+                      Once an admin confirms your payment
+                    </strong>
+                    , return to the{" "}
+                    <strong className="text-white">Already Registered</strong> tab (using your email and mobile/WhatsApp/ID) to download your{" "}
+                    <strong className="text-white">Official Delegate Pass</strong> and join the{" "}
+                    <strong className="text-emerald-300">WhatsApp Group</strong>.
+                  </p>
+                )}
+              </div>
+
+              <button
+                onClick={onClose}
+                className="w-full quantum-btn-gradient text-white text-xs sm:text-sm font-semibold py-3 px-4 rounded-xl"
+              >
+                Got It
+              </button>
+            </div>
+          ) : (
+            /* =========================================================
+               UNLOCKED VIEW: Verified by Admin -> Pass + WhatsApp Access
+               ========================================================= */
+            <>
+              {/* Success Header */}
+              <div className="flex flex-col items-center text-center mb-5">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500/20 to-cyan-500/30 border border-emerald-400/50 flex items-center justify-center text-emerald-300 shadow-[0_0_20px_rgba(16,185,129,0.35)] mb-2.5">
+                  <CheckCircle2 className="w-7 h-7" />
                 </div>
 
-                {/* Group Link + Copy Button */}
-                <div className="flex-1 w-full space-y-2.5 text-center sm:text-left">
-                  <p className="text-[11px] text-slate-400 leading-relaxed">
-                    Point your phone camera at the QR code to join directly on mobile, or copy the invite link below:
-                  </p>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-white">
+                  Registration Confirmed!
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                  Delegate ID:{" "}
+                  <strong className="text-cyan-300 font-mono">
+                    {registration.registrationId}
+                  </strong>{" "}
+                  • {registration.fullName}
+                </p>
+              </div>
 
-                  <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-950/80 border border-slate-700/80">
-                    <input
-                      type="text"
-                      readOnly
-                      value={resolvedUrl}
-                      onClick={(e) => (e.target as HTMLInputElement).select()}
-                      aria-label="WhatsApp Group Invite Link"
-                      className="flex-1 bg-transparent text-[11px] font-mono text-cyan-300 outline-none truncate"
-                    />
-                    <button
-                      type="button"
-                      onClick={handleCopyUrl}
-                      className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white inline-flex items-center gap-1.5 flex-shrink-0 transition-colors"
-                    >
-                      {copied ? (
-                        <>
-                          <Check className="w-3.5 h-3.5 text-emerald-400" />
-                          <span className="text-emerald-300">Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3.5 h-3.5 text-cyan-400" />
-                          <span>Copy</span>
-                        </>
+              {/* Option 1: Direct Join to WhatsApp Group */}
+              <div className="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-emerald-950/60 via-slate-900/80 to-cyan-950/50 border border-emerald-500/40 mb-4">
+                <div className="flex items-start justify-between gap-3 mb-3">
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300">
+                      <MessageCircle className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-300 block">
+                        Payment Verified • Join Community
+                      </span>
+                      <h4 className="text-sm sm:text-base font-bold text-white">
+                        Join Official Symposium WhatsApp Group
+                      </h4>
+                    </div>
+                  </div>
+                </div>
+
+                {!resolvedUrl && (
+                  <div className="mb-3 flex items-start gap-2 px-3 py-2 rounded-xl bg-amber-950/50 border border-amber-500/40 text-[11px] text-amber-200">
+                    <AlertTriangle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
+                    <span>
+                      WhatsApp invite link is not configured yet. Set{" "}
+                      <code className="font-mono text-amber-100">
+                        NEXT_PUBLIC_WHATSAPP_GROUP_URL
+                      </code>{" "}
+                      in <code className="font-mono text-amber-100">.env</code>.
+                    </span>
+                  </div>
+                )}
+
+                {resolvedUrl && (
+                  <a
+                    href={resolvedUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(16,185,129,0.35)] transition-all"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Open WhatsApp &amp; Join Group</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
+
+                {/* Option 2: Can't find WhatsApp? URL + QR Code */}
+                <div className="mt-4 pt-4 border-t border-slate-700/60">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-200 mb-3">
+                    <QrCode className="w-4 h-4 text-cyan-400" />
+                    <span>Can&apos;t open WhatsApp here? Scan QR or copy the group URL:</span>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row items-center gap-4">
+                    {/* Scannable QR Code */}
+                    <div className="p-2.5 rounded-2xl bg-white shadow-md flex-shrink-0">
+                      <Image
+                        src="/images/whatsapp-group-qr.png"
+                        alt="Scan to join the symposium WhatsApp group"
+                        width={118}
+                        height={118}
+                        className="rounded-lg"
+                      />
+                    </div>
+
+                    {/* Group Link + Copy Button */}
+                    <div className="flex-1 w-full space-y-2.5 text-center sm:text-left">
+                      <p className="text-[11px] text-slate-400 leading-relaxed">
+                        Point your phone camera at the QR code to join directly on mobile, or copy the invite link below:
+                      </p>
+
+                      {resolvedUrl && (
+                        <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-950/80 border border-slate-700/80">
+                          <input
+                            type="text"
+                            readOnly
+                            value={resolvedUrl}
+                            onClick={(e) => (e.target as HTMLInputElement).select()}
+                            aria-label="WhatsApp Group Invite Link"
+                            className="flex-1 bg-transparent text-[11px] font-mono text-cyan-300 outline-none truncate"
+                          />
+                          <button
+                            type="button"
+                            onClick={handleCopyUrl}
+                            className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white inline-flex items-center gap-1.5 flex-shrink-0 transition-colors"
+                          >
+                            {copied ? (
+                              <>
+                                <Check className="w-3.5 h-3.5 text-emerald-400" />
+                                <span className="text-emerald-300">Copied</span>
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="w-3.5 h-3.5 text-cyan-400" />
+                                <span>Copy</span>
+                              </>
+                            )}
+                          </button>
+                        </div>
                       )}
-                    </button>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
 
-          {/* Compact Digital Delegate Pass Card */}
-          <div className="rounded-2xl p-4 bg-gradient-to-br from-[#0c1b38] to-[#122247] border border-cyan-500/30 relative overflow-hidden mb-4">
-            <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-700/60">
-              <div>
-                <span className="text-[10px] font-mono uppercase tracking-widest text-cyan-400 block">
-                  Official Delegate Pass
-                </span>
-                <h4 className="text-xs font-bold text-white">NSQC 2026</h4>
+              {/* Compact Digital Delegate Pass Card */}
+              <div className="rounded-2xl p-4 bg-gradient-to-br from-[#0c1b38] to-[#122247] border border-cyan-500/30 relative overflow-hidden mb-4">
+                <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-700/60">
+                  <div>
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-cyan-400 block">
+                      Official Delegate Pass
+                    </span>
+                    <h4 className="text-xs font-bold text-white">NSQC 2026</h4>
+                  </div>
+                  <div className="text-right text-[11px] text-slate-300 flex items-center gap-3">
+                    <span className="inline-flex items-center gap-1">
+                      <Calendar className="w-3 h-3 text-cyan-400" />
+                      28–29 Dec 2026
+                    </span>
+                    <a
+                      href={VENUE_MAP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hidden sm:inline-flex items-center gap-1 hover:text-cyan-300 transition-colors"
+                    >
+                      <MapPin className="w-3 h-3 text-purple-400" />
+                      <span>Vignan&apos;s, Vadlamudi</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-3">
+                  <div className="grid grid-cols-1 gap-1.5 text-xs min-w-0 flex-1">
+                    <div className="flex items-center gap-2 text-white font-semibold truncate">
+                      <User className="w-3.5 h-3.5 text-purple-400 flex-shrink-0" />
+                      <span className="truncate">{registration.fullName}</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-slate-300 truncate">
+                      <Tag className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" />
+                      <span className="truncate">{registration.category}</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-slate-400 truncate">
+                      <Building className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                      <span className="truncate">{registration.institution}</span>
+                    </div>
+                    <a
+                      href={VENUE_MAP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-[11px] font-mono text-cyan-300 hover:text-cyan-200 underline underline-offset-2 truncate pt-0.5"
+                    >
+                      <MapPin className="w-3.5 h-3.5 text-purple-400 flex-shrink-0" />
+                      <span className="truncate">Venue Directions (Google Maps)</span>
+                      <ExternalLink className="w-3 h-3 flex-shrink-0" />
+                    </a>
+                  </div>
+
+                  <div className="flex flex-col items-center flex-shrink-0 p-1.5 rounded-xl bg-white shadow">
+                    <QRCodeSVG
+                      value={VENUE_MAP_URL}
+                      size={56}
+                      level="M"
+                      bgColor="#ffffff"
+                      fgColor="#071426"
+                    />
+                    <span className="text-[8px] font-mono font-bold uppercase text-slate-700 mt-0.5">
+                      Venue QR
+                    </span>
+                  </div>
+                </div>
               </div>
-              <div className="text-right text-[11px] text-slate-300 flex items-center gap-3">
-                <span className="inline-flex items-center gap-1">
-                  <Calendar className="w-3 h-3 text-cyan-400" />
-                  28–29 Dec 2026
-                </span>
-                <a
-                  href={VENUE_MAP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hidden sm:inline-flex items-center gap-1 hover:text-cyan-300 transition-colors"
+
+              {/* Action Buttons */}
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={handlePrint}
+                  className="flex-1 glass-panel text-white text-xs font-semibold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 hover:bg-slate-800 transition-colors border border-slate-700"
                 >
-                  <MapPin className="w-3 h-3 text-purple-400" />
-                  <span>Vignan&apos;s, Vadlamudi</span>
-                </a>
-              </div>
-            </div>
+                  <Download className="w-4 h-4 text-cyan-400" />
+                  <span>Save / Print Pass</span>
+                </button>
 
-            <div className="flex items-center justify-between gap-3">
-              <div className="grid grid-cols-1 gap-1.5 text-xs min-w-0 flex-1">
-                <div className="flex items-center gap-2 text-white font-semibold truncate">
-                  <User className="w-3.5 h-3.5 text-purple-400 flex-shrink-0" />
-                  <span className="truncate">{registration.fullName}</span>
-                </div>
-                <div className="flex items-center gap-2 text-slate-300 truncate">
-                  <Tag className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" />
-                  <span className="truncate">{registration.category}</span>
-                </div>
-                <div className="flex items-center gap-2 text-slate-400 truncate">
-                  <Building className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
-                  <span className="truncate">{registration.institution}</span>
-                </div>
-                <a
-                  href={VENUE_MAP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[11px] font-mono text-cyan-300 hover:text-cyan-200 underline underline-offset-2 truncate pt-0.5"
+                <button
+                  onClick={onClose}
+                  className="flex-1 quantum-btn-gradient text-white text-xs font-semibold py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5"
                 >
-                  <MapPin className="w-3.5 h-3.5 text-purple-400 flex-shrink-0" />
-                  <span className="truncate">Venue Directions (Google Maps)</span>
-                  <ExternalLink className="w-3 h-3 flex-shrink-0" />
-                </a>
+                  <span>Done</span>
+                </button>
               </div>
-
-              <div className="flex flex-col items-center flex-shrink-0 p-1.5 rounded-xl bg-white shadow">
-                <QRCodeSVG
-                  value={VENUE_MAP_URL}
-                  size={56}
-                  level="M"
-                  bgColor="#ffffff"
-                  fgColor="#071426"
-                />
-                <span className="text-[8px] font-mono font-bold uppercase text-slate-700 mt-0.5">
-                  Venue QR
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Action Buttons */}
-          <div className="flex items-center gap-3">
-            <button
-              onClick={handlePrint}
-              className="flex-1 glass-panel text-white text-xs font-semibold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 hover:bg-slate-800 transition-colors border border-slate-700"
-            >
-              <Download className="w-4 h-4 text-cyan-400" />
-              <span>Save / Print Pass</span>
-            </button>
-
-            <button
-              onClick={onClose}
-              className="flex-1 quantum-btn-gradient text-white text-xs font-semibold py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5"
-            >
-              <span>Done</span>
-            </button>
-          </div>
+            </>
+          )}
         </div>
       </div>
     </>

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createRegistration, getWhatsappGroupUrl } from "@/lib/db";
+import { createRegistration } from "@/lib/db";
+import { getFeeForCategory } from "@/lib/constants";
 import { RegistrationInput, ParticipantCategory } from "@/lib/types";
 
 const VALID_CATEGORIES: ParticipantCategory[] = [
@@ -22,6 +23,15 @@ function isValidPhone(phone: string): boolean {
   return clean.length >= 7 && clean.length <= 15;
 }
 
+// Helper to validate UPI UTR / Transaction Reference ID
+function isValidUtr(utr: string): boolean {
+  const clean = utr.replace(/[\s-]/g, "");
+  if (!/^[A-Za-z0-9]{10,24}$/.test(clean)) return false;
+  if (/^(.)\1+$/.test(clean)) return false;
+  if (["1234567890", "123456789012", "0987654321", "9876543210"].includes(clean)) return false;
+  return true;
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
@@ -35,7 +45,8 @@ export async function POST(req: NextRequest) {
       designation,
       category,
       cityState,
-      areasOfInterest
+      areasOfInterest,
+      utrNumber
     } = body;
 
     // Field validations
@@ -102,6 +113,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (!utrNumber || typeof utrNumber !== "string" || !isValidUtr(utrNumber.trim())) {
+      return NextResponse.json(
+        { error: "Please enter a valid 12-digit UPI UTR / Transaction Reference ID." },
+        { status: 400 }
+      );
+    }
+
+    const parsedCategory = category as ParticipantCategory;
+    const paymentAmount = getFeeForCategory(parsedCategory);
+
     const inputData: RegistrationInput = {
       fullName: fullName.trim(),
       email: email.trim().toLowerCase(),
@@ -110,18 +131,21 @@ export async function POST(req: NextRequest) {
       institution: institution.trim(),
       department: department.trim(),
       designation: designation.trim(),
-      category: category as ParticipantCategory,
+      category: parsedCategory,
       cityState: cityState.trim(),
-      areasOfInterest: typeof areasOfInterest === "string" ? areasOfInterest.trim() : ""
+      areasOfInterest: typeof areasOfInterest === "string" ? areasOfInterest.trim() : "",
+      utrNumber: utrNumber.replace(/[\s-]/g, "").toUpperCase(),
+      paymentAmount
     };
 
     const result = await createRegistration(inputData);
 
-    if (result.alreadyRegistered) {
+    if (result.alreadyRegistered || result.duplicateUtr) {
       return NextResponse.json(
         {
           error: result.error,
-          alreadyRegistered: true,
+          alreadyRegistered: Boolean(result.alreadyRegistered),
+          duplicateUtr: Boolean(result.duplicateUtr),
           registrationId: result.existingRegistrationId
         },
         { status: 409 }
@@ -135,11 +159,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // Do NOT expose WhatsApp group invite until Admin verifies UTR & sets status to Confirmed
     return NextResponse.json(
       {
-        message: "Registration successful! Welcome to the National Symposium on Quantum Computing 2026.",
-        registration: result.registration,
-        whatsappGroupUrl: getWhatsappGroupUrl()
+        message:
+          "Registration and UTR submitted! Once verified by our team, you can unlock your pass & WhatsApp group.",
+        registration: result.registration
       },
       { status: 201 }
     );

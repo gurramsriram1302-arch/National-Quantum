@@ -31,7 +31,10 @@ var HEADERS = [
   "Status",
   "Created At",
   "Updated At",
-  "WhatsApp Number"
+  "WhatsApp Number",
+  "UTR Number",
+  "Amount (INR)",
+  "Payment Status"
 ];
 
 function jsonResponse(obj) {
@@ -53,12 +56,16 @@ function getOrCreateSheet() {
     headerRange.setBackground("#0f172a");
     headerRange.setFontColor("#38bdf8");
     sheet.setFrozenRows(1);
-  } else if (!sheet.getRange(1, HEADERS.length).getValue()) {
-    sheet.getRange(1, HEADERS.length).setValue(HEADERS[HEADERS.length - 1]);
-    var newHeaderCell = sheet.getRange(1, HEADERS.length);
-    newHeaderCell.setFontWeight("bold");
-    newHeaderCell.setBackground("#0f172a");
-    newHeaderCell.setFontColor("#38bdf8");
+  } else {
+    for (var col = 1; col <= HEADERS.length; col++) {
+      var cell = sheet.getRange(1, col);
+      if (!cell.getValue()) {
+        cell.setValue(HEADERS[col - 1]);
+        cell.setFontWeight("bold");
+        cell.setBackground("#0f172a");
+        cell.setFontColor("#38bdf8");
+      }
+    }
   }
   return sheet;
 }
@@ -79,7 +86,10 @@ function rowToObject(row) {
     status: String(row[11] || "Confirmed"),
     createdAt: String(row[12] || ""),
     updatedAt: row[13] ? String(row[13]) : undefined,
-    whatsappNumber: row[14] ? String(row[14]) : ""
+    whatsappNumber: row[14] ? String(row[14]) : "",
+    utrNumber: row[15] ? String(row[15]) : "",
+    paymentAmount: row[16] !== "" && row[16] !== undefined ? Number(row[16]) : undefined,
+    paymentStatus: row[17] ? String(row[17]) : "Pending Verification"
   };
 }
 
@@ -139,8 +149,12 @@ function doPost(e) {
     if (action === "create") {
       var input = payload.registration || {};
       var email = String(input.email || "").trim().toLowerCase();
+      var utr = String(input.utrNumber || "").trim().toUpperCase();
       if (!email) {
         return jsonResponse({ success: false, error: "Email is required." });
+      }
+      if (!utr) {
+        return jsonResponse({ success: false, error: "UTR / Transaction ID is required." });
       }
 
       var lastRow = sheet.getLastRow();
@@ -159,7 +173,17 @@ function doPost(e) {
               email +
               ") is already registered with Registration ID: " +
               existingRegId +
-              ". Please contact the organising committee if you require modifications."
+              ". Use Already Registered login to check your verification status."
+          });
+        }
+        if (String(existingRows[i][15] || "").trim().toUpperCase() === utr) {
+          return jsonResponse({
+            success: false,
+            duplicateUtr: true,
+            error:
+              "This UTR / Transaction ID (" +
+              utr +
+              ") has already been used for another registration."
           });
         }
       }
@@ -180,10 +204,13 @@ function doPost(e) {
         String(input.category || "Other Participants").trim(),
         String(input.cityState || "").trim(),
         String(input.areasOfInterest || "").trim(),
-        "Confirmed",
+        "Pending",
         now,
         "",
-        String(input.whatsappNumber || "").trim()
+        String(input.whatsappNumber || "").trim(),
+        utr,
+        input.paymentAmount !== undefined ? Number(input.paymentAmount) : 0,
+        "Pending Verification"
       ];
 
       sheet.appendRow(newRow);
@@ -200,6 +227,12 @@ function doPost(e) {
       if (totalRows <= 1 || !target || !newStatus) {
         return jsonResponse({ success: false, error: "Registration not found." });
       }
+      var nextPayStatus =
+        newStatus === "Confirmed"
+          ? "Verified"
+          : newStatus === "Cancelled"
+          ? "Rejected"
+          : "Pending Verification";
       var rows = sheet.getRange(2, 1, totalRows - 1, HEADERS.length).getValues();
       for (var r = 0; r < rows.length; r++) {
         if (
@@ -208,6 +241,7 @@ function doPost(e) {
         ) {
           sheet.getRange(r + 2, 12).setValue(newStatus);
           sheet.getRange(r + 2, 14).setValue(new Date().toISOString());
+          sheet.getRange(r + 2, 18).setValue(nextPayStatus);
           return jsonResponse({ success: true });
         }
       }

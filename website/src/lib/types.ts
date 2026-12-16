@@ -7,6 +7,8 @@ export type ParticipantCategory =
 
 export type RegistrationStatus = "Confirmed" | "Pending" | "Waitlisted" | "Cancelled";
 
+export type PaymentStatus = "Pending Verification" | "Verified" | "Rejected";
+
 export interface Registration {
   id: string;
   registrationId: string;
@@ -20,6 +22,9 @@ export interface Registration {
   category: ParticipantCategory;
   cityState: string;
   areasOfInterest?: string;
+  utrNumber?: string;
+  paymentAmount?: number;
+  paymentStatus?: PaymentStatus;
   status: RegistrationStatus;
   createdAt: string;
   updatedAt?: string;
@@ -36,6 +41,8 @@ export interface RegistrationInput {
   category: ParticipantCategory;
   cityState: string;
   areasOfInterest?: string;
+  utrNumber: string;
+  paymentAmount?: number;
 }
 
 export interface SpeakerCategory {
