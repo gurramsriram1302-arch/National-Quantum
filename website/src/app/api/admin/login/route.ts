@@ -12,6 +12,13 @@ export async function POST(req: NextRequest) {
 
     const expectedPassword = getExpectedAdminPassword();
 
+    if (!expectedPassword) {
+      return NextResponse.json(
+        { error: "ADMIN_PASSWORD is not configured on the server." },
+        { status: 503 }
+      );
+    }
+
     if (!password || password !== expectedPassword) {
       return NextResponse.json(
         { error: "Invalid admin credentials. Please enter the authorized access key." },

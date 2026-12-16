@@ -1,8 +1,5 @@
 import type { ParticipantCategory } from "./types";
 
-export const DEFAULT_WHATSAPP_GROUP_URL =
-  "https://chat.whatsapp.com/CNLjUDFcDBbCXiDqvGvtU4?s=qt&p=a&iam=2";
-
 export const VENUE_MAP_URL = "https://maps.app.goo.gl/sNcvahjejCses19b8";
 
 // Dummy UPI placeholders — replace via NEXT_PUBLIC_UPI_ID & NEXT_PUBLIC_UPI_PAYEE_NAME in .env

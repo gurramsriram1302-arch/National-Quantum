@@ -4,10 +4,14 @@ import { NextRequest } from "next/server";
 export const ADMIN_COOKIE_NAME = "nsqc_admin_auth";
 
 /**
- * Returns the configured admin password (with local dev default fallback).
+ * Returns the configured admin password.
+ * In production, ADMIN_PASSWORD must be explicitly configured (no public fallback).
  */
 export function getExpectedAdminPassword(): string {
-  return process.env.ADMIN_PASSWORD || "quantum2026admin";
+  const configured = process.env.ADMIN_PASSWORD?.trim();
+  if (configured) return configured;
+  if (process.env.NODE_ENV === "production") return "";
+  return "quantum2026admin";
 }
 
 /**
@@ -15,6 +19,7 @@ export function getExpectedAdminPassword(): string {
  */
 export function getAdminSessionToken(): string {
   const password = getExpectedAdminPassword();
+  if (!password) return "";
   const salt = process.env.ADMIN_SESSION_SECRET || "nsqc_2026_admin_session_salt";
   return crypto.createHmac("sha256", salt).update(password).digest("hex");
 }
@@ -23,10 +28,12 @@ export function getAdminSessionToken(): string {
  * Verifies whether an incoming request carries a valid admin cookie or Bearer token.
  */
 export function checkAdminAuth(req: NextRequest): boolean {
+  const expectedKey = getExpectedAdminPassword();
+  const expectedToken = getAdminSessionToken();
+  if (!expectedKey || !expectedToken) return false;
+
   const cookie = req.cookies.get(ADMIN_COOKIE_NAME)?.value;
   const authHeader = req.headers.get("authorization");
-  const expectedToken = getAdminSessionToken();
-  const expectedKey = getExpectedAdminPassword();
 
   if (cookie && cookie === expectedToken) return true;
   if (authHeader && authHeader === `Bearer ${expectedKey}`) return true;

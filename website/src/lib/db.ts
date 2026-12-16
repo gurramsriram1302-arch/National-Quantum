@@ -8,7 +8,6 @@ import {
   RegistrationStatus,
   Announcement
 } from "./types";
-import { DEFAULT_WHATSAPP_GROUP_URL } from "./constants";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const REGISTRATIONS_FILE = path.join(DATA_DIR, "registrations.json");
@@ -39,12 +38,14 @@ export function isGoogleSheetsEnabled(): boolean {
 
 export function getWhatsappGroupUrl(): string {
   const configuredUrl =
+    process.env.WHATSAPP_GROUP_URL?.trim() ||
     process.env.NEXT_PUBLIC_WHATSAPP_GROUP_URL?.trim() ||
-    process.env.WHATSAPP_GROUP_URL?.trim();
+    "";
 
-  return configuredUrl && !configuredUrl.includes("YOUR_GROUP_INVITE_CODE")
-    ? configuredUrl
-    : DEFAULT_WHATSAPP_GROUP_URL;
+  if (!configuredUrl || configuredUrl.includes("YOUR_GROUP_INVITE_CODE")) {
+    return "";
+  }
+  return configuredUrl;
 }
 
 interface SheetsResponse<T = Record<string, unknown>> {

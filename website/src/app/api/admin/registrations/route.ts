@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getRegistrations, updateRegistrationStatus, deleteRegistration, getAdminStats } from "@/lib/db";
+import {
+  getRegistrations,
+  updateRegistrationStatus,
+  deleteRegistration,
+  getAdminStats,
+  getWhatsappGroupUrl
+} from "@/lib/db";
 import { checkAdminAuth } from "@/lib/auth";
 import { RegistrationStatus } from "@/lib/types";
 
@@ -45,7 +51,8 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({
       registrations,
       stats,
-      totalFiltered: registrations.length
+      totalFiltered: registrations.length,
+      whatsappGroupUrl: getWhatsappGroupUrl()
     });
   } catch (err) {
     console.error("Failed to load registrations:", err);

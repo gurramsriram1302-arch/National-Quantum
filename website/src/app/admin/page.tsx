@@ -30,7 +30,6 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { Registration, AdminStats, ParticipantCategory, RegistrationStatus } from "@/lib/types";
-import { DEFAULT_WHATSAPP_GROUP_URL } from "@/lib/constants";
 
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
@@ -47,6 +46,7 @@ export default function AdminPage() {
   const [statusFilter, setStatusFilter] = useState("All");
   const [loadingData, setLoadingData] = useState(false);
   const [selectedReg, setSelectedReg] = useState<Registration | null>(null);
+  const [whatsappGroupUrl, setWhatsappGroupUrl] = useState("");
 
   // Announcement state
   const [annTitle, setAnnTitle] = useState("");
@@ -109,6 +109,9 @@ export default function AdminPage() {
         const data = await res.json();
         setRegistrations(data.registrations || []);
         setStats(data.stats || null);
+        if (typeof data.whatsappGroupUrl === "string") {
+          setWhatsappGroupUrl(data.whatsappGroupUrl);
+        }
         setIsAuthenticated(true);
       }
     } catch (err) {
@@ -189,9 +192,9 @@ export default function AdminPage() {
   const buildWhatsappInviteLink = (reg: Registration) => {
     const raw = (reg.whatsappNumber || reg.mobileNumber || "").replace(/[^0-9]/g, "");
     const phone = raw.length === 10 ? `91${raw}` : raw;
-    const groupUrl =
-      process.env.NEXT_PUBLIC_WHATSAPP_GROUP_URL?.trim() || DEFAULT_WHATSAPP_GROUP_URL;
-    const msg = `Hello ${reg.fullName}, your payment for NSQC 2026 (Delegate ID: ${reg.registrationId}) has been verified! Join the official symposium WhatsApp group here: ${groupUrl}`;
+    const msg = whatsappGroupUrl
+      ? `Hello ${reg.fullName}, your payment for NSQC 2026 (Delegate ID: ${reg.registrationId}) has been verified! Join the official symposium WhatsApp group here: ${whatsappGroupUrl}`
+      : `Hello ${reg.fullName}, your payment for NSQC 2026 (Delegate ID: ${reg.registrationId}) has been verified! Please log in under Already Registered on our website to join the official WhatsApp group.`;
     return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
   };
 

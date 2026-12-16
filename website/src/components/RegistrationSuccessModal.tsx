@@ -3,7 +3,6 @@
 import React, { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import confetti from "canvas-confetti";
-import Image from "next/image";
 import { QRCodeSVG } from "qrcode.react";
 import {
   CheckCircle2,
@@ -269,17 +268,20 @@ export default function RegistrationSuccessModal({
                 </span>
               </div>
 
-              <div className="flex flex-col items-center p-2 rounded-xl border border-slate-200 bg-slate-50">
-                <Image
-                  src="/images/whatsapp-group-qr.png"
-                  alt="Scan to join the symposium WhatsApp group"
-                  width={78}
-                  height={78}
-                />
-                <span className="text-[9px] font-mono uppercase tracking-wider text-slate-600 mt-1">
-                  WhatsApp Group
-                </span>
-              </div>
+              {resolvedUrl && (
+                <div className="flex flex-col items-center p-2 rounded-xl border border-slate-200 bg-slate-50">
+                  <QRCodeSVG
+                    value={resolvedUrl}
+                    size={78}
+                    level="M"
+                    bgColor="#ffffff"
+                    fgColor="#071426"
+                  />
+                  <span className="text-[9px] font-mono uppercase tracking-wider text-slate-600 mt-1">
+                    WhatsApp Group
+                  </span>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -480,7 +482,7 @@ export default function RegistrationSuccessModal({
                     <span>
                       WhatsApp invite link is not configured yet. Set{" "}
                       <code className="font-mono text-amber-100">
-                        NEXT_PUBLIC_WHATSAPP_GROUP_URL
+                        WHATSAPP_GROUP_URL
                       </code>{" "}
                       in <code className="font-mono text-amber-100">.env</code>.
                     </span>
@@ -501,31 +503,31 @@ export default function RegistrationSuccessModal({
                 )}
 
                 {/* Option 2: Can't find WhatsApp? URL + QR Code */}
-                <div className="mt-4 pt-4 border-t border-slate-700/60">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-200 mb-3">
-                    <QrCode className="w-4 h-4 text-cyan-400" />
-                    <span>Can&apos;t open WhatsApp here? Scan QR or copy the group URL:</span>
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row items-center gap-4">
-                    {/* Scannable QR Code */}
-                    <div className="p-2.5 rounded-2xl bg-white shadow-md flex-shrink-0">
-                      <Image
-                        src="/images/whatsapp-group-qr.png"
-                        alt="Scan to join the symposium WhatsApp group"
-                        width={118}
-                        height={118}
-                        className="rounded-lg"
-                      />
+                {resolvedUrl && (
+                  <div className="mt-4 pt-4 border-t border-slate-700/60">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-200 mb-3">
+                      <QrCode className="w-4 h-4 text-cyan-400" />
+                      <span>Can&apos;t open WhatsApp here? Scan QR or copy the group URL:</span>
                     </div>
 
-                    {/* Group Link + Copy Button */}
-                    <div className="flex-1 w-full space-y-2.5 text-center sm:text-left">
-                      <p className="text-[11px] text-slate-400 leading-relaxed">
-                        Point your phone camera at the QR code to join directly on mobile, or copy the invite link below:
-                      </p>
+                    <div className="flex flex-col sm:flex-row items-center gap-4">
+                      {/* Scannable QR Code */}
+                      <div className="p-2.5 rounded-2xl bg-white shadow-md flex-shrink-0">
+                        <QRCodeSVG
+                          value={resolvedUrl}
+                          size={118}
+                          level="M"
+                          bgColor="#ffffff"
+                          fgColor="#071426"
+                        />
+                      </div>
 
-                      {resolvedUrl && (
+                      {/* Group Link + Copy Button */}
+                      <div className="flex-1 w-full space-y-2.5 text-center sm:text-left">
+                        <p className="text-[11px] text-slate-400 leading-relaxed">
+                          Point your phone camera at the QR code to join directly on mobile, or copy the invite link below:
+                        </p>
+
                         <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-950/80 border border-slate-700/80">
                           <input
                             type="text"
@@ -553,10 +555,10 @@ export default function RegistrationSuccessModal({
                             )}
                           </button>
                         </div>
-                      )}
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
               </div>
 
               {/* Compact Digital Delegate Pass Card */}
