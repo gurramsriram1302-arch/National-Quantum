@@ -293,6 +293,24 @@ function doPost(e) {
       return jsonResponse({ success: false, error: "Registration not found." });
     }
 
+    if (action === "sendConfirmationEmail") {
+      var to = String(payload.to || "").trim();
+      var subject = String(payload.subject || "NSQC 2026 Registration Confirmed").trim();
+      var textBody = String(payload.textBody || "");
+      var htmlBody = String(payload.htmlBody || "");
+      if (!to) {
+        return jsonResponse({ success: false, error: "Recipient email is required." });
+      }
+      MailApp.sendEmail({
+        to: to,
+        subject: subject,
+        body: textBody || subject,
+        htmlBody: htmlBody || undefined,
+        name: "Vignan NSQC 2026"
+      });
+      return jsonResponse({ success: true });
+    }
+
     return jsonResponse({ success: false, error: "Unknown action: " + action });
   } catch (err) {
     return jsonResponse({ success: false, error: String(err) });

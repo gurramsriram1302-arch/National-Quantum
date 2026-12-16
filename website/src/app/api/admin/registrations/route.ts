@@ -1,12 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   getRegistrations,
+  getRegistrationById,
   updateRegistrationStatus,
   deleteRegistration,
   getAdminStats,
   getWhatsappGroupUrl
 } from "@/lib/db";
 import { checkAdminAuth } from "@/lib/auth";
+import { sendConfirmationEmail } from "@/lib/email";
 import { RegistrationStatus } from "@/lib/types";
 
 export async function GET(req: NextRequest) {
@@ -67,7 +69,7 @@ export async function PATCH(req: NextRequest) {
 
   try {
     const body = await req.json();
-    const { id, status } = body;
+    const { id, status, sendEmail } = body;
 
     if (!id || !status) {
       return NextResponse.json({ error: "Missing id or status" }, { status: 400 });
@@ -78,7 +80,27 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: "Registration not found" }, { status: 404 });
     }
 
-    return NextResponse.json({ success: true, message: `Status updated to ${status}` });
+    let emailSent = false;
+    let emailProvider: string | undefined;
+    let emailError: string | undefined;
+
+    if (status === "Confirmed" && sendEmail !== false) {
+      const registration = await getRegistrationById(id);
+      if (registration) {
+        const emailResult = await sendConfirmationEmail(registration);
+        emailSent = emailResult.sent;
+        emailProvider = emailResult.provider;
+        emailError = emailResult.error;
+      }
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: `Status updated to ${status}`,
+      emailSent,
+      emailProvider,
+      emailError
+    });
   } catch (err) {
     console.error("Update error:", err);
     return NextResponse.json({ error: "Failed to update registration" }, { status: 500 });

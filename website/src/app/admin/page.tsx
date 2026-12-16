@@ -28,6 +28,7 @@ import {
   XCircle,
   Check,
   ExternalLink,
+  Mail,
 } from "lucide-react";
 import { Registration, AdminStats, ParticipantCategory, RegistrationStatus } from "@/lib/types";
 
@@ -47,6 +48,12 @@ export default function AdminPage() {
   const [loadingData, setLoadingData] = useState(false);
   const [selectedReg, setSelectedReg] = useState<Registration | null>(null);
   const [whatsappGroupUrl, setWhatsappGroupUrl] = useState("");
+  const [autoSendEmail, setAutoSendEmail] = useState(true);
+  const [sendingEmailId, setSendingEmailId] = useState<string | null>(null);
+  const [actionNotice, setActionNotice] = useState<{
+    type: "success" | "warning" | "error";
+    text: string;
+  } | null>(null);
 
   // Announcement state
   const [annTitle, setAnnTitle] = useState("");
@@ -122,12 +129,18 @@ export default function AdminPage() {
   };
 
   const handleStatusChange = async (id: string, newStatus: RegistrationStatus) => {
+    setActionNotice(null);
     try {
       const res = await fetch("/api/admin/registrations", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, status: newStatus }),
+        body: JSON.stringify({
+          id,
+          status: newStatus,
+          sendEmail: newStatus === "Confirmed" ? autoSendEmail : false,
+        }),
       });
+      const data = await res.json();
       if (res.ok) {
         fetchRegistrations();
         if (selectedReg && selectedReg.id === id) {
@@ -142,9 +155,65 @@ export default function AdminPage() {
                 : "Pending Verification",
           });
         }
+
+        if (newStatus === "Confirmed") {
+          if (autoSendEmail && data.emailSent) {
+            setActionNotice({
+              type: "success",
+              text: `Registration confirmed and confirmation email sent (${data.emailProvider || "email"}).`,
+            });
+          } else if (autoSendEmail && data.emailError) {
+            setActionNotice({
+              type: "warning",
+              text: `Registration confirmed, but email was not sent: ${data.emailError}`,
+            });
+          } else {
+            setActionNotice({
+              type: "success",
+              text: "Registration confirmed (email auto-send is off).",
+            });
+          }
+        } else {
+          setActionNotice({
+            type: "success",
+            text: `Status updated to ${newStatus}.`,
+          });
+        }
       }
     } catch (err) {
       console.error("Error updating status:", err);
+      setActionNotice({ type: "error", text: "Failed to update registration status." });
+    }
+  };
+
+  const handleSendConfirmationEmail = async (reg: Registration) => {
+    setActionNotice(null);
+    setSendingEmailId(reg.id);
+    try {
+      const res = await fetch("/api/admin/send-confirmation", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: reg.id }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setActionNotice({
+          type: "error",
+          text: data.error || "Could not send confirmation email.",
+        });
+        return;
+      }
+      setActionNotice({
+        type: "success",
+        text: data.message || `Confirmation email sent to ${reg.email}.`,
+      });
+    } catch {
+      setActionNotice({
+        type: "error",
+        text: "Failed to send confirmation email.",
+      });
+    } finally {
+      setSendingEmailId(null);
     }
   };
 
@@ -408,6 +477,34 @@ export default function AdminPage() {
         {/* TAB 1: REGISTRATIONS */}
         {activeTab === "registrations" && (
           <div className="space-y-6">
+            {/* Action Status Notice */}
+            {actionNotice && (
+              <div
+                className={`p-3.5 rounded-xl border text-xs flex items-center justify-between gap-3 ${
+                  actionNotice.type === "success"
+                    ? "bg-emerald-950/50 border-emerald-500/40 text-emerald-200"
+                    : actionNotice.type === "warning"
+                    ? "bg-amber-950/50 border-amber-500/40 text-amber-200"
+                    : "bg-red-950/50 border-red-500/40 text-red-200"
+                }`}
+              >
+                <div className="flex items-center gap-2">
+                  {actionNotice.type === "success" ? (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                  ) : (
+                    <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                  )}
+                  <span>{actionNotice.text}</span>
+                </div>
+                <button
+                  onClick={() => setActionNotice(null)}
+                  className="text-slate-400 hover:text-white px-2"
+                >
+                  ✕
+                </button>
+              </div>
+            )}
+
             {/* Filter and Search Bar */}
             <div className="glass-panel rounded-2xl p-4 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4">
               <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
@@ -463,8 +560,18 @@ export default function AdminPage() {
                 </button>
               </div>
 
-              {/* Export to CSV Action */}
-              <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
+              {/* Auto-send email toggle & Export to CSV Action */}
+              <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-end">
+                <label className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900/70 border border-slate-700/80 text-xs text-slate-300 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={autoSendEmail}
+                    onChange={(e) => setAutoSendEmail(e.target.checked)}
+                    className="accent-cyan-400 rounded"
+                  />
+                  <span>Email on Confirm</span>
+                </label>
+
                 <a
                   href="/api/admin/export"
                   download
@@ -569,15 +676,25 @@ export default function AdminPage() {
                                   <Check className="w-3.5 h-3.5" />
                                 </button>
                               ) : (
-                                <a
-                                  href={buildWhatsappInviteLink(r)}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="p-1.5 rounded-lg bg-emerald-950/60 hover:bg-emerald-800/60 text-emerald-300 border border-emerald-500/30 transition-colors"
-                                  title="Send WhatsApp Group Invite"
-                                >
-                                  <MessageCircle className="w-3.5 h-3.5" />
-                                </a>
+                                <>
+                                  <button
+                                    onClick={() => handleSendConfirmationEmail(r)}
+                                    disabled={sendingEmailId === r.id}
+                                    className="p-1.5 rounded-lg bg-cyan-950/60 hover:bg-cyan-800/60 text-cyan-300 border border-cyan-500/30 transition-colors disabled:opacity-50"
+                                    title="Send Confirmation Email"
+                                  >
+                                    <Mail className="w-3.5 h-3.5" />
+                                  </button>
+                                  <a
+                                    href={buildWhatsappInviteLink(r)}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="p-1.5 rounded-lg bg-emerald-950/60 hover:bg-emerald-800/60 text-emerald-300 border border-emerald-500/30 transition-colors"
+                                    title="Send WhatsApp Group Invite"
+                                  >
+                                    <MessageCircle className="w-3.5 h-3.5" />
+                                  </a>
+                                </>
                               )}
                               {r.status === "Pending" && (
                                 <button
@@ -797,24 +914,38 @@ export default function AdminPage() {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-800 flex items-center justify-between gap-3">
+            <div className="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
               {selectedReg.status === "Confirmed" ? (
-                <a
-                  href={buildWhatsappInviteLink(selectedReg)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold inline-flex items-center gap-1.5"
-                >
-                  <MessageCircle className="w-3.5 h-3.5" />
-                  <span>Send WhatsApp Invite</span>
-                </a>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    onClick={() => handleSendConfirmationEmail(selectedReg)}
+                    disabled={sendingEmailId === selectedReg.id}
+                    className="px-3.5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-50"
+                  >
+                    <Mail className="w-3.5 h-3.5" />
+                    <span>
+                      {sendingEmailId === selectedReg.id ? "Sending..." : "Send Confirmation Email"}
+                    </span>
+                  </button>
+                  <a
+                    href={buildWhatsappInviteLink(selectedReg)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>WhatsApp Invite</span>
+                  </a>
+                </div>
               ) : (
                 <button
                   onClick={() => handleStatusChange(selectedReg.id, "Confirmed")}
                   className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold inline-flex items-center gap-1.5"
                 >
                   <Check className="w-3.5 h-3.5" />
-                  <span>Approve UTR &amp; Allow WhatsApp</span>
+                  <span>
+                    {autoSendEmail ? "Approve, Email & Allow WhatsApp" : "Approve UTR & Allow WhatsApp"}
+                  </span>
                 </button>
               )}
 

@@ -462,3 +462,37 @@ export async function saveAnnouncement(
   fs.writeFileSync(ANNOUNCEMENTS_FILE, JSON.stringify(updated, null, 2), "utf-8");
   return newAnn;
 }
+
+/**
+ * Sends a confirmation email via Google Apps Script MailApp (zero-SMTP fallback).
+ */
+export async function sendEmailViaGoogleSheets(
+  to: string,
+  subject: string,
+  textBody: string,
+  htmlBody: string
+): Promise<{ sent: boolean; error?: string }> {
+  if (!isGoogleSheetsEnabled()) {
+    return { sent: false, error: "Google Sheets webhook URL is not configured." };
+  }
+
+  try {
+    const res = await callGoogleSheets({
+      action: "sendConfirmationEmail",
+      to,
+      subject,
+      textBody,
+      htmlBody
+    });
+
+    if (!res.success) {
+      return { sent: false, error: res.error || "Apps Script failed to send email." };
+    }
+    return { sent: true };
+  } catch (err) {
+    return {
+      sent: false,
+      error: err instanceof Error ? err.message : "Failed to call email webhook."
+    };
+  }
+}
