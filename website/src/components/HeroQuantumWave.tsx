@@ -98,27 +98,27 @@ export default function HeroQuantumWave({
             ctx.lineTo(x, y);
           }
 
-          // Point Color: smooth gradient from cyan to purple/magenta
+          // Point Color: smooth gradient from royal blue to electric violet
           const colRatio = (c / cols + r / rows * 0.4 + Math.sin(phase + c * 0.1) * 0.2 + 1) % 1;
-          const isCyan = colRatio < 0.5;
-          const alpha = 0.25 + depthRatio * 0.7;
+          const isBlue = colRatio < 0.5;
+          const alpha = 0.2 + depthRatio * 0.45;
 
           // Draw the glowing wave particle
           ctx.beginPath();
           const pointRadius = (1.4 + (r % 3 === 0 ? 0.7 : 0)) * perspective;
           ctx.arc(x, y, pointRadius, 0, Math.PI * 2);
 
-          if (isCyan) {
-            ctx.fillStyle = `rgba(56, 189, 248, ${alpha})`;
+          if (isBlue) {
+            ctx.fillStyle = `rgba(37, 99, 235, ${alpha})`;
             if (r % 4 === 0 && c % 6 === 0) {
-              ctx.shadowColor = "#38bdf8";
-              ctx.shadowBlur = 8;
+              ctx.shadowColor = "#2563eb";
+              ctx.shadowBlur = 6;
             }
           } else {
-            ctx.fillStyle = `rgba(192, 132, 252, ${alpha})`;
+            ctx.fillStyle = `rgba(124, 92, 255, ${alpha})`;
             if (r % 4 === 0 && c % 6 === 0) {
-              ctx.shadowColor = "#c084fc";
-              ctx.shadowBlur = 8;
+              ctx.shadowColor = "#7c5cff";
+              ctx.shadowBlur = 6;
             }
           }
 
@@ -126,9 +126,9 @@ export default function HeroQuantumWave({
           ctx.shadowBlur = 0;
         }
 
-        // Stroke the row mesh line with delicate neon glow
-        ctx.strokeStyle = `rgba(139, 92, 246, ${0.12 * depthRatio})`;
-        ctx.lineWidth = 0.8 * perspective;
+        // Stroke the row mesh line with delicate blue-violet ribbon
+        ctx.strokeStyle = `rgba(37, 99, 235, ${0.14 * depthRatio})`;
+        ctx.lineWidth = 0.85 * perspective;
         ctx.stroke();
       }
 
@@ -142,13 +142,14 @@ export default function HeroQuantumWave({
           Math.cos(colIdx * 0.08 - phase * 0.85) * 16 +
           Math.sin(colIdx * 0.05 + phase * 0.5) * 12;
 
-        const sparkGrad = ctx.createRadialGradient(sparkT, waveY, 0, sparkT, waveY, 14);
-        sparkGrad.addColorStop(0, "rgba(255, 255, 255, 0.9)");
-        sparkGrad.addColorStop(0.3, "rgba(56, 189, 248, 0.7)");
-        sparkGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
+        const sparkGrad = ctx.createRadialGradient(sparkT, waveY, 0, sparkT, waveY, 13);
+        sparkGrad.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+        sparkGrad.addColorStop(0.35, "rgba(37, 99, 235, 0.65)");
+        sparkGrad.addColorStop(0.7, "rgba(124, 92, 255, 0.28)");
+        sparkGrad.addColorStop(1, "rgba(37, 99, 235, 0)");
         ctx.fillStyle = sparkGrad;
         ctx.beginPath();
-        ctx.arc(sparkT, waveY, 14, 0, Math.PI * 2);
+        ctx.arc(sparkT, waveY, 13, 0, Math.PI * 2);
         ctx.fill();
       }
 

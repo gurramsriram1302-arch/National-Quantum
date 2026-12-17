@@ -365,61 +365,63 @@ export default function RegistrationSection() {
   };
 
   return (
-    <section id="registration" className="relative py-24 overflow-hidden border-t border-slate-800/40">
-      {/* Background ambient light */}
-      <div className="absolute top-1/3 left-1/4 w-[600px] h-[600px] bg-cyan-700/10 rounded-full blur-[170px] pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[500px] h-[500px] bg-purple-700/10 rounded-full blur-[160px] pointer-events-none" />
-
+    <section id="registration" className="relative py-24 overflow-hidden bg-[#f4f7ff] border-t border-[#e5ebf7]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left Column: Registration Details (Slide 4 Left Layout) */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 self-start px-4 py-1.5 rounded-full bg-cyan-950/50 border border-cyan-500/30 text-cyan-300 text-xs font-mono uppercase tracking-widest shadow-[0_0_15px_rgba(56,189,248,0.2)]">
-              <span>Symposium 2026</span>
+          {/* Left Column: Registration Details (Reference 05 / Registration Style) */}
+          <div className="lg:col-span-5 flex flex-col gap-5">
+            {/* Eyebrow */}
+            <div className="inline-flex items-center gap-2 self-start text-[10px] font-bold font-display uppercase tracking-[0.16em] text-[#2563eb]">
+              <span className="w-6 h-[1px] bg-[#2563eb]" />
+              <span>05 / Registration</span>
             </div>
 
             {/* Heading */}
-            <h2 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
-              Registration
+            <h2 className="font-display text-4xl sm:text-5xl font-bold text-[#0b1f4d] tracking-[-0.04em] leading-[1.15]">
+              Be part of <br />
+              <span className="text-[#2563eb]">what&apos;s next.</span>
             </h2>
 
-            <p className="text-base text-slate-300 leading-relaxed">
-              Be a part of the{" "}
-              <strong className="text-white">
+            <p className="text-sm sm:text-base text-[#687894] leading-relaxed">
+              Register for the{" "}
+              <strong className="text-[#0b1f4d]">
                 National Symposium on Quantum Computing, Applications and Algorithms
               </strong>.
             </p>
 
             {/* Event Dates and Venue Badges */}
-            <div className="flex flex-col gap-3 pt-2">
-              <div className="flex items-center gap-3 p-3 rounded-xl bg-slate-900/60 border border-cyan-500/20 text-slate-200">
-                <Calendar className="w-5 h-5 text-cyan-400 flex-shrink-0" />
+            <div className="flex flex-col gap-3 pt-1">
+              <div className="flex items-center gap-3 p-3.5 rounded-xl bg-white border border-[#e2eaf8] text-[#0b1f4d] shadow-xs">
+                <div className="w-8 h-8 rounded-lg bg-[#eef4ff] text-[#2563eb] flex items-center justify-center flex-shrink-0">
+                  <Calendar className="w-4 h-4" />
+                </div>
                 <span className="text-sm font-semibold tracking-wide">
                   28–29 December 2026
                 </span>
               </div>
 
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-300">
-                <MapPin className="w-5 h-5 text-purple-400 mt-0.5 flex-shrink-0" />
-                <span className="text-xs sm:text-sm leading-snug">
+              <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-[#e2eaf8] text-[#687894] shadow-xs">
+                <div className="w-8 h-8 rounded-lg bg-[#f2efff] text-[#7c5cff] flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <MapPin className="w-4 h-4" />
+                </div>
+                <span className="text-xs sm:text-sm leading-snug text-[#14264d]">
                   Vignan&apos;s Foundation for Science, Technology &amp; Research, Vadlamudi, Guntur, Andhra Pradesh
                 </span>
               </div>
             </div>
 
             {/* Registration Fee Highlight Card (UPI QR + UTR Verification) */}
-            <div className="rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-purple-950/50 via-slate-900/60 to-cyan-950/50 border border-purple-500/30 shadow-[0_0_25px_rgba(139,92,246,0.2)]">
+            <div className="rounded-2xl p-5 sm:p-6 bg-white border border-[#dce6f7] shadow-[0_12px_35px_rgba(33,69,130,0.06)]">
               <div className="flex items-center justify-between gap-2 mb-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-lg bg-purple-900/60 text-purple-300">
-                    <Ticket className="w-5 h-5" />
+                  <div className="p-2 rounded-lg bg-[#f2efff] text-[#7c5cff]">
+                    <Ticket className="w-4 h-4" />
                   </div>
-                  <span className="text-xs font-mono uppercase tracking-wider text-purple-300 font-semibold">
+                  <span className="text-xs font-display uppercase tracking-wider text-[#0b1f4d] font-bold">
                     Registration Fee (UPI)
                   </span>
                 </div>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-950/60 border border-amber-400/40 text-amber-300">
+                <span className="text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[#fff6e8] border border-[#f5e1bf] text-[#c68b2e]">
                   Indicative
                 </span>
               </div>
@@ -428,22 +430,22 @@ export default function RegistrationSection() {
                 {PARTICIPANT_CATEGORIES.map((cat) => (
                   <div
                     key={cat}
-                    className="flex items-center justify-between py-1 border-b border-slate-800/70 last:border-b-0"
+                    className="flex items-center justify-between py-1.5 border-b border-[#edf1f8] last:border-b-0"
                   >
-                    <span className="text-slate-300">{cat}</span>
-                    <span className="font-mono font-bold text-cyan-300">
+                    <span className="text-[#52627e] font-medium">{cat}</span>
+                    <span className="font-mono font-bold text-[#2563eb]">
                       ₹{PARTICIPANT_FEES[cat]}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <p className="text-[11px] text-slate-400 leading-relaxed">
-                Pay via UPI QR inside the form and submit your <strong className="text-slate-200">12-digit UTR</strong>. Once manually verified by our team, log in under{" "}
+              <p className="text-[11px] text-[#687894] leading-relaxed">
+                Pay via UPI QR inside the form and submit your <strong className="text-[#0b1f4d]">12-digit UTR</strong>. Once manually verified by our team, log in under{" "}
                 <button
                   type="button"
                   onClick={() => switchTab("login", formData.email, true)}
-                  className="font-bold text-cyan-300 hover:text-cyan-200 underline underline-offset-2 cursor-pointer transition-colors"
+                  className="font-bold text-[#2563eb] hover:text-[#1d4ed8] underline underline-offset-2 cursor-pointer transition-colors"
                 >
                   Already Registered
                 </button>{" "}
@@ -452,18 +454,18 @@ export default function RegistrationSection() {
             </div>
 
             {/* No Paper / Abstract Submission Notice */}
-            <div className="p-4 rounded-xl bg-slate-900/40 border border-slate-800 text-xs text-slate-400 leading-relaxed">
-              <strong className="text-slate-200 block mb-1">
+            <div className="p-4 rounded-xl bg-white border border-[#e2eaf8] text-xs text-[#687894] leading-relaxed">
+              <strong className="text-[#0b1f4d] block mb-1">
                 Paper &amp; Abstract Submissions:
               </strong>
-              There is <strong className="text-slate-200">no paper or abstract submission</strong> for this symposium. Registration is for participant attendance across all technical sessions and talks.
+              There is <strong className="text-[#0b1f4d]">no paper or abstract submission</strong> for this symposium. Registration is for participant attendance across all technical sessions and talks.
             </div>
 
             {/* Accommodation Not Provided Notice */}
-            <div className="p-4 rounded-xl bg-amber-950/30 border border-amber-500/35 text-xs text-amber-100/90 leading-relaxed flex items-start gap-2.5">
-              <AlertCircle className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
+            <div className="p-4 rounded-xl bg-[#fff8ed] border border-[#f5e1bf] text-xs text-[#7c5313] leading-relaxed flex items-start gap-2.5">
+              <AlertCircle className="w-4 h-4 text-[#c68b2e] mt-0.5 flex-shrink-0" />
               <div>
-                <strong className="text-amber-300 block mb-0.5">
+                <strong className="text-[#966312] block mb-0.5">
                   Accommodation Notice:
                 </strong>
                 <strong>Accommodation is NOT provided</strong> by the symposium or university. Outstation participants are requested to make their own stay and travel arrangements.
@@ -471,13 +473,13 @@ export default function RegistrationSection() {
             </div>
           </div>
 
-          {/* Right Column: Participant Registration Form (Slide 4 Right Layout) */}
+          {/* Right Column: Participant Registration Form */}
           <div className="lg:col-span-7" ref={formCardRef}>
-            <div className="glass-panel scroll-mt-24 rounded-3xl p-6 sm:p-9 border border-cyan-500/30 shadow-[0_0_40px_rgba(56,189,248,0.15)] relative overflow-hidden">
+            <div className="bg-white scroll-mt-24 rounded-2xl p-6 sm:p-9 border border-[#e2eaf8] shadow-[0_18px_50px_rgba(39,76,145,0.08)] relative overflow-hidden">
               {/* Form Title & Top Wave Graphic */}
-              <div className="flex items-center justify-between pb-5 mb-5 border-b border-slate-800">
+              <div className="flex items-center justify-between pb-5 mb-5 border-b border-[#edf1f8]">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-xl bg-cyan-950/70 border border-cyan-400/40 text-cyan-400">
+                  <div className="p-2.5 rounded-xl bg-[#eef4ff] border border-[#dce6f7] text-[#2563eb]">
                     {activeTab === "register" ? (
                       <UserPlus className="w-5 h-5" />
                     ) : (
@@ -485,13 +487,16 @@ export default function RegistrationSection() {
                     )}
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-white tracking-wide">
+                    <span className="text-[9px] font-display font-bold uppercase tracking-[0.14em] text-[#2563eb] block">
+                      {activeTab === "register" ? "Your Details" : "Delegate Access"}
+                    </span>
+                    <h3 className="font-display text-xl font-bold text-[#0b1f4d] tracking-tight">
                       {activeTab === "register" ? "Participant Registration" : "Already Registered?"}
                     </h3>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-[#687894]">
                       {activeTab === "register" ? (
                         <>
-                          All fields marked with <span className="text-cyan-400">*</span> are mandatory
+                          All fields marked with <span className="text-[#2563eb] font-bold">*</span> are mandatory
                         </>
                       ) : (
                         "Sign in with your email and mobile number or Delegate ID to view your pass & WhatsApp group"
@@ -500,7 +505,7 @@ export default function RegistrationSection() {
                   </div>
                 </div>
 
-                {/* Animated neon quantum wave */}
+                {/* Animated quantum wave */}
                 <div
                   className="hidden sm:block flex-shrink-0 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]"
                   aria-hidden="true"
@@ -510,10 +515,8 @@ export default function RegistrationSection() {
                     height="28"
                     viewBox="0 0 100 28"
                     fill="none"
-                    className="drop-shadow-[0_0_8px_rgba(56,189,248,0.55)]"
                   >
-                    {/* Secondary subtle harmonic wave */}
-                    <g className="animate-quantum-wave-slow opacity-45">
+                    <g className="animate-quantum-wave-slow opacity-40">
                       <path
                         d="M0 14 C10 6 15 6 25 14 C35 22 40 22 50 14 C60 6 65 6 75 14 C85 22 90 22 100 14 C110 6 115 6 125 14 C135 22 140 22 150 14"
                         stroke="url(#neon-wave-secondary)"
@@ -522,7 +525,6 @@ export default function RegistrationSection() {
                       />
                     </g>
 
-                    {/* Primary continuous oscillating quantum wave */}
                     <g className="animate-quantum-wave">
                       <path
                         d="M0 14 C10 2 15 2 25 14 C35 26 40 26 50 14 C60 2 65 2 75 14 C85 26 90 26 100 14 C110 2 115 2 125 14 C135 26 140 26 150 14"
@@ -534,60 +536,60 @@ export default function RegistrationSection() {
 
                     <defs>
                       <linearGradient id="neon-wave" x1="0" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
-                        <stop stopColor="#38bdf8" />
-                        <stop offset="0.5" stopColor="#818cf8" />
-                        <stop offset="1" stopColor="#c084fc" />
+                        <stop stopColor="#2563eb" />
+                        <stop offset="0.5" stopColor="#7c5cff" />
+                        <stop offset="1" stopColor="#26a9c9" />
                       </linearGradient>
                       <linearGradient id="neon-wave-secondary" x1="0" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
-                        <stop stopColor="#c084fc" />
-                        <stop offset="1" stopColor="#38bdf8" />
+                        <stop stopColor="#7c5cff" />
+                        <stop offset="1" stopColor="#2563eb" />
                       </linearGradient>
                     </defs>
                   </svg>
                 </div>
               </div>
 
-              {/* Mode Switcher Tabs: New Registration vs Already Registered Login */}
-              <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-950/70 border border-slate-800 mb-6">
+              {/* Mode Switcher Tabs */}
+              <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#f2f6ff] border border-[#dce6f7] mb-6">
                 <button
                   type="button"
                   onClick={() => switchTab("register")}
-                  className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all ${
+                  className={`py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all ${
                     activeTab === "register"
-                      ? "bg-gradient-to-r from-cyan-500/20 to-purple-600/25 text-white border border-cyan-400/40 shadow-[0_0_15px_rgba(56,189,248,0.2)]"
-                      : "text-slate-400 hover:text-slate-200"
+                      ? "bg-[#0b1f4d] text-white shadow-sm"
+                      : "text-[#52627e] hover:text-[#0b1f4d]"
                   }`}
                 >
-                  <UserPlus className="w-4 h-4 text-cyan-400" />
+                  <UserPlus className={`w-4 h-4 ${activeTab === "register" ? "text-[#a9c3ff]" : "text-[#2563eb]"}`} />
                   <span>New Registration</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => switchTab("login")}
-                  className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all ${
+                  className={`py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all ${
                     activeTab === "login"
-                      ? "bg-gradient-to-r from-purple-600/25 to-cyan-500/20 text-white border border-purple-400/40 shadow-[0_0_15px_rgba(139,92,246,0.2)]"
-                      : "text-slate-400 hover:text-slate-200"
+                      ? "bg-[#0b1f4d] text-white shadow-sm"
+                      : "text-[#52627e] hover:text-[#0b1f4d]"
                   }`}
                 >
-                  <LogIn className="w-4 h-4 text-purple-400" />
+                  <LogIn className={`w-4 h-4 ${activeTab === "login" ? "text-[#a9c3ff]" : "text-[#7c5cff]"}`} />
                   <span>Already Registered</span>
                 </button>
               </div>
 
               {/* Error Message Box */}
               {errorMsg && (
-                <div className="mb-6 p-4 rounded-xl bg-red-950/50 border border-red-500/40 text-red-200 text-xs space-y-2.5">
+                <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs space-y-2.5">
                   <div className="flex items-start gap-3">
-                    <AlertCircle className="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0" />
-                    <span>{errorMsg}</span>
+                    <AlertCircle className="w-4 h-4 text-red-600 mt-0.5 flex-shrink-0" />
+                    <span className="font-medium">{errorMsg}</span>
                   </div>
                   {showAlreadyRegisteredCta && activeTab === "register" && (
                     <button
                       type="button"
                       onClick={() => switchTab("login", formData.email)}
-                      className="ml-7 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 font-semibold transition-colors"
+                      className="ml-7 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-[#eef4ff] border border-[#dce6f7] text-[#2563eb] font-semibold transition-colors"
                     >
                       <span>Access Your Existing Pass &amp; WhatsApp Group</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -601,11 +603,11 @@ export default function RegistrationSection() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Full Name */}
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                      Full Name <span className="text-cyan-400">*</span>
+                    <label className="block text-xs font-bold text-[#536581] mb-1.5">
+                      Full Name <span className="text-[#2563eb]">*</span>
                     </label>
                     <div className="relative">
-                      <User className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <User className="w-4 h-4 text-[#8491a7] absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         type="text"
                         name="fullName"
@@ -613,18 +615,18 @@ export default function RegistrationSection() {
                         value={formData.fullName}
                         onChange={handleChange}
                         required
-                        className="glass-input w-full pl-10 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm placeholder:text-slate-500"
+                        className="symposium-input w-full pl-10 pr-3.5 py-2.5 rounded-lg text-xs sm:text-sm"
                       />
                     </div>
                   </div>
 
                   {/* Email Address */}
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                      Email Address <span className="text-cyan-400">*</span>
+                    <label className="block text-xs font-bold text-[#536581] mb-1.5">
+                      Email Address <span className="text-[#2563eb]">*</span>
                     </label>
                     <div className="relative">
-                      <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <Mail className="w-4 h-4 text-[#8491a7] absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         type="email"
                         name="email"
@@ -632,7 +634,7 @@ export default function RegistrationSection() {
                         value={formData.email}
                         onChange={handleChange}
                         required
-                        className="glass-input w-full pl-10 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm placeholder:text-slate-500"
+                        className="symposium-input w-full pl-10 pr-3.5 py-2.5 rounded-lg text-xs sm:text-sm"
                       />
                     </div>
                   </div>
@@ -641,11 +643,11 @@ export default function RegistrationSection() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Mobile Number */}
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                      Mobile Number <span className="text-cyan-400">*</span>
+                    <label className="block text-xs font-bold text-[#536581] mb-1.5">
+                      Mobile Number <span className="text-[#2563eb]">*</span>
                     </label>
                     <div className="relative">
-                      <Phone className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <Phone className="w-4 h-4 text-[#8491a7] absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         type="tel"
                         name="mobileNumber"
@@ -653,7 +655,7 @@ export default function RegistrationSection() {
                         value={formData.mobileNumber}
                         onChange={handleChange}
                         required
-                        className="glass-input w-full pl-10 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm placeholder:text-slate-500"
+                        className="symposium-input w-full pl-10 pr-3.5 py-2.5 rounded-lg text-xs sm:text-sm"
                       />
                     </div>
                   </div>
@@ -661,23 +663,23 @@ export default function RegistrationSection() {
                   {/* WhatsApp Number */}
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label className="block text-xs font-semibold text-slate-300">
-                        WhatsApp Number <span className="text-cyan-400">*</span>
+                      <label className="block text-xs font-bold text-[#536581]">
+                        WhatsApp Number <span className="text-[#2563eb]">*</span>
                       </label>
                       <button
                         type="button"
                         onClick={handleToggleSameAsMobile}
                         className={`text-[10px] font-mono px-2 py-0.5 rounded-full border transition-colors ${
                           sameAsMobile
-                            ? "bg-emerald-500/20 border-emerald-400/50 text-emerald-300"
-                            : "bg-slate-900/70 border-slate-700 text-slate-400 hover:text-cyan-300 hover:border-cyan-500/40"
+                            ? "bg-[#eaf8f3] border-[#27a78a]/40 text-[#27a78a] font-semibold"
+                            : "bg-[#f4f7ff] border-[#dce6f7] text-[#687894] hover:text-[#2563eb] hover:border-[#2563eb]/40"
                         }`}
                       >
                         {sameAsMobile ? "✓ Same as mobile" : "Same as mobile"}
                       </button>
                     </div>
                     <div className="relative">
-                      <MessageCircle className="w-4 h-4 text-emerald-400/70 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <MessageCircle className="w-4 h-4 text-[#27a78a] absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         type="tel"
                         name="whatsappNumber"
@@ -685,7 +687,7 @@ export default function RegistrationSection() {
                         value={formData.whatsappNumber}
                         onChange={handleChange}
                         required
-                        className="glass-input w-full pl-10 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm placeholder:text-slate-500"
+                        className="symposium-input w-full pl-10 pr-3.5 py-2.5 rounded-lg text-xs sm:text-sm"
                       />
                     </div>
                   </div>
@@ -694,11 +696,11 @@ export default function RegistrationSection() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Institution / Organisation */}
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                      Institution / Organisation <span className="text-cyan-400">*</span>
+                    <label className="block text-xs font-bold text-[#536581] mb-1.5">
+                      Institution / Organisation <span className="text-[#2563eb]">*</span>
                     </label>
                     <div className="relative">
-                      <Building className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <Building className="w-4 h-4 text-[#8491a7] absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         type="text"
                         name="institution"
@@ -706,18 +708,18 @@ export default function RegistrationSection() {
                         value={formData.institution}
                         onChange={handleChange}
                         required
-                        className="glass-input w-full pl-10 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm placeholder:text-slate-500"
+                        className="symposium-input w-full pl-10 pr-3.5 py-2.5 rounded-lg text-xs sm:text-sm"
                       />
                     </div>
                   </div>
 
                   {/* Department */}
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                      Department <span className="text-cyan-400">*</span>
+                    <label className="block text-xs font-bold text-[#536581] mb-1.5">
+                      Department <span className="text-[#2563eb]">*</span>
                     </label>
                     <div className="relative">
-                      <Layers className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <Layers className="w-4 h-4 text-[#8491a7] absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         type="text"
                         name="department"
@@ -725,7 +727,7 @@ export default function RegistrationSection() {
                         value={formData.department}
                         onChange={handleChange}
                         required
-                        className="glass-input w-full pl-10 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm placeholder:text-slate-500"
+                        className="symposium-input w-full pl-10 pr-3.5 py-2.5 rounded-lg text-xs sm:text-sm"
                       />
                     </div>
                   </div>
@@ -734,21 +736,21 @@ export default function RegistrationSection() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Designation Dropdown */}
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                      Designation <span className="text-cyan-400">*</span>
+                    <label className="block text-xs font-bold text-[#536581] mb-1.5">
+                      Designation <span className="text-[#2563eb]">*</span>
                     </label>
                     <div className="relative">
-                      <Briefcase className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <Briefcase className="w-4 h-4 text-[#8491a7] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <select
                         name="designation"
                         value={formData.designation}
                         onChange={handleChange}
                         required
-                        className="glass-input w-full pl-10 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm appearance-none bg-[#09152e] cursor-pointer"
+                        className="symposium-input w-full pl-10 pr-3.5 py-2.5 rounded-lg text-xs sm:text-sm cursor-pointer"
                       >
                         <option value="" disabled>Select designation</option>
                         {DESIGNATIONS.map((d) => (
-                          <option key={d} value={d} className="bg-[#0b1736] text-white">
+                          <option key={d} value={d}>
                             {d}
                           </option>
                         ))}
@@ -758,21 +760,21 @@ export default function RegistrationSection() {
 
                   {/* Participant Category Dropdown */}
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                      Participant Category <span className="text-cyan-400">*</span>
+                    <label className="block text-xs font-bold text-[#536581] mb-1.5">
+                      Participant Category <span className="text-[#2563eb]">*</span>
                     </label>
                     <div className="relative">
-                      <Users className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <Users className="w-4 h-4 text-[#8491a7] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <select
                         name="category"
                         value={formData.category}
                         onChange={handleChange}
                         required
-                        className="glass-input w-full pl-10 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm appearance-none bg-[#09152e] cursor-pointer"
+                        className="symposium-input w-full pl-10 pr-3.5 py-2.5 rounded-lg text-xs sm:text-sm cursor-pointer"
                       >
                         <option value="" disabled>Select category</option>
                         {PARTICIPANT_CATEGORIES.map((c) => (
-                          <option key={c} value={c} className="bg-[#0b1736] text-white">
+                          <option key={c} value={c}>
                             {c}
                           </option>
                         ))}
@@ -783,11 +785,11 @@ export default function RegistrationSection() {
 
                 {/* City & State */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                    City &amp; State <span className="text-cyan-400">*</span>
+                  <label className="block text-xs font-bold text-[#536581] mb-1.5">
+                    City &amp; State <span className="text-[#2563eb]">*</span>
                   </label>
                   <div className="relative">
-                    <Compass className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Compass className="w-4 h-4 text-[#8491a7] absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       name="cityState"
@@ -795,48 +797,48 @@ export default function RegistrationSection() {
                       value={formData.cityState}
                       onChange={handleChange}
                       required
-                      className="glass-input w-full pl-10 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm placeholder:text-slate-500"
+                      className="symposium-input w-full pl-10 pr-3.5 py-2.5 rounded-lg text-xs sm:text-sm"
                     />
                   </div>
                 </div>
 
                 {/* Areas of Interest (optional) */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                    Areas of Interest <span className="text-slate-500 font-normal">(optional)</span>
+                  <label className="block text-xs font-bold text-[#536581] mb-1.5">
+                    Areas of Interest <span className="text-[#8491a7] font-normal">(optional)</span>
                   </label>
                   <div className="relative">
-                    <Crosshair className="w-4 h-4 text-slate-500 absolute left-3.5 top-3.5" />
+                    <Crosshair className="w-4 h-4 text-[#8491a7] absolute left-3.5 top-3.5" />
                     <textarea
                       name="areasOfInterest"
                       rows={2}
                       placeholder="e.g., quantum algorithms, quantum hardware, QML, QEC, etc."
                       value={formData.areasOfInterest}
                       onChange={handleChange}
-                      className="glass-input w-full pl-10 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm placeholder:text-slate-500 resize-none"
+                      className="symposium-input w-full pl-10 pr-3.5 py-2.5 rounded-lg text-xs sm:text-sm resize-none"
                     />
                   </div>
                 </div>
 
                 {/* Step 2: UPI Payment QR & UTR Verification */}
-                <div className="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-slate-900/85 via-[#0b1936]/90 to-purple-950/40 border border-cyan-500/30 space-y-4">
+                <div className="rounded-xl p-4 sm:p-5 bg-[#f4f7ff] border border-[#dce6f7] space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <div className="p-1.5 rounded-lg bg-cyan-950/70 border border-cyan-400/40 text-cyan-300">
+                      <div className="p-1.5 rounded-lg bg-white border border-[#dce6f7] text-[#2563eb]">
                         <QrCode className="w-4 h-4" />
                       </div>
                       <div>
-                        <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-300 block">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-[#2563eb] font-bold block">
                           Payment &amp; Verification
                         </span>
-                        <h4 className="text-sm font-bold text-white">
+                        <h4 className="font-display text-sm font-bold text-[#0b1f4d]">
                           Scan UPI QR &amp; Enter UTR Number
                         </h4>
                       </div>
                     </div>
 
                     {selectedFee !== null && (
-                      <div className="px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-400/40 text-emerald-300 text-xs font-mono font-bold flex items-center gap-1">
+                      <div className="px-3 py-1 rounded-full bg-[#eaf8f3] border border-[#cbead9] text-[#177e66] text-xs font-mono font-bold flex items-center gap-1">
                         <IndianRupee className="w-3.5 h-3.5" />
                         <span>{selectedFee}</span>
                       </div>
@@ -844,21 +846,21 @@ export default function RegistrationSection() {
                   </div>
 
                   {selectedFee === null ? (
-                    <div className="p-4 rounded-xl bg-slate-950/70 border border-dashed border-slate-700 text-center text-xs text-slate-400">
-                      Select your <strong className="text-cyan-300">Participant Category</strong> above to generate the UPI payment QR code for your fee amount.
+                    <div className="p-4 rounded-xl bg-white border border-dashed border-[#cbd9f2] text-center text-xs text-[#687894]">
+                      Select your <strong className="text-[#2563eb]">Participant Category</strong> above to generate the UPI payment QR code for your fee amount.
                     </div>
                   ) : (
-                    <div className="flex flex-col sm:flex-row items-center gap-4 p-3.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                    <div className="flex flex-col sm:flex-row items-center gap-4 p-3.5 rounded-xl bg-white border border-[#dce6f7]">
                       {/* Dynamic UPI QR Code */}
-                      <div className="p-2.5 rounded-2xl bg-white shadow-md flex-shrink-0 flex flex-col items-center">
+                      <div className="p-2.5 rounded-xl bg-white border border-[#e5ebf7] shadow-xs flex-shrink-0 flex flex-col items-center">
                         <QRCodeSVG
                           value={upiUri}
                           size={124}
                           level="M"
                           bgColor="#ffffff"
-                          fgColor="#071426"
+                          fgColor="#0b1f4d"
                         />
-                        <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-slate-700 mt-1">
+                        <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-[#0b1f4d] mt-1">
                           ₹{selectedFee} • UPI QR
                         </span>
                       </div>
@@ -866,31 +868,31 @@ export default function RegistrationSection() {
                       {/* Payee Account Details & Mobile UPI Button */}
                       <div className="flex-1 w-full space-y-2.5 text-center sm:text-left">
                         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                          <span className="text-xs font-bold text-white">{payeeName}</span>
+                          <span className="text-xs font-bold text-[#0b1f4d]">{payeeName}</span>
                           {isDemoUpi && (
-                            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-950/60 border border-amber-400/40 text-amber-300">
+                            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#fff6e8] border border-[#f5e1bf] text-[#c68b2e]">
                               Demo Placeholder QR
                             </span>
                           )}
                         </div>
 
-                        <div className="flex items-center gap-2 p-2 rounded-lg bg-slate-900/90 border border-slate-700/80">
-                          <span className="flex-1 text-left text-[11px] font-mono text-cyan-300 truncate">
+                        <div className="flex items-center gap-2 p-2 rounded-lg bg-[#f7f9ff] border border-[#dce6f7]">
+                          <span className="flex-1 text-left text-[11px] font-mono text-[#2563eb] font-semibold truncate">
                             {upiId}
                           </span>
                           <button
                             type="button"
                             onClick={handleCopyUpi}
-                            className="px-2 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-white inline-flex items-center gap-1 flex-shrink-0"
+                            className="px-2.5 py-1 rounded-md bg-white hover:bg-[#eef4ff] border border-[#dce6f7] text-[11px] font-semibold text-[#0b1f4d] inline-flex items-center gap-1 flex-shrink-0"
                           >
                             {copiedUpi ? (
                               <>
-                                <Check className="w-3 h-3 text-emerald-400" />
-                                <span className="text-emerald-300">Copied</span>
+                                <Check className="w-3 h-3 text-[#27a78a]" />
+                                <span className="text-[#27a78a]">Copied</span>
                               </>
                             ) : (
                               <>
-                                <Copy className="w-3 h-3 text-cyan-400" />
+                                <Copy className="w-3 h-3 text-[#2563eb]" />
                                 <span>Copy ID</span>
                               </>
                             )}
@@ -899,7 +901,7 @@ export default function RegistrationSection() {
 
                         <a
                           href={upiUri}
-                          className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors"
+                          className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#27a78a] hover:bg-[#1e8e74] text-white text-xs font-semibold transition-colors"
                         >
                           <span>Pay ₹{selectedFee} via UPI App</span>
                           <ExternalLink className="w-3.5 h-3.5" />
@@ -910,11 +912,11 @@ export default function RegistrationSection() {
 
                   {/* UTR / Transaction ID Input */}
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                      12-Digit UTR / UPI Transaction Reference ID <span className="text-cyan-400">*</span>
+                    <label className="block text-xs font-bold text-[#536581] mb-1.5">
+                      12-Digit UTR / UPI Transaction Reference ID <span className="text-[#2563eb]">*</span>
                     </label>
                     <div className="relative">
-                      <ShieldCheck className="w-4 h-4 text-cyan-400/80 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <ShieldCheck className="w-4 h-4 text-[#2563eb] absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         type="text"
                         name="utrNumber"
@@ -922,15 +924,15 @@ export default function RegistrationSection() {
                         value={formData.utrNumber}
                         onChange={handleChange}
                         required
-                        className="glass-input w-full pl-10 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-mono placeholder:text-slate-500 placeholder:font-sans"
+                        className="symposium-input w-full pl-10 pr-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-mono placeholder:font-sans"
                       />
                     </div>
-                    <p className="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
+                    <p className="text-[11px] text-[#687894] mt-1.5 leading-relaxed">
                       Your UTR will be verified manually by the organising team. Once approved, log in via{" "}
                       <button
                         type="button"
                         onClick={() => switchTab("login", formData.email, true)}
-                        className="font-bold text-cyan-300 hover:text-cyan-200 underline underline-offset-2 cursor-pointer transition-colors"
+                        className="font-bold text-[#2563eb] hover:text-[#1d4ed8] underline underline-offset-2 cursor-pointer transition-colors"
                       >
                         Already Registered
                       </button>{" "}
@@ -940,19 +942,19 @@ export default function RegistrationSection() {
 
                   {/* Payment Screenshot Upload */}
                   <div>
-                    <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                      Payment Screenshot <span className="text-cyan-400">*</span>
+                    <label className="block text-xs font-bold text-[#536581] mb-1.5">
+                      Payment Screenshot <span className="text-[#2563eb]">*</span>
                     </label>
 
                     {!paymentScreenshot ? (
-                      <label className="flex flex-col items-center justify-center gap-2 p-4 rounded-xl border border-dashed border-cyan-500/40 bg-slate-950/70 hover:bg-slate-900/80 hover:border-cyan-400/70 cursor-pointer transition-all text-center">
-                        <div className="p-2 rounded-lg bg-cyan-950/60 text-cyan-300 border border-cyan-400/30">
+                      <label className="flex flex-col items-center justify-center gap-2 p-4 rounded-xl border border-dashed border-[#9db7e8] bg-white hover:bg-[#f8faff] hover:border-[#2563eb] cursor-pointer transition-all text-center">
+                        <div className="p-2 rounded-lg bg-[#eef4ff] text-[#2563eb] border border-[#dce6f7]">
                           <Upload className="w-4 h-4" />
                         </div>
-                        <div className="text-xs text-slate-300">
-                          <span className="font-semibold text-cyan-300">Click to upload</span> UPI payment screenshot
+                        <div className="text-xs text-[#52627e]">
+                          <span className="font-semibold text-[#2563eb]">Click to upload</span> UPI payment screenshot
                         </div>
-                        <span className="text-[10px] font-mono text-slate-500">
+                        <span className="text-[10px] font-mono text-[#8491a7]">
                           PNG, JPG or WEBP (GPay / PhonePe / Paytm receipt)
                         </span>
                         <input
@@ -963,20 +965,20 @@ export default function RegistrationSection() {
                         />
                       </label>
                     ) : (
-                      <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950/80 border border-emerald-500/40">
+                      <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-[#27a78a]/50">
                         <div className="flex items-center gap-3 min-w-0">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={paymentScreenshot}
                             alt="Uploaded payment screenshot preview"
-                            className="w-12 h-12 rounded-lg object-cover border border-slate-700 flex-shrink-0"
+                            className="w-12 h-12 rounded-lg object-cover border border-[#dce6f7] flex-shrink-0"
                           />
                           <div className="min-w-0">
-                            <p className="text-xs font-semibold text-emerald-300 flex items-center gap-1">
+                            <p className="text-xs font-semibold text-[#177e66] flex items-center gap-1">
                               <ImageIcon className="w-3.5 h-3.5 flex-shrink-0" />
                               <span>Screenshot attached</span>
                             </p>
-                            <p className="text-[11px] text-slate-400 truncate font-mono">
+                            <p className="text-[11px] text-[#687894] truncate font-mono">
                               {screenshotName}
                             </p>
                           </div>
@@ -988,7 +990,7 @@ export default function RegistrationSection() {
                             setPaymentScreenshot("");
                             setScreenshotName("");
                           }}
-                          className="p-1.5 rounded-lg bg-slate-800 hover:bg-red-900/50 text-slate-400 hover:text-red-300 transition-colors flex-shrink-0"
+                          className="p-1.5 rounded-lg bg-[#f4f7ff] hover:bg-red-50 text-[#687894] hover:text-red-600 transition-colors flex-shrink-0"
                           title="Remove screenshot"
                         >
                           <X className="w-4 h-4" />
@@ -999,11 +1001,11 @@ export default function RegistrationSection() {
                 </div>
 
                 {/* Submit Button */}
-                <div className="pt-3">
+                <div className="pt-2">
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full quantum-btn-gradient text-white text-sm sm:text-base font-bold py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(124,58,237,0.5)] hover:shadow-[0_0_35px_rgba(56,189,248,0.7)] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full btn-royal text-sm sm:text-base font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {loading ? (
                       <>
@@ -1021,17 +1023,17 @@ export default function RegistrationSection() {
               </form>
               ) : (
               <form onSubmit={handleLookupSubmit} className="space-y-5">
-                <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-xs text-slate-300 leading-relaxed">
-                  Already submitted your registration &amp; UTR? Enter your <strong className="text-white">Email Address</strong> and either your <strong className="text-cyan-300">Mobile / WhatsApp Number</strong> or <strong className="text-cyan-300">Delegate ID (NSQC-2026-XXXX)</strong> to check verification status, download your 1-page pass, and join the WhatsApp group once approved.
+                <div className="p-4 rounded-xl bg-[#f4f7ff] border border-[#dce6f7] text-xs text-[#52627e] leading-relaxed">
+                  Already submitted your registration &amp; UTR? Enter your <strong className="text-[#0b1f4d]">Email Address</strong> and either your <strong className="text-[#2563eb]">Mobile / WhatsApp Number</strong> or <strong className="text-[#2563eb]">Delegate ID (NSQC-2026-XXXX)</strong> to check verification status, download your 1-page pass, and join the WhatsApp group once approved.
                 </div>
 
                 {/* Registered Email */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                    Registered Email Address <span className="text-cyan-400">*</span>
+                  <label className="block text-xs font-bold text-[#536581] mb-1.5">
+                    Registered Email Address <span className="text-[#2563eb]">*</span>
                   </label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Mail className="w-4 h-4 text-[#8491a7] absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="email"
                       placeholder="Enter the email used during registration"
@@ -1041,18 +1043,18 @@ export default function RegistrationSection() {
                         if (errorMsg) setErrorMsg(null);
                       }}
                       required
-                      className="glass-input w-full pl-10 pr-3.5 py-3 rounded-xl text-xs sm:text-sm placeholder:text-slate-500"
+                      className="symposium-input w-full pl-10 pr-3.5 py-3 rounded-lg text-xs sm:text-sm"
                     />
                   </div>
                 </div>
 
                 {/* Mobile Number or Registration ID */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                    Mobile Number or Registration ID <span className="text-cyan-400">*</span>
+                  <label className="block text-xs font-bold text-[#536581] mb-1.5">
+                    Mobile Number or Registration ID <span className="text-[#2563eb]">*</span>
                   </label>
                   <div className="relative">
-                    <KeyRound className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <KeyRound className="w-4 h-4 text-[#8491a7] absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       placeholder="e.g. +91 9876543210 or NSQC-2026-1234"
@@ -1062,7 +1064,7 @@ export default function RegistrationSection() {
                         if (errorMsg) setErrorMsg(null);
                       }}
                       required
-                      className="glass-input w-full pl-10 pr-3.5 py-3 rounded-xl text-xs sm:text-sm placeholder:text-slate-500"
+                      className="symposium-input w-full pl-10 pr-3.5 py-3 rounded-lg text-xs sm:text-sm"
                     />
                   </div>
                 </div>
@@ -1071,7 +1073,7 @@ export default function RegistrationSection() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full quantum-btn-gradient text-white text-sm sm:text-base font-bold py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(124,58,237,0.5)] hover:shadow-[0_0_35px_rgba(56,189,248,0.7)] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full btn-royal text-sm sm:text-base font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {loading ? (
                       <>

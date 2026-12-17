@@ -111,19 +111,19 @@ export default function BlochSphere3D({
 
       ctx.clearRect(0, 0, size, size);
 
-      // Radial background glow behind the sphere
+      // Radial background glow behind the sphere (soft sapphire-violet on light surface)
       const bgGlow = ctx.createRadialGradient(center, center, 10, center, center, radius * 1.45);
-      bgGlow.addColorStop(0, "rgba(56, 189, 248, 0.25)");
-      bgGlow.addColorStop(0.35, "rgba(139, 92, 246, 0.2)");
-      bgGlow.addColorStop(0.8, "rgba(10, 20, 45, 0.05)");
-      bgGlow.addColorStop(1, "rgba(6, 12, 27, 0)");
+      bgGlow.addColorStop(0, "rgba(112, 143, 255, 0.24)");
+      bgGlow.addColorStop(0.4, "rgba(124, 92, 255, 0.12)");
+      bgGlow.addColorStop(0.8, "rgba(37, 99, 235, 0.04)");
+      bgGlow.addColorStop(1, "rgba(255, 255, 255, 0)");
       ctx.fillStyle = bgGlow;
       ctx.beginPath();
       ctx.arc(center, center, radius * 1.5, 0, Math.PI * 2);
       ctx.fill();
 
       // ----------------------------------------------------
-      // 0. Floor Base Plate (Concentric glowing radar rings under the globe from Image 2!)
+      // 0. Floor Base Plate (Concentric radar rings under the globe)
       // ----------------------------------------------------
       const floorY = radius * 1.35;
       const drawFloorRing = (fRadius: number, color: string, isDashed = false) => {
@@ -149,9 +149,9 @@ export default function BlochSphere3D({
         ctx.setLineDash([]);
       };
 
-      drawFloorRing(radius * 1.2, "rgba(56, 189, 248, 0.4)");
-      drawFloorRing(radius * 0.8, "rgba(139, 92, 246, 0.35)", true);
-      drawFloorRing(radius * 0.4, "rgba(56, 189, 248, 0.3)");
+      drawFloorRing(radius * 1.2, "rgba(37, 99, 235, 0.38)");
+      drawFloorRing(radius * 0.8, "rgba(124, 92, 255, 0.32)", true);
+      drawFloorRing(radius * 0.4, "rgba(37, 99, 235, 0.28)");
 
       // Radial ticks on floor ring
       for (let i = 0; i < 8; i++) {
@@ -161,7 +161,7 @@ export default function BlochSphere3D({
         ctx.beginPath();
         ctx.moveTo(p1.x, p1.y);
         ctx.lineTo(p2.x, p2.y);
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.4)";
+        ctx.strokeStyle = "rgba(37, 99, 235, 0.38)";
         ctx.lineWidth = 1;
         ctx.stroke();
       }
@@ -187,16 +187,16 @@ export default function BlochSphere3D({
           }
         }
         ctx.strokeStyle = strokeColor;
-        ctx.lineWidth = 1.2;
+        ctx.lineWidth = 1.25;
         ctx.stroke();
         ctx.setLineDash([]);
       };
 
       // Equator
-      drawRing(0, radius, "rgba(56, 189, 248, 0.5)");
+      drawRing(0, radius, "rgba(37, 99, 235, 0.55)");
       // Upper / Lower Latitudes
-      drawRing(-radius * 0.5, radius * Math.cos(Math.asin(0.5)), "rgba(139, 92, 246, 0.3)");
-      drawRing(radius * 0.5, radius * Math.cos(Math.asin(0.5)), "rgba(139, 92, 246, 0.3)");
+      drawRing(-radius * 0.5, radius * Math.cos(Math.asin(0.5)), "rgba(124, 92, 255, 0.32)");
+      drawRing(radius * 0.5, radius * Math.cos(Math.asin(0.5)), "rgba(124, 92, 255, 0.32)");
 
       // Longitudinal Circles (Meridians)
       const drawMeridian = (rotAngle: number, color: string) => {
@@ -221,10 +221,10 @@ export default function BlochSphere3D({
         ctx.stroke();
       };
 
-      drawMeridian(0, "rgba(56, 189, 248, 0.35)");
-      drawMeridian(Math.PI / 2, "rgba(139, 92, 246, 0.35)");
-      drawMeridian(Math.PI / 4, "rgba(168, 85, 247, 0.25)");
-      drawMeridian(-Math.PI / 4, "rgba(56, 189, 248, 0.25)");
+      drawMeridian(0, "rgba(37, 99, 235, 0.38)");
+      drawMeridian(Math.PI / 2, "rgba(124, 92, 255, 0.38)");
+      drawMeridian(Math.PI / 4, "rgba(124, 92, 255, 0.24)");
+      drawMeridian(-Math.PI / 4, "rgba(38, 169, 201, 0.28)");
 
       // ----------------------------------------------------
       // 2. Coordinate Axes (Z-axis is vertical: |0> at top, |1> at bottom)
@@ -240,7 +240,7 @@ export default function BlochSphere3D({
       ctx.beginPath();
       ctx.moveTo(zBottom.x, zBottom.y);
       ctx.lineTo(zTop.x, zTop.y);
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.7)";
+      ctx.strokeStyle = "rgba(11, 31, 77, 0.65)";
       ctx.lineWidth = 1.8;
       ctx.stroke();
 
@@ -251,7 +251,7 @@ export default function BlochSphere3D({
       ctx.lineTo(xRight.x, xRight.y);
       ctx.moveTo(yBack.x, yBack.y);
       ctx.lineTo(yFront.x, yFront.y);
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.4)";
+      ctx.strokeStyle = "rgba(104, 120, 148, 0.45)";
       ctx.lineWidth = 1;
       ctx.stroke();
       ctx.setLineDash([]);
@@ -269,30 +269,34 @@ export default function BlochSphere3D({
       const stateProj = project(sx, sy, sz);
       const centerProj = project(0, 0, 0);
 
-      // State vector line with bright cyan/magenta gradient glow
+      // State vector line with royal-blue glow
       ctx.beginPath();
       ctx.moveTo(centerProj.x, centerProj.y);
       ctx.lineTo(stateProj.x, stateProj.y);
-      ctx.strokeStyle = "#38bdf8";
+      ctx.strokeStyle = "#2563eb";
       ctx.lineWidth = 3.2;
-      ctx.shadowColor = "#38bdf8";
-      ctx.shadowBlur = 14;
+      ctx.shadowColor = "rgba(37, 99, 235, 0.55)";
+      ctx.shadowBlur = 10;
       ctx.stroke();
       ctx.shadowBlur = 0;
 
       // State arrow head / vector tip
       ctx.beginPath();
       ctx.arc(stateProj.x, stateProj.y, 5.5, 0, Math.PI * 2);
-      ctx.fillStyle = "#ffffff";
-      ctx.shadowColor = "#38bdf8";
-      ctx.shadowBlur = 16;
+      ctx.fillStyle = "#7c5cff";
+      ctx.shadowColor = "#7c5cff";
+      ctx.shadowBlur = 12;
       ctx.fill();
       ctx.shadowBlur = 0;
+      ctx.beginPath();
+      ctx.arc(stateProj.x, stateProj.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
 
       // ----------------------------------------------------
       // 4. Outer Orbital Ring with Qubit Particles
       // ----------------------------------------------------
-      const drawOrbitalRing = (tiltX: number, orbitRadius: number, ringColor: string, particleSpeed: number) => {
+      const drawOrbitalRing = (tiltX: number, orbitRadius: number, ringColor: string, particleSpeed: number, dotColor: string) => {
         ctx.beginPath();
         let first = true;
         for (let i = 0; i <= ringSteps; i++) {
@@ -321,23 +325,27 @@ export default function BlochSphere3D({
 
         ctx.beginPath();
         ctx.arc(particleProj.x, particleProj.y, 5, 0, Math.PI * 2);
-        ctx.fillStyle = "#ffffff";
-        ctx.shadowColor = "#38bdf8";
-        ctx.shadowBlur = 15;
+        ctx.fillStyle = dotColor;
+        ctx.shadowColor = dotColor;
+        ctx.shadowBlur = 12;
         ctx.fill();
         ctx.shadowBlur = 0;
+        ctx.beginPath();
+        ctx.arc(particleProj.x, particleProj.y, 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
       };
 
-      drawOrbitalRing(0.65, radius * 1.35, "rgba(139, 92, 246, 0.45)", 0.9);
-      drawOrbitalRing(-0.55, radius * 1.45, "rgba(56, 189, 248, 0.4)", -0.7);
+      drawOrbitalRing(0.65, radius * 1.35, "rgba(124, 92, 255, 0.48)", 0.9, "#7c5cff");
+      drawOrbitalRing(-0.55, radius * 1.45, "rgba(37, 99, 235, 0.45)", -0.7, "#2563eb");
 
       // Central Quantum Energy Core
       const core = project(0, 0, 0);
       const coreGradient = ctx.createRadialGradient(core.x, core.y, 0, core.x, core.y, 28);
-      coreGradient.addColorStop(0, "rgba(255, 255, 255, 0.95)");
-      coreGradient.addColorStop(0.3, "rgba(56, 189, 248, 0.8)");
-      coreGradient.addColorStop(0.7, "rgba(139, 92, 246, 0.4)");
-      coreGradient.addColorStop(1, "rgba(139, 92, 246, 0)");
+      coreGradient.addColorStop(0, "rgba(255, 255, 255, 0.98)");
+      coreGradient.addColorStop(0.32, "rgba(37, 99, 235, 0.75)");
+      coreGradient.addColorStop(0.7, "rgba(124, 92, 255, 0.35)");
+      coreGradient.addColorStop(1, "rgba(124, 92, 255, 0)");
       ctx.fillStyle = coreGradient;
       ctx.beginPath();
       ctx.arc(core.x, core.y, 28, 0, Math.PI * 2);
@@ -352,17 +360,12 @@ export default function BlochSphere3D({
         ctx.textBaseline = "middle";
 
         // Pole |0>
-        ctx.fillStyle = "#38bdf8";
-        ctx.shadowColor = "#38bdf8";
-        ctx.shadowBlur = 10;
+        ctx.fillStyle = "#2563eb";
         ctx.fillText("|0⟩", zTop.x, zTop.y - 14);
 
         // Pole |1>
-        ctx.fillStyle = "#c084fc";
-        ctx.shadowColor = "#a855f7";
-        ctx.shadowBlur = 10;
+        ctx.fillStyle = "#7c5cff";
         ctx.fillText("|1⟩", zBottom.x, zBottom.y + 14);
-        ctx.shadowBlur = 0;
       }
 
       animId = requestAnimationFrame(render);
@@ -392,7 +395,7 @@ export default function BlochSphere3D({
         className="block"
       />
       {interactive && isHovered && (
-        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 px-2.5 py-1 text-[11px] font-mono tracking-wider text-cyan-300 bg-[#0a152d]/80 border border-cyan-500/30 rounded-full backdrop-blur pointer-events-none transition-opacity duration-200">
+        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 text-[11px] font-mono tracking-wider text-[#0b1f4d] bg-white/95 border border-[#dce6f7] rounded-full shadow-md backdrop-blur pointer-events-none transition-opacity duration-200 whitespace-nowrap">
           DRAG TO ROTATE BLOCH SPHERE
         </div>
       )}

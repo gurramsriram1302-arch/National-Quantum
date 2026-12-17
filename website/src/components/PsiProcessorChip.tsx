@@ -40,14 +40,14 @@ export default function PsiProcessorChip({ size = 180 }: { size?: number }) {
       ctx.rotate(-Math.PI / 4);
 
       // Chip Base Substrate Shadow & Glow
-      ctx.shadowColor = "#38bdf8";
-      ctx.shadowBlur = 24;
-      ctx.fillStyle = "rgba(10, 25, 55, 0.85)";
+      ctx.shadowColor = "rgba(37, 99, 235, 0.25)";
+      ctx.shadowBlur = 20;
+      ctx.fillStyle = "#0b1f4d";
       ctx.fillRect(-45, -45, 90, 90);
       ctx.shadowBlur = 0;
 
       // Outer Substrate Border
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.5)";
+      ctx.strokeStyle = "rgba(37, 99, 235, 0.65)";
       ctx.lineWidth = 2;
       ctx.strokeRect(-45, -45, 90, 90);
 
@@ -59,7 +59,7 @@ export default function PsiProcessorChip({ size = 180 }: { size?: number }) {
           ctx.beginPath();
           ctx.moveTo(p, -45);
           ctx.lineTo(p, -65);
-          ctx.strokeStyle = "rgba(56, 189, 248, 0.4)";
+          ctx.strokeStyle = "rgba(37, 99, 235, 0.45)";
           ctx.lineWidth = 1.2;
           ctx.stroke();
 
@@ -67,7 +67,7 @@ export default function PsiProcessorChip({ size = 180 }: { size?: number }) {
           ctx.beginPath();
           ctx.moveTo(p, 45);
           ctx.lineTo(p, 65);
-          ctx.strokeStyle = "rgba(192, 132, 252, 0.4)";
+          ctx.strokeStyle = "rgba(124, 92, 255, 0.45)";
           ctx.lineWidth = 1.2;
           ctx.stroke();
 
@@ -77,7 +77,7 @@ export default function PsiProcessorChip({ size = 180 }: { size?: number }) {
           ctx.lineTo(-65, p);
           ctx.moveTo(45, p);
           ctx.lineTo(65, p);
-          ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
+          ctx.strokeStyle = "rgba(37, 99, 235, 0.4)";
           ctx.lineWidth = 1.2;
           ctx.stroke();
 
@@ -86,8 +86,8 @@ export default function PsiProcessorChip({ size = 180 }: { size?: number }) {
           const py = -45 - pulseT * 20;
           ctx.beginPath();
           ctx.arc(p, py, 1.8, 0, Math.PI * 2);
-          ctx.fillStyle = "#38bdf8";
-          ctx.shadowColor = "#38bdf8";
+          ctx.fillStyle = "#2563eb";
+          ctx.shadowColor = "#2563eb";
           ctx.shadowBlur = 6;
           ctx.fill();
           ctx.shadowBlur = 0;
@@ -96,12 +96,12 @@ export default function PsiProcessorChip({ size = 180 }: { size?: number }) {
       drawTraces();
 
       // Inner QPU Silicon Die
-      ctx.fillStyle = "rgba(18, 32, 68, 0.95)";
+      ctx.fillStyle = "#142c6b";
       ctx.fillRect(-30, -30, 60, 60);
 
-      ctx.strokeStyle = "#38bdf8";
+      ctx.strokeStyle = "#7fa2ff";
       ctx.lineWidth = 1.8;
-      ctx.shadowColor = "#38bdf8";
+      ctx.shadowColor = "#2563eb";
       ctx.shadowBlur = 10;
       ctx.strokeRect(-30, -30, 60, 60);
       ctx.shadowBlur = 0;
@@ -109,7 +109,7 @@ export default function PsiProcessorChip({ size = 180 }: { size?: number }) {
       // Inner Concentric Ring
       ctx.beginPath();
       ctx.arc(0, 0, 18, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(192, 132, 252, 0.6)";
+      ctx.strokeStyle = "rgba(169, 195, 255, 0.65)";
       ctx.lineWidth = 1.4;
       ctx.stroke();
 
@@ -122,8 +122,8 @@ export default function PsiProcessorChip({ size = 180 }: { size?: number }) {
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = "#ffffff";
-      ctx.shadowColor = "#38bdf8";
-      ctx.shadowBlur = 14;
+      ctx.shadowColor = "#7c5cff";
+      ctx.shadowBlur = 12;
       ctx.fillText("|Ψ⟩", 0, -2);
       ctx.shadowBlur = 0;
       ctx.restore();

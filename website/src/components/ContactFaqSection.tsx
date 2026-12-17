@@ -59,62 +59,64 @@ export default function ContactFaqSection() {
   };
 
   return (
-    <section id="contact" className="relative py-24 overflow-hidden border-t border-slate-800/40">
-      {/* Background ambient light */}
-      <div className="absolute top-1/2 left-1/3 w-[500px] h-[500px] bg-cyan-700/10 rounded-full blur-[170px] pointer-events-none" />
-
+    <section id="contact" className="relative py-24 overflow-hidden bg-white border-t border-[#e5ebf7]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-950/50 border border-cyan-500/30 text-cyan-300 text-xs font-mono uppercase tracking-widest mb-4 shadow-[0_0_15px_rgba(56,189,248,0.2)]">
-            <MessageSquare className="w-4 h-4 text-cyan-400" />
-            <span>Contact &amp; FAQs</span>
+        {/* Section Header (Reference 06 / Information Style) */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div>
+            <div className="inline-flex items-center gap-2 text-[10px] font-bold font-display uppercase tracking-[0.16em] text-[#2563eb] mb-3">
+              <MessageSquare className="w-3.5 h-3.5 text-[#2563eb]" />
+              <span>06 / Information &amp; Contact</span>
+            </div>
+
+            <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#0b1f4d] tracking-[-0.04em] leading-[1.15]">
+              Everything you need <br />
+              <span className="text-[#2563eb]">to know.</span>
+            </h2>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Contact &amp;{" "}
-            <span className="font-serif italic bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent">
-              FAQs
-            </span>
-          </h2>
-
-          <p className="mt-4 text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed">
-            Get in touch with the organising team or find answers to common questions.
+          <p className="text-sm text-[#687894] max-w-md leading-relaxed">
+            Get in touch with the organising team or find quick answers to common questions about the symposium.
           </p>
         </div>
 
-        {/* Two Columns: Left Contact Us, Right FAQs (Slide 4 Bottom Layout) */}
+        {/* Two Columns: Left Contact Us (Reference .contact-card), Right FAQs */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Contact Us Card */}
-          <div className="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 border border-cyan-500/25 shadow-xl flex flex-col justify-between h-full">
-            <div>
+          <div className="lg:col-span-5 bg-[#f1f5ff] rounded-2xl p-6 sm:p-8 border border-[#e1e9f8] relative overflow-hidden flex flex-col justify-between h-full">
+            {/* Decorative V orbit watermark matching reference .contact-orbit */}
+            <div className="hidden sm:grid place-items-center absolute -right-10 -top-10 w-40 h-40 rounded-full border border-[#cbd8f4] pointer-events-none opacity-65">
+              <span className="font-display text-4xl font-semibold text-[#a3b9f2]">V</span>
+            </div>
+
+            <div className="relative z-10">
               {/* Card Title */}
-              <div className="flex items-center gap-3 pb-6 mb-6 border-b border-slate-800">
-                <div className="p-2.5 rounded-xl bg-cyan-950/70 border border-cyan-400/40 text-cyan-400">
+              <div className="flex items-center gap-3 pb-5 mb-5 border-b border-[#dce6f7]">
+                <div className="p-2.5 rounded-xl bg-white border border-[#dce6f7] text-[#2563eb]">
                   <Headphones className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-white tracking-wide">
+                  <h3 className="font-display text-xl font-bold text-[#0b1f4d] tracking-tight">
                     Contact Us
                   </h3>
-                  <p className="text-xs text-slate-400 font-mono">
+                  <p className="text-xs text-[#687894] font-mono">
                     Official Symposium Helpdesk
                   </p>
                 </div>
               </div>
 
               {/* Contact Details List */}
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {/* Email */}
-                <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
-                  <Mail className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" />
+                <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-white border border-[#e2eaf8]">
+                  <Mail className="w-5 h-5 text-[#2563eb] mt-0.5 flex-shrink-0" />
                   <div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#8491a7] block">
                       Email Query Desk
                     </span>
                     <a
                       href="mailto:quantum2026@vignan.ac.in"
-                      className="text-sm font-semibold text-white hover:text-cyan-300 transition-colors"
+                      className="text-sm font-bold text-[#0b1f4d] hover:text-[#2563eb] transition-colors"
                     >
                       quantum2026@vignan.ac.in
                     </a>
@@ -122,15 +124,15 @@ export default function ContactFaqSection() {
                 </div>
 
                 {/* Phone */}
-                <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
-                  <Phone className="w-5 h-5 text-purple-400 mt-0.5 flex-shrink-0" />
+                <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-white border border-[#e2eaf8]">
+                  <Phone className="w-5 h-5 text-[#7c5cff] mt-0.5 flex-shrink-0" />
                   <div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#8491a7] block">
                       Telephone Helpline
                     </span>
-                    <span className="text-sm font-semibold text-white">
+                    <span className="text-sm font-bold text-[#0b1f4d]">
                       +91 - 863 - 2345 678{" "}
-                      <span className="text-xs text-slate-400 font-normal">
+                      <span className="text-xs text-[#687894] font-normal">
                         (Ext. to be updated)
                       </span>
                     </span>
@@ -138,16 +140,16 @@ export default function ContactFaqSection() {
                 </div>
 
                 {/* Address */}
-                <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
-                  <MapPin className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" />
+                <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-white border border-[#e2eaf8]">
+                  <MapPin className="w-5 h-5 text-[#2563eb] mt-0.5 flex-shrink-0" />
                   <div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#8491a7] block">
                       Institution Campus &amp; Venue
                     </span>
-                    <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-medium">
+                    <p className="text-xs sm:text-sm text-[#0b1f4d] leading-relaxed font-semibold">
                       Vignan&apos;s Foundation for Science, Technology &amp; Research
                     </p>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-[#687894] mt-0.5">
                       Vadlamudi, Guntur – 522 213, Andhra Pradesh, India
                     </p>
                   </div>
@@ -156,10 +158,10 @@ export default function ContactFaqSection() {
             </div>
 
             {/* Coordinators */}
-            <div className="mt-6 p-4 rounded-2xl bg-gradient-to-r from-cyan-950/40 to-blue-950/40 border border-cyan-500/25">
-              <div className="flex items-center gap-2 mb-3 text-cyan-300">
+            <div className="relative z-10 mt-5 p-4 rounded-xl bg-white border border-[#dce6f7]">
+              <div className="flex items-center gap-2 mb-3 text-[#2563eb]">
                 <Users className="w-4 h-4" />
-                <h4 className="text-xs font-bold uppercase tracking-wider">
+                <h4 className="font-display text-xs font-bold uppercase tracking-wider">
                   Coordinators
                 </h4>
               </div>
@@ -169,10 +171,10 @@ export default function ContactFaqSection() {
                     key={coordinator.phone}
                     className="flex items-center justify-between gap-3 text-xs sm:text-sm"
                   >
-                    <span className="text-slate-200">{coordinator.name}</span>
+                    <span className="text-[#14264d] font-medium">{coordinator.name}</span>
                     <a
                       href={`tel:${coordinator.phone}`}
-                      className="text-slate-300 hover:text-cyan-300 transition-colors whitespace-nowrap"
+                      className="font-mono font-semibold text-[#2563eb] hover:text-[#1d4ed8] transition-colors whitespace-nowrap"
                     >
                       {coordinator.phone}
                     </a>
@@ -181,63 +183,59 @@ export default function ContactFaqSection() {
               </ul>
             </div>
 
-            {/* Organising Committee Card (matching Slide 4) */}
-            <div className="mt-8 p-4 rounded-2xl bg-gradient-to-r from-purple-950/40 to-blue-950/40 border border-purple-500/25">
-              <div className="flex items-center gap-2 mb-2 text-purple-300">
-                <Users className="w-4 h-4" />
-                <h4 className="text-xs font-bold uppercase tracking-wider">
+            {/* Organising Committee Card */}
+            <div className="relative z-10 mt-4 p-4 rounded-xl bg-[#eaf1ff] border border-[#dce6f7]">
+              <div className="flex items-center gap-2 mb-1.5 text-[#0b1f4d]">
+                <Users className="w-4 h-4 text-[#7c5cff]" />
+                <h4 className="font-display text-xs font-bold uppercase tracking-wider">
                   Organising Committee
                 </h4>
               </div>
-              <p className="text-xs text-slate-300 leading-relaxed">
+              <p className="text-xs text-[#52627e] leading-relaxed">
                 For registration, participation, and other symposium-related queries, please contact the organising team at the above official email.
               </p>
             </div>
           </div>
 
-          {/* Right Column: Frequently Asked Questions Accordion (Slide 4 Right Layout) */}
-          <div className="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 border border-purple-500/25 shadow-xl">
+          {/* Right Column: Frequently Asked Questions Accordion */}
+          <div className="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-[#e5ebf7] shadow-[0_10px_30px_rgba(30,70,140,0.04)]">
             {/* Header */}
-            <div className="flex items-center gap-3 pb-6 mb-6 border-b border-slate-800">
-              <div className="p-2.5 rounded-xl bg-purple-950/70 border border-purple-400/40 text-purple-400">
+            <div className="flex items-center gap-3 pb-5 mb-5 border-b border-[#e5ebf5]">
+              <div className="p-2.5 rounded-xl bg-[#f2efff] border border-[#e2dafc] text-[#7c5cff]">
                 <HelpCircle className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-white tracking-wide">
+                <h3 className="font-display text-xl font-bold text-[#0b1f4d] tracking-tight">
                   Frequently Asked Questions
                 </h3>
-                <p className="text-xs text-slate-400 font-mono">
+                <p className="text-xs text-[#687894] font-mono">
                   Everything you need to know about NSQC 2026
                 </p>
               </div>
             </div>
 
             {/* Accordion List */}
-            <div className="space-y-3">
+            <div className="divide-y divide-[#e5ebf5] border-t border-b border-[#e5ebf5]">
               {FAQ_ITEMS.map((item, idx) => {
                 const isOpen = openIndex === idx;
                 return (
                   <div
                     key={idx}
-                    className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
-                      isOpen
-                        ? "bg-slate-900/80 border-cyan-500/40 shadow-[0_0_15px_rgba(56,189,248,0.1)]"
-                        : "bg-slate-900/40 border-slate-800 hover:border-slate-700"
-                    }`}
+                    className="transition-colors"
                   >
                     <button
                       onClick={() => toggleAccordion(idx)}
-                      className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4"
+                      className="w-full text-left py-4 px-1 flex items-center justify-between gap-4 cursor-pointer group"
                       aria-expanded={isOpen}
                     >
-                      <span className="text-sm font-semibold text-white tracking-wide">
+                      <span className={`font-display text-sm font-semibold tracking-tight transition-colors ${isOpen ? "text-[#2563eb]" : "text-[#0b1f4d] group-hover:text-[#2563eb]"}`}>
                         {item.q}
                       </span>
                       <div
-                        className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 transition-transform duration-200 ${
+                        className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 transition-transform duration-200 ${
                           isOpen
-                            ? "rotate-180 bg-cyan-500/20 text-cyan-300"
-                            : "bg-slate-800 text-slate-400"
+                            ? "rotate-180 bg-[#eef4ff] text-[#2563eb]"
+                            : "bg-[#f4f7ff] text-[#2563eb]"
                         }`}
                       >
                         <ChevronDown className="w-4 h-4" />
@@ -245,7 +243,7 @@ export default function ContactFaqSection() {
                     </button>
 
                     {isOpen && (
-                      <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/60 animate-in fade-in duration-200">
+                      <div className="px-1 pb-4 text-xs sm:text-sm text-[#687894] leading-relaxed animate-in fade-in duration-200">
                         {item.a}
                       </div>
                     )}

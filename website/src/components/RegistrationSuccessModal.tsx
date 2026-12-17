@@ -294,18 +294,18 @@ export default function RegistrationSuccessModal({
       {isClient && printablePass && createPortal(printablePass, document.body)}
 
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200 overflow-y-auto print:hidden"
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b1f4d]/45 backdrop-blur-sm animate-in fade-in duration-200 overflow-y-auto print:hidden"
         onClick={onClose}
       >
         <div
-          className="glass-panel max-w-xl w-full max-h-[92vh] overflow-y-auto rounded-3xl p-5 sm:p-7 border border-cyan-400/50 shadow-[0_0_50px_rgba(56,189,248,0.25)] relative animate-in zoom-in-95 duration-200 my-auto"
+          className="bg-white max-w-xl w-full max-h-[92vh] overflow-y-auto rounded-3xl p-5 sm:p-7 border border-[#dce6f7] shadow-[0_24px_70px_rgba(11,31,77,0.22)] relative animate-in zoom-in-95 duration-200 my-auto"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Close Button */}
           <button
             onClick={onClose}
             aria-label="Close confirmation modal"
-            className="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="absolute top-4 right-4 p-2 rounded-xl text-[#687894] hover:text-[#0b1f4d] hover:bg-[#f4f7ff] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -319,8 +319,8 @@ export default function RegistrationSuccessModal({
                 <div
                   className={`w-14 h-14 rounded-2xl border flex items-center justify-center mb-3 ${
                     isRejected
-                      ? "bg-red-500/20 border-red-400/50 text-red-300 shadow-[0_0_20px_rgba(248,113,113,0.3)]"
-                      : "bg-amber-500/20 border-amber-400/50 text-amber-300 shadow-[0_0_20px_rgba(251,191,36,0.3)]"
+                      ? "bg-red-50 border-red-200 text-red-600"
+                      : "bg-[#fff6e8] border-[#f5e1bf] text-[#c68b2e]"
                   }`}
                 >
                   {isRejected ? (
@@ -331,23 +331,23 @@ export default function RegistrationSuccessModal({
                 </div>
 
                 <span
-                  className={`text-[10px] font-mono uppercase tracking-widest px-3 py-1 rounded-full border mb-2 ${
+                  className={`text-[10px] font-mono uppercase font-bold tracking-widest px-3 py-1 rounded-full border mb-2 ${
                     isRejected
-                      ? "bg-red-950/60 border-red-500/40 text-red-300"
-                      : "bg-amber-950/60 border-amber-500/40 text-amber-300"
+                      ? "bg-red-50 border-red-200 text-red-600"
+                      : "bg-[#fff6e8] border-[#f5e1bf] text-[#966312]"
                   }`}
                 >
                   {isRejected ? "Verification Rejected" : "Payment Verification Pending"}
                 </span>
 
-                <h3 className="text-xl sm:text-2xl font-extrabold text-white">
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0b1f4d]">
                   {isRejected
                     ? "UTR Verification Failed"
                     : "Registration Submitted!"}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                <p className="text-xs sm:text-sm text-[#687894] mt-1">
                   Delegate ID:{" "}
-                  <strong className="text-cyan-300 font-mono">
+                  <strong className="text-[#2563eb] font-mono">
                     {registration.registrationId}
                   </strong>{" "}
                   • {registration.fullName}
@@ -355,15 +355,15 @@ export default function RegistrationSuccessModal({
               </div>
 
               {/* Submitted Payment Summary */}
-              <div className="rounded-2xl p-4 bg-slate-900/75 border border-slate-800 space-y-2.5 text-xs">
+              <div className="rounded-2xl p-4 bg-[#f7f9ff] border border-[#e5ebf7] space-y-2.5 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-400">Category</span>
-                  <span className="font-semibold text-white">{registration.category}</span>
+                  <span className="text-[#687894]">Category</span>
+                  <span className="font-semibold text-[#0b1f4d]">{registration.category}</span>
                 </div>
                 {registration.paymentAmount !== undefined && (
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-400">Registration Fee</span>
-                    <span className="font-mono font-bold text-cyan-300 flex items-center gap-0.5">
+                    <span className="text-[#687894]">Registration Fee</span>
+                    <span className="font-mono font-bold text-[#2563eb] flex items-center gap-0.5">
                       <IndianRupee className="w-3 h-3" />
                       {registration.paymentAmount}
                     </span>
@@ -371,17 +371,17 @@ export default function RegistrationSuccessModal({
                 )}
                 {registration.utrNumber && (
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-400">Submitted UTR</span>
-                    <span className="font-mono font-bold text-white">
+                    <span className="text-[#687894]">Submitted UTR</span>
+                    <span className="font-mono font-bold text-[#0b1f4d]">
                       {registration.utrNumber}
                     </span>
                   </div>
                 )}
-                <div className="flex items-center justify-between pt-2 border-t border-slate-800">
-                  <span className="text-slate-400">Verification Status</span>
+                <div className="flex items-center justify-between pt-2 border-t border-[#e5ebf7]">
+                  <span className="text-[#687894]">Verification Status</span>
                   <span
                     className={`font-mono font-bold ${
-                      isRejected ? "text-red-300" : "text-amber-300"
+                      isRejected ? "text-red-600" : "text-[#c68b2e]"
                     }`}
                   >
                     {registration.paymentStatus || "Pending Verification"}
@@ -393,20 +393,20 @@ export default function RegistrationSuccessModal({
               <div
                 className={`rounded-2xl p-4 border text-xs leading-relaxed ${
                   isRejected
-                    ? "bg-red-950/35 border-red-500/35 text-red-100"
-                    : "bg-cyan-950/35 border-cyan-500/35 text-slate-200"
+                    ? "bg-red-50 border-red-200 text-red-800"
+                    : "bg-[#f1f5ff] border-[#dce6f7] text-[#14264d]"
                 }`}
               >
                 {isRejected ? (
                   <p>
                     We could not verify your submitted UTR against our bank records. Please contact the symposium coordinators in the{" "}
-                    <strong className="text-white">Contact</strong> section with your payment proof and Delegate ID (
-                    <strong className="font-mono text-red-200">{registration.registrationId}</strong>).
+                    <strong className="text-red-950">Contact</strong> section with your payment proof and Delegate ID (
+                    <strong className="font-mono text-red-700">{registration.registrationId}</strong>).
                   </p>
                 ) : (
                   <p>
                     Our organising team is verifying your UPI UTR payment manually.{" "}
-                    <strong className="text-cyan-300">
+                    <strong className="text-[#2563eb]">
                       Once an admin confirms your payment
                     </strong>
                     , return to the{" "}
@@ -414,23 +414,23 @@ export default function RegistrationSuccessModal({
                       <button
                         type="button"
                         onClick={onOpenAlreadyRegistered}
-                        className="font-bold text-cyan-300 hover:text-cyan-200 underline underline-offset-2 cursor-pointer transition-colors"
+                        className="font-bold text-[#2563eb] hover:text-[#1d4ed8] underline underline-offset-2 cursor-pointer transition-colors"
                       >
                         Already Registered
                       </button>
                     ) : (
-                      <strong className="text-white">Already Registered</strong>
+                      <strong className="text-[#0b1f4d]">Already Registered</strong>
                     )}{" "}
                     tab (using your email and mobile/WhatsApp/ID) to download your{" "}
-                    <strong className="text-white">Official Delegate Pass</strong> and join the{" "}
-                    <strong className="text-emerald-300">WhatsApp Group</strong>.
+                    <strong className="text-[#0b1f4d]">Official Delegate Pass</strong> and join the{" "}
+                    <strong className="text-[#177e66]">WhatsApp Group</strong>.
                   </p>
                 )}
               </div>
 
               <button
                 onClick={onClose}
-                className="w-full quantum-btn-gradient text-white text-xs sm:text-sm font-semibold py-3 px-4 rounded-xl"
+                className="w-full btn-royal text-xs sm:text-sm font-bold py-3 px-4 rounded-xl"
               >
                 Got It
               </button>
@@ -442,16 +442,16 @@ export default function RegistrationSuccessModal({
             <>
               {/* Success Header */}
               <div className="flex flex-col items-center text-center mb-5">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500/20 to-cyan-500/30 border border-emerald-400/50 flex items-center justify-center text-emerald-300 shadow-[0_0_20px_rgba(16,185,129,0.35)] mb-2.5">
+                <div className="w-12 h-12 rounded-2xl bg-[#eaf8f3] border border-[#cbead9] flex items-center justify-center text-[#27a78a] mb-2.5">
                   <CheckCircle2 className="w-7 h-7" />
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-extrabold text-white">
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0b1f4d]">
                   Registration Confirmed!
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                <p className="text-xs sm:text-sm text-[#687894] mt-1">
                   Delegate ID:{" "}
-                  <strong className="text-cyan-300 font-mono">
+                  <strong className="text-[#2563eb] font-mono">
                     {registration.registrationId}
                   </strong>{" "}
                   • {registration.fullName}
@@ -459,17 +459,17 @@ export default function RegistrationSuccessModal({
               </div>
 
               {/* Option 1: Direct Join to WhatsApp Group */}
-              <div className="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-emerald-950/60 via-slate-900/80 to-cyan-950/50 border border-emerald-500/40 mb-4">
+              <div className="rounded-2xl p-4 sm:p-5 bg-[#eaf8f3] border border-[#cbead9] mb-4">
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="p-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300">
+                    <div className="p-2 rounded-xl bg-white border border-[#cbead9] text-[#27a78a]">
                       <MessageCircle className="w-5 h-5" />
                     </div>
                     <div>
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-300 block">
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#177e66] block">
                         Payment Verified • Join Community
                       </span>
-                      <h4 className="text-sm sm:text-base font-bold text-white">
+                      <h4 className="font-display text-sm sm:text-base font-bold text-[#0b1f4d]">
                         Join Official Symposium WhatsApp Group
                       </h4>
                     </div>
@@ -477,14 +477,14 @@ export default function RegistrationSuccessModal({
                 </div>
 
                 {!resolvedUrl && (
-                  <div className="mb-3 flex items-start gap-2 px-3 py-2 rounded-xl bg-amber-950/50 border border-amber-500/40 text-[11px] text-amber-200">
-                    <AlertTriangle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
+                  <div className="mb-3 flex items-start gap-2 px-3 py-2 rounded-xl bg-[#fff6e8] border border-[#f5e1bf] text-[11px] text-[#8f6118]">
+                    <AlertTriangle className="w-4 h-4 text-[#c68b2e] flex-shrink-0 mt-0.5" />
                     <span>
                       WhatsApp invite link is not configured yet. Set{" "}
-                      <code className="font-mono text-amber-100">
+                      <code className="font-mono font-bold">
                         WHATSAPP_GROUP_URL
                       </code>{" "}
-                      in <code className="font-mono text-amber-100">.env</code>.
+                      in <code className="font-mono font-bold">.env</code>.
                     </span>
                   </div>
                 )}
@@ -494,7 +494,7 @@ export default function RegistrationSuccessModal({
                     href={resolvedUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(16,185,129,0.35)] transition-all"
+                    className="w-full py-3 px-4 rounded-xl bg-[#27a78a] hover:bg-[#1e8e74] text-white text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition-all"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>Open WhatsApp &amp; Join Group</span>
@@ -504,52 +504,52 @@ export default function RegistrationSuccessModal({
 
                 {/* Option 2: Can't find WhatsApp? URL + QR Code */}
                 {resolvedUrl && (
-                  <div className="mt-4 pt-4 border-t border-slate-700/60">
-                    <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-200 mb-3">
-                      <QrCode className="w-4 h-4 text-cyan-400" />
+                  <div className="mt-4 pt-4 border-t border-[#cbead9]">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0b1f4d] mb-3">
+                      <QrCode className="w-4 h-4 text-[#27a78a]" />
                       <span>Can&apos;t open WhatsApp here? Scan QR or copy the group URL:</span>
                     </div>
 
                     <div className="flex flex-col sm:flex-row items-center gap-4">
                       {/* Scannable QR Code */}
-                      <div className="p-2.5 rounded-2xl bg-white shadow-md flex-shrink-0">
+                      <div className="p-2.5 rounded-2xl bg-white border border-[#cbead9] shadow-xs flex-shrink-0">
                         <QRCodeSVG
                           value={resolvedUrl}
                           size={118}
                           level="M"
                           bgColor="#ffffff"
-                          fgColor="#071426"
+                          fgColor="#0b1f4d"
                         />
                       </div>
 
                       {/* Group Link + Copy Button */}
                       <div className="flex-1 w-full space-y-2.5 text-center sm:text-left">
-                        <p className="text-[11px] text-slate-400 leading-relaxed">
+                        <p className="text-[11px] text-[#52627e] leading-relaxed">
                           Point your phone camera at the QR code to join directly on mobile, or copy the invite link below:
                         </p>
 
-                        <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-950/80 border border-slate-700/80">
+                        <div className="flex items-center gap-2 p-2 rounded-xl bg-white border border-[#cbead9]">
                           <input
                             type="text"
                             readOnly
                             value={resolvedUrl}
                             onClick={(e) => (e.target as HTMLInputElement).select()}
                             aria-label="WhatsApp Group Invite Link"
-                            className="flex-1 bg-transparent text-[11px] font-mono text-cyan-300 outline-none truncate"
+                            className="flex-1 bg-transparent text-[11px] font-mono text-[#0b1f4d] outline-none truncate"
                           />
                           <button
                             type="button"
                             onClick={handleCopyUrl}
-                            className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white inline-flex items-center gap-1.5 flex-shrink-0 transition-colors"
+                            className="px-2.5 py-1.5 rounded-lg bg-[#f4f7ff] hover:bg-[#eaf1ff] border border-[#dce6f7] text-xs font-semibold text-[#0b1f4d] inline-flex items-center gap-1.5 flex-shrink-0 transition-colors"
                           >
                             {copied ? (
                               <>
-                                <Check className="w-3.5 h-3.5 text-emerald-400" />
-                                <span className="text-emerald-300">Copied</span>
+                                <Check className="w-3.5 h-3.5 text-[#27a78a]" />
+                                <span className="text-[#177e66]">Copied</span>
                               </>
                             ) : (
                               <>
-                                <Copy className="w-3.5 h-3.5 text-cyan-400" />
+                                <Copy className="w-3.5 h-3.5 text-[#2563eb]" />
                                 <span>Copy</span>
                               </>
                             )}
@@ -562,26 +562,26 @@ export default function RegistrationSuccessModal({
               </div>
 
               {/* Compact Digital Delegate Pass Card */}
-              <div className="rounded-2xl p-4 bg-gradient-to-br from-[#0c1b38] to-[#122247] border border-cyan-500/30 relative overflow-hidden mb-4">
-                <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-700/60">
+              <div className="rounded-2xl p-4 bg-[#f4f7ff] border border-[#dce6f7] relative overflow-hidden mb-4">
+                <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[#dce6f7]">
                   <div>
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-cyan-400 block">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#2563eb] block">
                       Official Delegate Pass
                     </span>
-                    <h4 className="text-xs font-bold text-white">NSQC 2026</h4>
+                    <h4 className="font-display text-xs font-bold text-[#0b1f4d]">NSQC 2026</h4>
                   </div>
-                  <div className="text-right text-[11px] text-slate-300 flex items-center gap-3">
+                  <div className="text-right text-[11px] text-[#52627e] flex items-center gap-3">
                     <span className="inline-flex items-center gap-1">
-                      <Calendar className="w-3 h-3 text-cyan-400" />
+                      <Calendar className="w-3 h-3 text-[#2563eb]" />
                       28–29 Dec 2026
                     </span>
                     <a
                       href={VENUE_MAP_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hidden sm:inline-flex items-center gap-1 hover:text-cyan-300 transition-colors"
+                      className="hidden sm:inline-flex items-center gap-1 hover:text-[#2563eb] transition-colors"
                     >
-                      <MapPin className="w-3 h-3 text-purple-400" />
+                      <MapPin className="w-3 h-3 text-[#7c5cff]" />
                       <span>Vignan&apos;s, Vadlamudi</span>
                     </a>
                   </div>
@@ -589,39 +589,39 @@ export default function RegistrationSuccessModal({
 
                 <div className="flex items-center justify-between gap-3">
                   <div className="grid grid-cols-1 gap-1.5 text-xs min-w-0 flex-1">
-                    <div className="flex items-center gap-2 text-white font-semibold truncate">
-                      <User className="w-3.5 h-3.5 text-purple-400 flex-shrink-0" />
+                    <div className="flex items-center gap-2 text-[#0b1f4d] font-bold truncate">
+                      <User className="w-3.5 h-3.5 text-[#7c5cff] flex-shrink-0" />
                       <span className="truncate">{registration.fullName}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-slate-300 truncate">
-                      <Tag className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" />
+                    <div className="flex items-center gap-2 text-[#52627e] truncate">
+                      <Tag className="w-3.5 h-3.5 text-[#2563eb] flex-shrink-0" />
                       <span className="truncate">{registration.category}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-slate-400 truncate">
-                      <Building className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                    <div className="flex items-center gap-2 text-[#687894] truncate">
+                      <Building className="w-3.5 h-3.5 text-[#687894] flex-shrink-0" />
                       <span className="truncate">{registration.institution}</span>
                     </div>
                     <a
                       href={VENUE_MAP_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[11px] font-mono text-cyan-300 hover:text-cyan-200 underline underline-offset-2 truncate pt-0.5"
+                      className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-[#2563eb] hover:text-[#1d4ed8] underline underline-offset-2 truncate pt-0.5"
                     >
-                      <MapPin className="w-3.5 h-3.5 text-purple-400 flex-shrink-0" />
+                      <MapPin className="w-3.5 h-3.5 text-[#7c5cff] flex-shrink-0" />
                       <span className="truncate">Venue Directions (Google Maps)</span>
                       <ExternalLink className="w-3 h-3 flex-shrink-0" />
                     </a>
                   </div>
 
-                  <div className="flex flex-col items-center flex-shrink-0 p-1.5 rounded-xl bg-white shadow">
+                  <div className="flex flex-col items-center flex-shrink-0 p-1.5 rounded-xl bg-white border border-[#dce6f7] shadow-xs">
                     <QRCodeSVG
                       value={VENUE_MAP_URL}
                       size={56}
                       level="M"
                       bgColor="#ffffff"
-                      fgColor="#071426"
+                      fgColor="#0b1f4d"
                     />
-                    <span className="text-[8px] font-mono font-bold uppercase text-slate-700 mt-0.5">
+                    <span className="text-[8px] font-mono font-bold uppercase text-[#0b1f4d] mt-0.5">
                       Venue QR
                     </span>
                   </div>
@@ -632,15 +632,15 @@ export default function RegistrationSuccessModal({
               <div className="flex items-center gap-3">
                 <button
                   onClick={handlePrint}
-                  className="flex-1 glass-panel text-white text-xs font-semibold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 hover:bg-slate-800 transition-colors border border-slate-700"
+                  className="flex-1 btn-secondary-light text-xs font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2"
                 >
-                  <Download className="w-4 h-4 text-cyan-400" />
+                  <Download className="w-4 h-4 text-[#2563eb]" />
                   <span>Save / Print Pass</span>
                 </button>
 
                 <button
                   onClick={onClose}
-                  className="flex-1 quantum-btn-gradient text-white text-xs font-semibold py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5"
+                  className="flex-1 btn-royal text-xs font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5"
                 >
                   <span>Done</span>
                 </button>

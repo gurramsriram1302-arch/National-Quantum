@@ -1,7 +1,30 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
 @layer base {
   :root {
+    --navy: #0b1f4d;
+    --blue: #2563eb;
+    --violet: #7c5cff;
+    --surface: #eaf1ff;
+    --surface-soft: #f7f9ff;
+    --surface-alt: #f4f7ff;
+    --surface-tint: #f1f5ff;
+    --white: #ffffff;
+    --ink: #14264d;
+    --muted: #687894;
+    --line: #dce6f7;
+    --cyan: #26a9c9;
+    --green: #27a78a;
+    --amber: #c68b2e;
+    --shadow-card: 0 18px 55px rgba(30, 70, 140, 0.09);
+
+    /* Preserved variables for /admin dark view compatibility */
     --bg-primary: #060c1b;
     --bg-secondary: #0a172e;
     --bg-card: rgba(12, 24, 48, 0.7);
@@ -16,15 +39,16 @@
 
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
-    background-color: #060c1b;
+    scroll-padding-top: 90px;
+    color-scheme: light;
+    background-color: #ffffff;
   }
 
   body {
-    background-color: #060c1b;
-    color: #f8fafc;
+    background-color: #ffffff;
+    color: #14264d;
     overflow-x: hidden;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
   }
 
   /* Custom subtle quantum scrollbar */
@@ -33,19 +57,98 @@
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #060c1b;
+    background: #f4f7ff;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1e293b;
+    background: #cbd9f2;
     border-radius: 4px;
-    border: 1px solid rgba(56, 189, 248, 0.2);
+    border: 1px solid #dce6f7;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #334155;
+    background: #9db7e8;
   }
 }
 
-/* Glassmorphism utility classes */
+.font-display {
+  font-family: var(--font-sora), var(--font-inter), sans-serif;
+}
+
+/* Light editorial symposium surfaces & controls */
+.symposium-card {
+  background: #ffffff;
+  border: 1px solid #e5ebf7;
+  box-shadow: 0 10px 30px rgba(30, 70, 140, 0.04);
+}
+
+.symposium-card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.symposium-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 55px rgba(30, 70, 140, 0.09);
+  border-color: #c5d7f7;
+}
+
+.symposium-input {
+  background: #fbfcff;
+  border: 1px solid #e2e9f4;
+  color: #0b1f4d;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.symposium-input:focus {
+  outline: none;
+  border-color: #7fa2ff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+.symposium-input::placeholder {
+  color: #9aa7bd;
+}
+
+.btn-royal {
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 9px 22px rgba(37, 99, 235, 0.2);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.2s ease;
+}
+
+.btn-royal:hover {
+  background: #1d4ed8;
+  box-shadow: 0 13px 26px rgba(37, 99, 235, 0.28);
+  transform: translateY(-2px);
+}
+
+.btn-secondary-light {
+  background: #ffffff;
+  border: 1px solid #cbd9f2;
+  color: #0b1f4d;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-secondary-light:hover {
+  border-color: #9cb6eb;
+  background: #f7faff;
+  transform: translateY(-2px);
+}
+
+.navy-feature-card {
+  background: linear-gradient(145deg, #102c68, #0b1f4d 65%, #292c78);
+}
+
+.closing-cta-banner {
+  background: linear-gradient(115deg, #102b67, #142d70 55%, #342d86);
+}
+
+.quantum-gradient-text-light {
+  background: linear-gradient(95deg, #2563eb, #7c5cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Preserved Glassmorphism utility classes (used by /admin portal) */
 .glass-panel {
   background: rgba(12, 24, 48, 0.65);
   backdrop-filter: blur(16px);

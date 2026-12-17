@@ -95,12 +95,12 @@ export function AlgorithmLatticeVisual({ isHovered }: { isHovered: boolean }) {
           ctx.lineTo(curX, curY);
 
           ctx.strokeStyle = isHovered
-            ? `rgba(56, 189, 248, ${0.4 + connectProgress * 0.55})`
-            : "rgba(56, 189, 248, 0.12)";
-          ctx.lineWidth = isHovered ? 1.8 : 0.8;
+            ? `rgba(37, 99, 235, ${0.48 + connectProgress * 0.48})`
+            : "rgba(37, 99, 235, 0.2)";
+          ctx.lineWidth = isHovered ? 1.8 : 0.9;
           if (isHovered) {
-            ctx.shadowColor = "#38bdf8";
-            ctx.shadowBlur = 8;
+            ctx.shadowColor = "#2563eb";
+            ctx.shadowBlur = 6;
           }
           ctx.stroke();
           ctx.shadowBlur = 0;
@@ -112,10 +112,10 @@ export function AlgorithmLatticeVisual({ isHovered }: { isHovered: boolean }) {
           const px = p1.x + (p2.x - p1.x) * pulseT;
           const py = p1.y + (p2.y - p1.y) * pulseT;
           ctx.beginPath();
-          ctx.arc(px, py, 2, 0, Math.PI * 2);
-          ctx.fillStyle = "#ffffff";
-          ctx.shadowColor = "#38bdf8";
-          ctx.shadowBlur = 10;
+          ctx.arc(px, py, 2.1, 0, Math.PI * 2);
+          ctx.fillStyle = "#0b1f4d";
+          ctx.shadowColor = "#2563eb";
+          ctx.shadowBlur = 8;
           ctx.fill();
           ctx.shadowBlur = 0;
         }
@@ -124,19 +124,19 @@ export function AlgorithmLatticeVisual({ isHovered }: { isHovered: boolean }) {
       // 2. Draw Dots / Vertices
       projected.forEach((p, idx) => {
         const isCenter = idx === 8;
-        const radius = (isCenter ? 4 : 3) * p.scale * (isHovered ? 1.25 : 1);
+        const radius = (isCenter ? 4.2 : 3.1) * p.scale * (isHovered ? 1.25 : 1);
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
 
         if (isHovered) {
-          ctx.fillStyle = isCenter ? "#ffffff" : "#38bdf8";
-          ctx.shadowColor = "#38bdf8";
-          ctx.shadowBlur = 12;
+          ctx.fillStyle = isCenter ? "#0b1f4d" : "#2563eb";
+          ctx.shadowColor = "#2563eb";
+          ctx.shadowBlur = 10;
         } else {
-          ctx.fillStyle = isCenter ? "#38bdf8" : "#818cf8";
-          ctx.shadowColor = "#818cf8";
-          ctx.shadowBlur = 4;
+          ctx.fillStyle = isCenter ? "#2563eb" : "#7c5cff";
+          ctx.shadowColor = "#7c5cff";
+          ctx.shadowBlur = 3;
         }
         ctx.fill();
         ctx.shadowBlur = 0;
@@ -145,7 +145,7 @@ export function AlgorithmLatticeVisual({ isHovered }: { isHovered: boolean }) {
         if (isHovered) {
           ctx.beginPath();
           ctx.arc(p.x, p.y, radius + 2.5, 0, Math.PI * 2);
-          ctx.strokeStyle = "rgba(56, 189, 248, 0.6)";
+          ctx.strokeStyle = "rgba(37, 99, 235, 0.55)";
           ctx.lineWidth = 1;
           ctx.stroke();
         }
@@ -175,30 +175,30 @@ export function HardwareChipVisual({ isHovered }: { isHovered: boolean }) {
       <div
         className={`absolute w-20 h-20 rounded-2xl border transition-all duration-500 flex items-center justify-center ${
           isHovered
-            ? "border-cyan-400/80 bg-cyan-950/40 shadow-[0_0_25px_rgba(56,189,248,0.4)]"
-            : "border-purple-500/30 bg-[#0a152d]/60"
+            ? "border-[#7c5cff]/80 bg-[#f2efff] shadow-[0_10px_25px_rgba(124,92,255,0.22)]"
+            : "border-[#d8cdfd] bg-white"
         }`}
       >
         {/* Radiating Substrate Circuit Pins */}
         <div className="absolute -top-2 left-3 right-3 flex justify-between">
-          <span className={`w-1 h-2 rounded-full transition-colors ${isHovered ? "bg-cyan-300 shadow-[0_0_6px_#38bdf8]" : "bg-purple-500/50"}`} />
-          <span className={`w-1 h-2 rounded-full transition-colors ${isHovered ? "bg-cyan-300 shadow-[0_0_6px_#38bdf8]" : "bg-purple-500/50"}`} />
-          <span className={`w-1 h-2 rounded-full transition-colors ${isHovered ? "bg-cyan-300 shadow-[0_0_6px_#38bdf8]" : "bg-purple-500/50"}`} />
+          <span className={`w-1 h-2 rounded-full transition-colors ${isHovered ? "bg-[#2563eb] shadow-[0_0_6px_#2563eb]" : "bg-[#7c5cff]/45"}`} />
+          <span className={`w-1 h-2 rounded-full transition-colors ${isHovered ? "bg-[#2563eb] shadow-[0_0_6px_#2563eb]" : "bg-[#7c5cff]/45"}`} />
+          <span className={`w-1 h-2 rounded-full transition-colors ${isHovered ? "bg-[#2563eb] shadow-[0_0_6px_#2563eb]" : "bg-[#7c5cff]/45"}`} />
         </div>
         <div className="absolute -bottom-2 left-3 right-3 flex justify-between">
-          <span className={`w-1 h-2 rounded-full transition-colors ${isHovered ? "bg-cyan-300 shadow-[0_0_6px_#38bdf8]" : "bg-purple-500/50"}`} />
-          <span className={`w-1 h-2 rounded-full transition-colors ${isHovered ? "bg-cyan-300 shadow-[0_0_6px_#38bdf8]" : "bg-purple-500/50"}`} />
-          <span className={`w-1 h-2 rounded-full transition-colors ${isHovered ? "bg-cyan-300 shadow-[0_0_6px_#38bdf8]" : "bg-purple-500/50"}`} />
+          <span className={`w-1 h-2 rounded-full transition-colors ${isHovered ? "bg-[#2563eb] shadow-[0_0_6px_#2563eb]" : "bg-[#7c5cff]/45"}`} />
+          <span className={`w-1 h-2 rounded-full transition-colors ${isHovered ? "bg-[#2563eb] shadow-[0_0_6px_#2563eb]" : "bg-[#7c5cff]/45"}`} />
+          <span className={`w-1 h-2 rounded-full transition-colors ${isHovered ? "bg-[#2563eb] shadow-[0_0_6px_#2563eb]" : "bg-[#7c5cff]/45"}`} />
         </div>
         <div className="absolute -left-2 top-3 bottom-3 flex flex-col justify-between">
-          <span className={`w-2 h-1 rounded-full transition-colors ${isHovered ? "bg-cyan-300 shadow-[0_0_6px_#38bdf8]" : "bg-purple-500/50"}`} />
-          <span className={`w-2 h-1 rounded-full transition-colors ${isHovered ? "bg-cyan-300 shadow-[0_0_6px_#38bdf8]" : "bg-purple-500/50"}`} />
-          <span className={`w-2 h-1 rounded-full transition-colors ${isHovered ? "bg-cyan-300 shadow-[0_0_6px_#38bdf8]" : "bg-purple-500/50"}`} />
+          <span className={`w-2 h-1 rounded-full transition-colors ${isHovered ? "bg-[#2563eb] shadow-[0_0_6px_#2563eb]" : "bg-[#7c5cff]/45"}`} />
+          <span className={`w-2 h-1 rounded-full transition-colors ${isHovered ? "bg-[#2563eb] shadow-[0_0_6px_#2563eb]" : "bg-[#7c5cff]/45"}`} />
+          <span className={`w-2 h-1 rounded-full transition-colors ${isHovered ? "bg-[#2563eb] shadow-[0_0_6px_#2563eb]" : "bg-[#7c5cff]/45"}`} />
         </div>
         <div className="absolute -right-2 top-3 bottom-3 flex flex-col justify-between">
-          <span className={`w-2 h-1 rounded-full transition-colors ${isHovered ? "bg-cyan-300 shadow-[0_0_6px_#38bdf8]" : "bg-purple-500/50"}`} />
-          <span className={`w-2 h-1 rounded-full transition-colors ${isHovered ? "bg-cyan-300 shadow-[0_0_6px_#38bdf8]" : "bg-purple-500/50"}`} />
-          <span className={`w-2 h-1 rounded-full transition-colors ${isHovered ? "bg-cyan-300 shadow-[0_0_6px_#38bdf8]" : "bg-purple-500/50"}`} />
+          <span className={`w-2 h-1 rounded-full transition-colors ${isHovered ? "bg-[#2563eb] shadow-[0_0_6px_#2563eb]" : "bg-[#7c5cff]/45"}`} />
+          <span className={`w-2 h-1 rounded-full transition-colors ${isHovered ? "bg-[#2563eb] shadow-[0_0_6px_#2563eb]" : "bg-[#7c5cff]/45"}`} />
+          <span className={`w-2 h-1 rounded-full transition-colors ${isHovered ? "bg-[#2563eb] shadow-[0_0_6px_#2563eb]" : "bg-[#7c5cff]/45"}`} />
         </div>
       </div>
 
@@ -206,36 +206,36 @@ export function HardwareChipVisual({ isHovered }: { isHovered: boolean }) {
       <div
         className={`relative z-10 w-14 h-14 rounded-xl flex items-center justify-center transition-all duration-500 transform-gpu ${
           isHovered
-            ? "-translate-y-3.5 translate-z-10 scale-125 bg-gradient-to-br from-[#1e1b4b] to-[#0f172a] border-2 border-cyan-300 shadow-[0_15px_35px_rgba(56,189,248,0.6),0_0_20px_#8b5cf6]"
-            : "translate-y-0 scale-100 bg-[#0e172e] border border-purple-400/50 shadow-md"
+            ? "-translate-y-3.5 translate-z-10 scale-125 bg-gradient-to-br from-[#102c68] to-[#292c78] border-2 border-[#7c5cff] shadow-[0_14px_30px_rgba(37,99,235,0.35)]"
+            : "translate-y-0 scale-100 bg-[#0b1f4d] border border-[#2563eb]/60 shadow-md"
         }`}
       >
         {/* Holographic light beams connecting socket to emerging chip */}
         {isHovered && (
-          <div className="absolute -inset-2 rounded-2xl bg-cyan-400/10 blur-sm pointer-events-none animate-pulse" />
+          <div className="absolute -inset-2 rounded-2xl bg-[#7c5cff]/15 blur-sm pointer-events-none animate-pulse" />
         )}
 
         <span
           className={`font-mono font-black text-2xl transition-all duration-300 ${
             isHovered
-              ? "text-white drop-shadow-[0_0_12px_#38bdf8] scale-110"
-              : "text-purple-300"
+              ? "text-white drop-shadow-[0_0_10px_#a9c3ff] scale-110"
+              : "text-[#c3d4f7]"
           }`}
         >
           Q
         </span>
 
         {/* Small corner micro-diodes */}
-        <span className="absolute top-1 left-1 w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_4px_#38bdf8]" />
-        <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_4px_#38bdf8]" />
-        <span className="absolute bottom-1 left-1 w-1.5 h-1.5 rounded-full bg-purple-400 shadow-[0_0_4px_#c084fc]" />
-        <span className="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-purple-400 shadow-[0_0_4px_#c084fc]" />
+        <span className="absolute top-1 left-1 w-1.5 h-1.5 rounded-full bg-[#48c9e8]" />
+        <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-[#48c9e8]" />
+        <span className="absolute bottom-1 left-1 w-1.5 h-1.5 rounded-full bg-[#a994ff]" />
+        <span className="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-[#a994ff]" />
       </div>
 
       {/* Optical holographic laser rings projected underneath as chip floats */}
       {isHovered && (
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="w-24 h-24 rounded-full border border-cyan-400/40 animate-ping opacity-75" />
+          <div className="w-24 h-24 rounded-full border border-[#7c5cff]/40 animate-ping opacity-75" />
         </div>
       )}
     </div>
@@ -306,11 +306,11 @@ export function QuantumLayersVisual({ isHovered }: { isHovered: boolean }) {
 
       // Draw 3 layers from bottom to top
       // Bottom layer (layer 3)
-      drawLayer(90, "rgba(139, 92, 246, 0.25)", "#c084fc", isHovered);
+      drawLayer(90, "rgba(124, 92, 255, 0.22)", "#7c5cff", isHovered);
       // Middle layer (layer 2)
-      drawLayer(75, "rgba(99, 102, 241, 0.35)", "#818cf8", isHovered);
+      drawLayer(75, "rgba(37, 99, 235, 0.26)", "#2563eb", isHovered);
       // Top layer (layer 1)
-      drawLayer(60, "rgba(56, 189, 248, 0.45)", "#38bdf8", isHovered);
+      drawLayer(60, "rgba(38, 169, 201, 0.34)", "#26a9c9", isHovered);
 
       // Particles (Quantums) coming OUT of the layer!
       for (const p of particles) {
@@ -331,10 +331,10 @@ export function QuantumLayersVisual({ isHovered }: { isHovered: boolean }) {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = p.isCyan ? "#38bdf8" : "#e879f9";
+        ctx.fillStyle = p.isCyan ? "#26a9c9" : "#7c5cff";
         if (isHovered) {
-          ctx.shadowColor = p.isCyan ? "#38bdf8" : "#c084fc";
-          ctx.shadowBlur = 12;
+          ctx.shadowColor = p.isCyan ? "#26a9c9" : "#7c5cff";
+          ctx.shadowBlur = 10;
         }
         ctx.fill();
         ctx.shadowBlur = 0;
@@ -434,12 +434,12 @@ export function NeuralNetworkVisual({ isHovered }: { isHovered: boolean }) {
           ctx.beginPath();
           ctx.moveTo(n1.x, n1.y);
           ctx.lineTo(n2.x, n2.y);
-          const alpha = isEmergent ? expansion * 0.7 : (isHovered ? 0.6 : 0.25);
-          ctx.strokeStyle = `rgba(168, 85, 247, ${alpha})`;
+          const alpha = isEmergent ? expansion * 0.72 : (isHovered ? 0.65 : 0.32);
+          ctx.strokeStyle = `rgba(39, 167, 138, ${alpha})`;
           ctx.lineWidth = isHovered ? 1.5 : 0.9;
           if (isHovered) {
-            ctx.shadowColor = "#a855f7";
-            ctx.shadowBlur = 6;
+            ctx.shadowColor = "#27a78a";
+            ctx.shadowBlur = 5;
           }
           ctx.stroke();
           ctx.shadowBlur = 0;
@@ -451,9 +451,9 @@ export function NeuralNetworkVisual({ isHovered }: { isHovered: boolean }) {
             const py = n1.y + (n2.y - n1.y) * pulseT;
             ctx.beginPath();
             ctx.arc(px, py, 2, 0, Math.PI * 2);
-            ctx.fillStyle = "#38bdf8";
-            ctx.shadowColor = "#38bdf8";
-            ctx.shadowBlur = 8;
+            ctx.fillStyle = "#0b1f4d";
+            ctx.shadowColor = "#27a78a";
+            ctx.shadowBlur = 6;
             ctx.fill();
             ctx.shadowBlur = 0;
           }
@@ -466,10 +466,10 @@ export function NeuralNetworkVisual({ isHovered }: { isHovered: boolean }) {
           const r = (n.emerge ? 2.5 : 3.5) * (isHovered ? 1.3 : 1);
           ctx.beginPath();
           ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
-          ctx.fillStyle = idx % 2 === 0 ? "#38bdf8" : "#c084fc";
+          ctx.fillStyle = idx % 2 === 0 ? "#27a78a" : "#2563eb";
           if (isHovered) {
-            ctx.shadowColor = idx % 2 === 0 ? "#38bdf8" : "#a855f7";
-            ctx.shadowBlur = 10;
+            ctx.shadowColor = idx % 2 === 0 ? "#27a78a" : "#2563eb";
+            ctx.shadowBlur = 8;
           }
           ctx.fill();
           ctx.shadowBlur = 0;
@@ -531,25 +531,25 @@ export function EntangledQubitsVisual({ isHovered }: { isHovered: boolean }) {
         if (x === q1X) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
-      ctx.strokeStyle = isHovered ? "#ffffff" : "rgba(255, 255, 255, 0.6)";
-      ctx.lineWidth = isHovered ? 2.5 : 1.5;
+      ctx.strokeStyle = isHovered ? "#0b1f4d" : "rgba(11, 31, 77, 0.55)";
+      ctx.lineWidth = isHovered ? 2.2 : 1.5;
       if (isHovered) {
-        ctx.shadowColor = "#38bdf8";
-        ctx.shadowBlur = 12;
+        ctx.shadowColor = "rgba(37, 99, 235, 0.45)";
+        ctx.shadowBlur = 8;
       }
       ctx.stroke();
       ctx.shadowBlur = 0;
 
-      // 2. Draw Qubit 1 (Left: Cyan)
+      // 2. Draw Qubit 1 (Left: Royal Blue)
       ctx.beginPath();
       ctx.arc(q1X, centerY, 15, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(56, 189, 248, 0.25)";
+      ctx.fillStyle = "rgba(37, 99, 235, 0.16)";
       ctx.fill();
-      ctx.strokeStyle = "#38bdf8";
+      ctx.strokeStyle = "#2563eb";
       ctx.lineWidth = 2;
       if (isHovered) {
-        ctx.shadowColor = "#38bdf8";
-        ctx.shadowBlur = 16;
+        ctx.shadowColor = "#2563eb";
+        ctx.shadowBlur = 12;
       }
       ctx.stroke();
       ctx.shadowBlur = 0;
@@ -557,19 +557,19 @@ export function EntangledQubitsVisual({ isHovered }: { isHovered: boolean }) {
       // Inner Core 1
       ctx.beginPath();
       ctx.arc(q1X, centerY, 5, 0, Math.PI * 2);
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = "#2563eb";
       ctx.fill();
 
-      // 3. Draw Qubit 2 (Right: Purple)
+      // 3. Draw Qubit 2 (Right: Electric Violet)
       ctx.beginPath();
       ctx.arc(q2X, centerY, 15, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(192, 132, 252, 0.25)";
+      ctx.fillStyle = "rgba(124, 92, 255, 0.16)";
       ctx.fill();
-      ctx.strokeStyle = "#c084fc";
+      ctx.strokeStyle = "#7c5cff";
       ctx.lineWidth = 2;
       if (isHovered) {
-        ctx.shadowColor = "#c084fc";
-        ctx.shadowBlur = 16;
+        ctx.shadowColor = "#7c5cff";
+        ctx.shadowBlur = 12;
       }
       ctx.stroke();
       ctx.shadowBlur = 0;
@@ -577,7 +577,7 @@ export function EntangledQubitsVisual({ isHovered }: { isHovered: boolean }) {
       // Inner Core 2
       ctx.beginPath();
       ctx.arc(q2X, centerY, 5, 0, Math.PI * 2);
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = "#7c5cff";
       ctx.fill();
 
       // 4. Orbiting Spin Particles around each qubit (counter-rotating entangled spins)
@@ -589,9 +589,9 @@ export function EntangledQubitsVisual({ isHovered }: { isHovered: boolean }) {
       const s1y = centerY + Math.sin(spinAngle1) * 10;
       ctx.beginPath();
       ctx.arc(s1x, s1y, 2.5, 0, Math.PI * 2);
-      ctx.fillStyle = "#38bdf8";
-      ctx.shadowColor = "#38bdf8";
-      ctx.shadowBlur = 8;
+      ctx.fillStyle = "#2563eb";
+      ctx.shadowColor = "#2563eb";
+      ctx.shadowBlur = 6;
       ctx.fill();
       ctx.shadowBlur = 0;
 
@@ -600,9 +600,9 @@ export function EntangledQubitsVisual({ isHovered }: { isHovered: boolean }) {
       const s2y = centerY + Math.sin(spinAngle2) * 10;
       ctx.beginPath();
       ctx.arc(s2x, s2y, 2.5, 0, Math.PI * 2);
-      ctx.fillStyle = "#c084fc";
-      ctx.shadowColor = "#c084fc";
-      ctx.shadowBlur = 8;
+      ctx.fillStyle = "#7c5cff";
+      ctx.shadowColor = "#7c5cff";
+      ctx.shadowBlur = 6;
       ctx.fill();
       ctx.shadowBlur = 0;
 
@@ -613,9 +613,9 @@ export function EntangledQubitsVisual({ isHovered }: { isHovered: boolean }) {
         const py = centerY;
         ctx.beginPath();
         ctx.arc(px, py, 3.5, 0, Math.PI * 2);
-        ctx.fillStyle = "#ffffff";
-        ctx.shadowColor = "#38bdf8";
-        ctx.shadowBlur = 14;
+        ctx.fillStyle = "#c68b2e";
+        ctx.shadowColor = "#c68b2e";
+        ctx.shadowBlur = 10;
         ctx.fill();
         ctx.shadowBlur = 0;
       }

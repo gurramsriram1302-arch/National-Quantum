@@ -1,5 +1,6 @@
 import React from "react";
 import QuantumParticleCanvas from "@/components/QuantumParticleCanvas";
+import AnnouncementBanner from "@/components/AnnouncementBanner";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
@@ -12,11 +13,12 @@ import Footer from "@/components/Footer";
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-screen bg-[#060c1b] text-slate-100 flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
+    <div className="relative min-h-screen bg-white text-[#14264d] flex flex-col selection:bg-[#2563eb]/15 selection:text-[#0b1f4d]">
       {/* Interactive 3D Quantum Wave & Particle Mesh */}
       <QuantumParticleCanvas />
 
-      {/* Sticky Navigation Bar */}
+      {/* Top Announcement Bar & Sticky Navigation Header */}
+      <AnnouncementBanner />
       <Navbar />
 
       {/* Main Page Content */}
@@ -30,7 +32,7 @@ export default function HomePage() {
         <ContactFaqSection />
       </main>
 
-      {/* Footer */}
+      {/* Closing CTA & Footer */}
       <Footer />
     </div>
   );

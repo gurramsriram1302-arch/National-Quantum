@@ -106,48 +106,106 @@ const TRACKS_DATA: TechnicalTrack[] = [
   },
 ];
 
+const TRACK_PALETTES: Record<
+  number,
+  {
+    stageBg: string;
+    borderActive: string;
+    badgeBg: string;
+    badgeText: string;
+    titleHover: string;
+    btnActive: string;
+    ringTint: string;
+  }
+> = {
+  1: {
+    stageBg: "bg-[#edf3ff] border-[#dce6f7]",
+    borderActive: "border-[#2563eb]",
+    badgeBg: "bg-[#edf3ff]",
+    badgeText: "text-[#2563eb]",
+    titleHover: "text-[#2563eb]",
+    btnActive: "bg-[#2563eb] text-white border-[#2563eb]",
+    ringTint: "text-[#2563eb]",
+  },
+  2: {
+    stageBg: "bg-[#f2efff] border-[#e2dafc]",
+    borderActive: "border-[#7c5cff]",
+    badgeBg: "bg-[#f2efff]",
+    badgeText: "text-[#7c5cff]",
+    titleHover: "text-[#7c5cff]",
+    btnActive: "bg-[#7c5cff] text-white border-[#7c5cff]",
+    ringTint: "text-[#7c5cff]",
+  },
+  3: {
+    stageBg: "bg-[#e9faff] border-[#cdeef7]",
+    borderActive: "border-[#26a9c9]",
+    badgeBg: "bg-[#e9faff]",
+    badgeText: "text-[#26a9c9]",
+    titleHover: "text-[#26a9c9]",
+    btnActive: "bg-[#26a9c9] text-white border-[#26a9c9]",
+    ringTint: "text-[#26a9c9]",
+  },
+  4: {
+    stageBg: "bg-[#eaf8f3] border-[#ccead9]",
+    borderActive: "border-[#27a78a]",
+    badgeBg: "bg-[#eaf8f3]",
+    badgeText: "text-[#27a78a]",
+    titleHover: "text-[#27a78a]",
+    btnActive: "bg-[#27a78a] text-white border-[#27a78a]",
+    ringTint: "text-[#27a78a]",
+  },
+  5: {
+    stageBg: "bg-[#fff6e8] border-[#f5e1bf]",
+    borderActive: "border-[#c68b2e]",
+    badgeBg: "bg-[#fff6e8]",
+    badgeText: "text-[#c68b2e]",
+    titleHover: "text-[#c68b2e]",
+    btnActive: "bg-[#c68b2e] text-white border-[#c68b2e]",
+    ringTint: "text-[#c68b2e]",
+  },
+};
+
 export default function TracksSection() {
   const [selectedTrack, setSelectedTrack] = useState<TechnicalTrack | null>(null);
   const [hoveredTrackId, setHoveredTrackId] = useState<number | null>(null);
 
   return (
-    <section id="tracks" className="relative py-24 overflow-hidden border-t border-slate-800/40">
-      {/* Background ambient light */}
-      <div className="absolute top-1/3 right-1/4 w-[600px] h-[600px] bg-purple-700/10 rounded-full blur-[160px] pointer-events-none" />
-
-      {/* Undulating Wavy Quantum Ribbon across the top of Tracks (from Slide 2) */}
-      <div className="absolute top-0 left-0 right-0 opacity-40 pointer-events-none">
-        <HeroQuantumWave height={160} />
+    <section id="tracks" className="relative py-24 overflow-hidden bg-white border-t border-[#e5ebf7]">
+      {/* Undulating Wavy Quantum Ribbon across the top of Tracks (Kept in place!) */}
+      <div className="absolute top-0 left-0 right-0 opacity-60 pointer-events-none">
+        <HeroQuantumWave height={150} />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-950/50 border border-cyan-500/30 text-cyan-300 text-xs font-mono uppercase tracking-widest mb-4 shadow-[0_0_15px_rgba(56,189,248,0.2)]">
-            <Layers className="w-4 h-4 text-cyan-400" />
-            <span>Technical Tracks</span>
+        {/* Section Header (Reference 02 / Technical Tracks Style) */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div>
+            <div className="inline-flex items-center gap-2 text-[10px] font-bold font-display uppercase tracking-[0.16em] text-[#2563eb] mb-3">
+              <Layers className="w-3.5 h-3.5 text-[#2563eb]" />
+              <span>02 / Technical Tracks</span>
+            </div>
+
+            <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#0b1f4d] tracking-[-0.04em] leading-[1.15]">
+              Five focused tracks. <br />
+              <span className="text-[#2563eb]">One quantum frontier.</span>
+            </h2>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Technical{" "}
-            <span className="font-serif italic bg-gradient-to-r from-cyan-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
-              Tracks
-            </span>
-          </h2>
-
-          <p className="mt-4 text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed">
-            The symposium will feature technical sessions across the following thematic tracks, covering foundational advances, enabling technologies and real-world applications in quantum computing.
-          </p>
-
-          <p className="mt-2 text-xs font-mono text-cyan-300/80 bg-cyan-950/30 px-3 py-1 rounded-full border border-cyan-500/20">
-            Hover over any track card to trigger its interactive quantum simulation
-          </p>
+          <div className="max-w-md space-y-2">
+            <p className="text-sm text-[#687894] leading-relaxed">
+              The symposium will feature technical sessions across five thematic tracks, covering foundational advances, enabling technologies and real-world applications.
+            </p>
+            <p className="inline-block text-[11px] font-mono text-[#2563eb] bg-[#eef4ff] px-3 py-1 rounded-full border border-[#dce6f7]">
+              Hover any track card to trigger its interactive quantum simulation
+            </p>
+          </div>
         </div>
 
         {/* 5 Track Cards Grid with Custom Interactive Hover Simulations */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
           {TRACKS_DATA.map((track) => {
             const isHovered = hoveredTrackId === track.id;
+            const palette = TRACK_PALETTES[track.id] || TRACK_PALETTES[1];
 
             return (
               <div
@@ -155,22 +213,37 @@ export default function TracksSection() {
                 onMouseEnter={() => setHoveredTrackId(track.id)}
                 onMouseLeave={() => setHoveredTrackId(null)}
                 onClick={() => setSelectedTrack(track)}
-                className={`glass-panel glass-panel-hover rounded-2xl p-6 flex flex-col justify-between cursor-pointer border transition-all duration-300 group relative overflow-hidden ${
+                className={`bg-gradient-to-br from-white to-[#f8faff] rounded-[14px] p-5 flex flex-col justify-between cursor-pointer border transition-all duration-300 group relative overflow-hidden ${
                   isHovered
-                    ? "border-cyan-400/60 shadow-[0_10px_35px_-5px_rgba(56,189,248,0.35),0_0_25px_rgba(139,92,246,0.25)] -translate-y-1.5"
-                    : "border-cyan-500/20 hover:border-cyan-400/40"
+                    ? `${palette.borderActive} shadow-[0_18px_55px_rgba(30,70,140,0.09)] -translate-y-1.5`
+                    : "border-[#e3eaf6] hover:border-[#c6d6f5]"
                 }`}
               >
-                {/* Ambient glow in card corner */}
+                {/* Subtle corner concentric watermark matching reference .track-card:after */}
                 <div
-                  className={`absolute -top-12 -right-12 w-36 h-36 rounded-full bg-gradient-to-br ${track.accentColor} blur-2xl transition-transform duration-500 pointer-events-none ${
-                    isHovered ? "scale-150 opacity-100" : "scale-100 opacity-60"
-                  }`}
+                  className={`absolute -right-14 top-20 w-32 h-32 rounded-full border border-current opacity-[0.07] pointer-events-none ${palette.ringTint}`}
+                  style={{
+                    boxShadow: "0 0 0 14px currentColor, 0 0 0 28px currentColor",
+                  }}
                 />
 
-                <div>
-                  {/* Interactive Visual Canvas Container */}
-                  <div className="mb-4 flex items-center justify-center p-2 rounded-2xl bg-[#081226]/80 border border-slate-800 group-hover:border-cyan-400/40 transition-colors shadow-inner">
+                <div className="relative z-10">
+                  {/* Top track number pill */}
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="font-display text-xs font-bold text-[#8b9ab3]">
+                      0{track.id}
+                    </span>
+                    <span
+                      className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full ${palette.badgeBg} ${palette.badgeText}`}
+                    >
+                      Track 0{track.id}
+                    </span>
+                  </div>
+
+                  {/* Interactive Visual Canvas Container (Kept in place!) */}
+                  <div
+                    className={`mb-4 flex items-center justify-center p-2 rounded-xl border transition-colors ${palette.stageBg}`}
+                  >
                     {track.id === 1 && (
                       <AlgorithmLatticeVisual isHovered={isHovered} />
                     )}
@@ -190,33 +263,33 @@ export default function TracksSection() {
 
                   {/* Title */}
                   <h3
-                    className={`text-lg font-bold leading-snug mb-3 transition-colors ${
-                      isHovered ? "text-cyan-300 drop-shadow-[0_0_8px_rgba(56,189,248,0.5)]" : "text-white"
+                    className={`font-display text-base font-bold leading-snug mb-2 transition-colors ${
+                      isHovered ? palette.titleHover : "text-[#0b1f4d]"
                     }`}
                   >
                     {track.title}
                   </h3>
 
                   {/* Short description */}
-                  <p className="text-xs text-slate-400 leading-relaxed">
+                  <p className="text-xs text-[#687894] leading-relaxed">
                     {track.description}
                   </p>
                 </div>
 
                 {/* Bottom Action Arrow Pill */}
-                <div className="pt-6 flex items-center justify-between border-t border-slate-800/60 mt-4">
-                  <span className="text-[11px] font-mono text-cyan-400/80 group-hover:text-cyan-300 font-semibold tracking-wider">
-                    Track 0{track.id}
+                <div className="pt-4 flex items-center justify-between border-t border-[#e8eef9] mt-4 relative z-10">
+                  <span className={`text-[11px] font-display font-bold tracking-wide ${palette.badgeText}`}>
+                    Explore Topics
                   </span>
 
                   <div
                     className={`w-8 h-8 rounded-full border flex items-center justify-center transition-all ${
                       isHovered
-                        ? "bg-cyan-400 text-black border-cyan-300 shadow-[0_0_15px_#38bdf8] rotate-[-45deg]"
-                        : "bg-slate-800/80 text-slate-300 border-slate-700"
+                        ? `${palette.btnActive} -rotate-45 shadow-sm`
+                        : "bg-white text-[#687894] border-[#dce6f7]"
                     }`}
                   >
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </div>
                 </div>
               </div>
@@ -227,22 +300,25 @@ export default function TracksSection() {
 
       {/* Track Details Modal */}
       {selectedTrack && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b1f4d]/45 backdrop-blur-sm animate-in fade-in duration-200"
+          onClick={() => setSelectedTrack(null)}
+        >
           <div
-            className="glass-panel max-w-xl w-full rounded-3xl p-6 sm:p-8 border border-cyan-400/50 shadow-2xl relative animate-in zoom-in-95 duration-200"
+            className="bg-white max-w-xl w-full rounded-3xl p-6 sm:p-8 border border-[#dce6f7] shadow-[0_24px_70px_rgba(11,31,77,0.22)] relative animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
             <button
               onClick={() => setSelectedTrack(null)}
-              className="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+              className="absolute top-5 right-5 p-2 rounded-xl text-[#687894] hover:text-[#0b1f4d] hover:bg-[#f4f7ff] transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
 
             {/* Header */}
             <div className="flex items-center gap-4 mb-5">
-              <div className="p-3 rounded-2xl bg-slate-900 border border-slate-700 flex-shrink-0">
+              <div className="p-2.5 rounded-2xl bg-[#f4f7ff] border border-[#dce6f7] flex-shrink-0">
                 {selectedTrack.id === 1 && <AlgorithmLatticeVisual isHovered={true} />}
                 {selectedTrack.id === 2 && <HardwareChipVisual isHovered={true} />}
                 {selectedTrack.id === 3 && <QuantumLayersVisual isHovered={true} />}
@@ -250,25 +326,25 @@ export default function TracksSection() {
                 {selectedTrack.id === 5 && <EntangledQubitsVisual isHovered={true} />}
               </div>
               <div>
-                <span className="text-xs font-mono text-cyan-400 uppercase tracking-widest">
+                <span className="text-xs font-mono font-bold text-[#2563eb] uppercase tracking-widest">
                   Track 0{selectedTrack.id}
                 </span>
-                <h3 className="text-xl sm:text-2xl font-bold text-white">
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0b1f4d]">
                   {selectedTrack.title}
                 </h3>
-                <p className="text-xs text-purple-300 font-medium mt-0.5">
+                <p className="text-xs text-[#7c5cff] font-semibold mt-0.5">
                   {selectedTrack.subtitle}
                 </p>
               </div>
             </div>
 
-            <p className="text-sm text-slate-300 mb-6 leading-relaxed">
+            <p className="text-sm text-[#687894] mb-6 leading-relaxed">
               {selectedTrack.description}
             </p>
 
             {/* In-depth Scope & Topics */}
-            <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#0b1f4d] mb-3 flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-[#2563eb]" />
               <span>Key Topics &amp; Research Themes</span>
             </h4>
 
@@ -276,23 +352,23 @@ export default function TracksSection() {
               {selectedTrack.topics.map((t, idx) => (
                 <div
                   key={idx}
-                  className="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-900/60 border border-slate-800"
+                  className="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#f7f9ff] border border-[#e5ebf7]"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 flex-shrink-0" />
-                  <span className="text-xs text-slate-200">{t}</span>
+                  <CheckCircle2 className="w-4 h-4 text-[#2563eb] mt-0.5 flex-shrink-0" />
+                  <span className="text-xs text-[#14264d] font-medium">{t}</span>
                 </div>
               ))}
             </div>
 
             {/* Footer Buttons */}
-            <div className="flex items-center justify-between pt-4 border-t border-slate-800">
-              <span className="text-[11px] text-slate-400 font-mono">
+            <div className="flex items-center justify-between pt-4 border-t border-[#e5ebf7]">
+              <span className="text-[11px] text-[#687894] font-mono">
                 Symposium Thematic Track
               </span>
               <a
                 href="#registration"
                 onClick={() => setSelectedTrack(null)}
-                className="quantum-btn-gradient text-white text-xs font-semibold px-5 py-2.5 rounded-full"
+                className="btn-royal text-xs font-bold px-5 py-2.5 rounded-lg"
               >
                 Register For This Track
               </a>

@@ -271,38 +271,35 @@ END:VCALENDAR`;
     const filtered = filterItems(items);
 
     return (
-      <div className="glass-panel rounded-3xl p-6 sm:p-7 border border-cyan-500/25 flex flex-col h-full shadow-[0_4px_35px_rgba(0,0,0,0.35)] relative overflow-hidden group">
-        {/* Holographic corner gradient */}
-        <div className="absolute -top-12 -right-12 w-32 h-32 bg-cyan-400/10 rounded-full blur-2xl pointer-events-none" />
-
-        {/* Column Header (Slide 3 layout) */}
-        <div className="flex items-center justify-between pb-5 border-b border-slate-800">
+      <div className="bg-white rounded-2xl border border-[#e1e9f6] shadow-[0_14px_45px_rgba(33,69,130,0.06)] flex flex-col h-full overflow-hidden">
+        {/* Column Header (Reference Programme Shell Header) */}
+        <div className="flex items-center justify-between px-6 py-5 bg-[#f2f6ff] border-b border-[#e1e9f6]">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-2xl bg-cyan-950/70 border border-cyan-400/40 text-cyan-400 shadow-[0_0_12px_rgba(56,189,248,0.25)]">
+            <div className="p-2.5 rounded-xl bg-white border border-[#dce6f7] text-[#2563eb] shadow-sm">
               <Calendar className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-xl font-bold text-white tracking-wide">
+              <h3 className="font-display text-lg sm:text-xl font-bold text-[#0b1f4d] tracking-tight">
                 {dateStr}
               </h3>
-              <p className="text-xs text-slate-400 font-mono">
+              <p className="text-xs text-[#687894] font-mono">
                 Academic &amp; Technical Schedule
               </p>
             </div>
           </div>
 
-          <div className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-purple-900/70 to-blue-900/70 border border-purple-400/40 text-purple-300 text-xs font-mono font-bold shadow-[0_0_10px_rgba(139,92,246,0.2)]">
-            Day {dayNum}
+          <div className="px-3.5 py-1.5 rounded-full bg-[#0b1f4d] text-[#a9c1ff] text-xs font-display font-bold tracking-wider">
+            DAY 0{dayNum}
           </div>
         </div>
 
         {/* Timeline List with Interactive Node Indicators */}
-        <div className="relative flex flex-col gap-2.5 pt-5 flex-grow">
+        <div className="relative flex flex-col gap-2.5 p-5 sm:p-6 flex-grow">
           {/* Vertical Connecting Pulse Guide Line */}
-          <div className="absolute left-[18px] top-7 bottom-7 w-[2px] bg-slate-800/80 pointer-events-none" />
+          <div className="absolute left-[38px] top-8 bottom-8 w-[1.5px] bg-[#e0e8f6] pointer-events-none" />
 
           {filtered.length === 0 ? (
-            <div className="py-12 text-center text-xs text-slate-500 font-mono">
+            <div className="py-12 text-center text-xs text-[#687894] font-mono">
               No sessions found matching your filter criteria.
             </div>
           ) : (
@@ -314,47 +311,47 @@ END:VCALENDAR`;
                 <div
                   key={item.id}
                   onClick={() => setSelectedSession(item)}
-                  className={`flex items-center gap-3.5 p-3 rounded-2xl transition-all duration-200 border cursor-pointer select-none group/row ${
+                  className={`flex items-center gap-3.5 p-3 rounded-xl transition-all duration-200 border cursor-pointer select-none group/row ${
                     isCyanBreak
-                      ? "bg-cyan-950/25 border-cyan-500/35 text-cyan-200 hover:bg-cyan-950/45 hover:border-cyan-400/60"
+                      ? "bg-[#eafaff] border-[#cdeef7] text-[#14264d] hover:border-[#26a9c9]"
                       : isPurpleBreak
-                      ? "bg-purple-950/30 border-purple-500/35 text-purple-200 hover:bg-purple-950/50 hover:border-purple-400/60"
-                      : "bg-slate-900/50 border-slate-800/80 hover:bg-slate-850 hover:border-cyan-500/40 text-slate-200"
-                  } hover:translate-x-1 hover:shadow-lg`}
+                      ? "bg-[#f2efff] border-[#e2dafc] text-[#14264d] hover:border-[#7c5cff]"
+                      : "bg-white border-[#edf1f8] hover:bg-[#f7f9ff] hover:border-[#b8cefa] text-[#14264d]"
+                  } hover:translate-x-1 hover:shadow-sm`}
                 >
                   {/* Timeline Node Indicator */}
-                  <div className="relative z-10 flex-shrink-0 w-8 h-8 rounded-full bg-[#081226] border border-slate-700 flex items-center justify-center group-hover/row:border-cyan-400 transition-colors">
+                  <div className="relative z-10 flex-shrink-0 w-8 h-8 rounded-full bg-white border border-[#dce6f7] flex items-center justify-center group-hover/row:border-[#2563eb] transition-colors">
                     {isCyanBreak ? (
-                      <Coffee className="w-3.5 h-3.5 text-cyan-400" />
+                      <Coffee className="w-3.5 h-3.5 text-[#26a9c9]" />
                     ) : isPurpleBreak ? (
-                      <Utensils className="w-3.5 h-3.5 text-purple-400" />
+                      <Utensils className="w-3.5 h-3.5 text-[#7c5cff]" />
                     ) : item.type === "valedictory" ? (
-                      <Award className="w-3.5 h-3.5 text-amber-400" />
+                      <Award className="w-3.5 h-3.5 text-[#c68b2e]" />
                     ) : (
-                      <div className="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#38bdf8] group-hover/row:scale-125 transition-transform" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-[#2563eb] group-hover/row:scale-125 transition-transform" />
                     )}
                   </div>
 
                   {/* Time Badge */}
-                  <div className="w-28 flex-shrink-0 font-mono text-xs font-medium text-slate-400 group-hover/row:text-cyan-300 transition-colors">
+                  <div className="w-28 flex-shrink-0 font-display text-xs font-semibold text-[#2563eb]">
                     {item.time}
                   </div>
 
                   {/* Session Title */}
                   <div className="flex-grow flex items-center justify-between gap-2">
                     <span
-                      className={`text-sm font-semibold tracking-wide ${
+                      className={`font-display text-sm font-semibold tracking-tight ${
                         isCyanBreak
-                          ? "text-cyan-300"
+                          ? "text-[#177d99]"
                           : isPurpleBreak
-                          ? "text-purple-300"
-                          : "text-white group-hover/row:text-cyan-200"
+                          ? "text-[#5f43cc]"
+                          : "text-[#0b1f4d] group-hover/row:text-[#2563eb]"
                       }`}
                     >
                       {item.title}
                     </span>
 
-                    <ChevronRight className="w-4 h-4 text-slate-500 group-hover/row:text-cyan-400 group-hover/row:translate-x-0.5 transition-all opacity-0 group-hover/row:opacity-100" />
+                    <ChevronRight className="w-4 h-4 text-[#8b9ab3] group-hover/row:text-[#2563eb] group-hover/row:translate-x-0.5 transition-all opacity-0 group-hover/row:opacity-100" />
                   </div>
                 </div>
               );
@@ -366,37 +363,34 @@ END:VCALENDAR`;
   };
 
   return (
-    <section id="schedule" className="relative py-24 overflow-hidden border-t border-slate-800/40">
-      {/* Background radial glow */}
-      <div className="absolute top-1/2 right-10 w-[550px] h-[550px] bg-blue-700/10 rounded-full blur-[160px] pointer-events-none" />
-
-      {/* Undulating Wavy Quantum Ribbon across top of Schedule (from Slide 3) */}
-      <div className="absolute top-0 left-0 right-0 opacity-40 pointer-events-none">
-        <HeroQuantumWave height={160} />
+    <section id="schedule" className="relative py-24 overflow-hidden bg-white border-t border-[#e5ebf7]">
+      {/* Undulating Wavy Quantum Ribbon across top of Schedule (Kept in place!) */}
+      <div className="absolute top-0 left-0 right-0 opacity-60 pointer-events-none">
+        <HeroQuantumWave height={150} />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="flex flex-col items-center text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-950/50 border border-cyan-500/30 text-cyan-300 text-xs font-mono uppercase tracking-widest mb-4 shadow-[0_0_15px_rgba(56,189,248,0.2)]">
-            <Calendar className="w-4 h-4 text-cyan-400" />
-            <span>Programme Schedule</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#eef4ff] border border-[#dce6f7] text-[#2563eb] text-[10px] font-bold font-display uppercase tracking-[0.16em] mb-4">
+            <Calendar className="w-3.5 h-3.5 text-[#2563eb]" />
+            <span>04 / Programme Schedule</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Programme{" "}
-            <span className="font-serif italic bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent">
-              Schedule
+          <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#0b1f4d] tracking-[-0.04em]">
+            Two days at{" "}
+            <span className="text-[#2563eb]">
+              a glance.
             </span>
           </h2>
 
-          <p className="mt-4 text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed">
+          <p className="mt-4 text-sm sm:text-base text-[#687894] max-w-2xl leading-relaxed">
             A two-day scientific programme featuring keynote talks, plenary sessions, technical sessions, panel discussions and interactions.
           </p>
 
           {/* Caution Alert Pill */}
-          <div className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-950/40 border border-amber-500/30 text-amber-300 text-xs font-medium">
-            <AlertCircle className="w-4 h-4 text-amber-400 flex-shrink-0" />
+          <div className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#fff6e8] border border-[#f5e1bf] text-[#8f6118] text-xs font-medium">
+            <AlertCircle className="w-4 h-4 text-[#c68b2e] flex-shrink-0" />
             <span>
               Indicative Programme Layout • Final detailed sessions &amp; speakers will be updated upon official committee ratification.
             </span>
@@ -406,13 +400,13 @@ END:VCALENDAR`;
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3 w-full max-w-3xl">
             {/* Search Input */}
             <div className="relative w-full sm:w-60">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-[#8491a7] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search session title..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="glass-input w-full pl-8 pr-3 py-2 rounded-full text-xs placeholder:text-slate-500"
+                className="symposium-input w-full pl-9 pr-3 py-2 rounded-full text-xs"
               />
             </div>
 
@@ -427,10 +421,10 @@ END:VCALENDAR`;
                 <button
                   key={f.id}
                   onClick={() => setFilterType(f.id)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
                     filterType === f.id
-                      ? "bg-cyan-500 text-black font-semibold shadow-[0_0_15px_rgba(56,189,248,0.4)]"
-                      : "glass-pill text-slate-300 hover:text-white hover:bg-slate-800"
+                      ? "bg-[#0b1f4d] text-white shadow-sm"
+                      : "bg-[#f4f7ff] text-[#52627e] border border-[#dce6f7] hover:text-[#2563eb] hover:bg-[#eaf1ff]"
                   }`}
                 >
                   {f.label}
@@ -441,22 +435,22 @@ END:VCALENDAR`;
             {/* 1-Click Calendar Download Button */}
             <button
               onClick={handleDownloadCalendar}
-              className="glass-panel hover:bg-slate-800 text-cyan-300 text-xs font-medium px-4 py-1.5 rounded-full border border-cyan-500/30 flex items-center gap-1.5 shadow-sm transition-all"
+              className="bg-[#f4f7ff] hover:bg-[#eaf1ff] text-[#2563eb] text-xs font-semibold px-4 py-1.5 rounded-full border border-[#dce6f7] flex items-center gap-1.5 transition-all"
               title="Add 2-day symposium dates to your calendar"
             >
-              <Download className="w-3.5 h-3.5 text-cyan-400" />
+              <Download className="w-3.5 h-3.5 text-[#2563eb]" />
               <span>Add to Calendar (.ICS)</span>
             </button>
           </div>
 
           {/* Mobile Day Switcher */}
-          <div className="lg:hidden mt-6 flex items-center p-1 rounded-full glass-panel border border-slate-700">
+          <div className="lg:hidden mt-6 flex items-center p-1 rounded-full bg-[#f2f6ff] border border-[#dce6f7]">
             <button
               onClick={() => setActiveDay(1)}
               className={`px-5 py-2 rounded-full text-xs font-semibold transition-all ${
                 activeDay === 1
-                  ? "bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-md"
-                  : "text-slate-400"
+                  ? "bg-[#0b1f4d] text-white shadow-sm"
+                  : "text-[#687894]"
               }`}
             >
               Day 1: 28 Dec
@@ -465,8 +459,8 @@ END:VCALENDAR`;
               onClick={() => setActiveDay(2)}
               className={`px-5 py-2 rounded-full text-xs font-semibold transition-all ${
                 activeDay === 2
-                  ? "bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-md"
-                  : "text-slate-400"
+                  ? "bg-[#0b1f4d] text-white shadow-sm"
+                  : "text-[#687894]"
               }`}
             >
               Day 2: 29 Dec
@@ -474,7 +468,7 @@ END:VCALENDAR`;
           </div>
         </div>
 
-        {/* Side-by-Side Day Columns (Slide 3 layout) */}
+        {/* Side-by-Side Day Columns */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
           {/* Day 1 Column */}
           <div className={`${activeDay === 1 ? "block" : "hidden lg:block"}`}>
@@ -490,73 +484,76 @@ END:VCALENDAR`;
 
       {/* Interactive Session Detail Modal */}
       {selectedSession && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b1f4d]/45 backdrop-blur-sm animate-in fade-in duration-200"
+          onClick={() => setSelectedSession(null)}
+        >
           <div
-            className="glass-panel max-w-lg w-full rounded-3xl p-6 sm:p-8 border border-cyan-400/50 shadow-2xl relative animate-in zoom-in-95 duration-200"
+            className="bg-white max-w-lg w-full rounded-3xl p-6 sm:p-8 border border-[#dce6f7] shadow-[0_24px_70px_rgba(11,31,77,0.22)] relative animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setSelectedSession(null)}
-              className="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+              className="absolute top-5 right-5 p-2 rounded-xl text-[#687894] hover:text-[#0b1f4d] hover:bg-[#f4f7ff] transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
 
             {/* Session Type Badge */}
             <div className="flex items-center gap-2 mb-3">
-              <span className="px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-400/40 text-cyan-300 font-mono text-[10px] font-bold uppercase tracking-wider">
+              <span className="px-3 py-1 rounded-full bg-[#eef4ff] border border-[#dce6f7] text-[#2563eb] font-mono text-[10px] font-bold uppercase tracking-wider">
                 Day {selectedSession.day} • {selectedSession.date}
               </span>
-              <span className="px-3 py-1 rounded-full bg-purple-950/60 border border-purple-400/40 text-purple-300 font-mono text-[10px] uppercase font-bold tracking-wider">
+              <span className="px-3 py-1 rounded-full bg-[#f4f0ff] border border-[#e2dafc] text-[#7c5cff] font-mono text-[10px] uppercase font-bold tracking-wider">
                 {selectedSession.type.replace("-", " ")}
               </span>
             </div>
 
-            <h3 className="text-xl sm:text-2xl font-extrabold text-white mb-2">
+            <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0b1f4d] mb-2">
               {selectedSession.title}
             </h3>
 
-            <div className="flex items-center gap-2 text-xs font-mono text-cyan-300 mb-5">
+            <div className="flex items-center gap-2 text-xs font-mono font-semibold text-[#2563eb] mb-5">
               <Clock className="w-4 h-4" />
               <span>{selectedSession.time}</span>
             </div>
 
-            <div className="space-y-3.5 text-xs text-slate-300 mb-6">
+            <div className="space-y-3.5 text-xs text-[#687894] mb-6">
               {selectedSession.venue && (
-                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-900/60 border border-slate-800">
-                  <MapPin className="w-4 h-4 text-purple-400 mt-0.5 flex-shrink-0" />
+                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#f7f9ff] border border-[#e5ebf7]">
+                  <MapPin className="w-4 h-4 text-[#7c5cff] mt-0.5 flex-shrink-0" />
                   <div>
-                    <span className="text-[10px] uppercase font-mono text-slate-400 block">Venue Location</span>
-                    <span className="text-white font-medium">{selectedSession.venue}</span>
+                    <span className="text-[10px] uppercase font-mono text-[#8491a7] block">Venue Location</span>
+                    <span className="text-[#0b1f4d] font-semibold">{selectedSession.venue}</span>
                   </div>
                 </div>
               )}
 
               {selectedSession.speaker && (
-                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-900/60 border border-slate-800">
-                  <User className="w-4 h-4 text-cyan-400 mt-0.5 flex-shrink-0" />
+                <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#f7f9ff] border border-[#e5ebf7]">
+                  <User className="w-4 h-4 text-[#2563eb] mt-0.5 flex-shrink-0" />
                   <div>
-                    <span className="text-[10px] uppercase font-mono text-slate-400 block">Session Leader / Speaker</span>
-                    <span className="text-white font-medium">{selectedSession.speaker}</span>
+                    <span className="text-[10px] uppercase font-mono text-[#8491a7] block">Session Leader / Speaker</span>
+                    <span className="text-[#0b1f4d] font-semibold">{selectedSession.speaker}</span>
                   </div>
                 </div>
               )}
 
               {selectedSession.notes && (
-                <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800">
-                  <span className="text-[10px] uppercase font-mono text-slate-400 block mb-1">Session Synopsis</span>
-                  <p className="text-slate-300 leading-relaxed">{selectedSession.notes}</p>
+                <div className="p-3.5 rounded-xl bg-[#f7f9ff] border border-[#e5ebf7]">
+                  <span className="text-[10px] uppercase font-mono text-[#8491a7] block mb-1">Session Synopsis</span>
+                  <p className="text-[#14264d] leading-relaxed">{selectedSession.notes}</p>
                 </div>
               )}
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-slate-800">
-              <span className="text-[11px] text-slate-500 font-mono">
+            <div className="flex items-center justify-between pt-4 border-t border-[#e5ebf7]">
+              <span className="text-[11px] text-[#687894] font-mono">
                 Indicative Schedule • NSQC 2026
               </span>
               <button
                 onClick={() => setSelectedSession(null)}
-                className="quantum-btn-gradient text-white text-xs font-semibold px-5 py-2.5 rounded-full"
+                className="btn-royal text-xs font-bold px-5 py-2.5 rounded-lg"
               >
                 Close Session Info
               </button>

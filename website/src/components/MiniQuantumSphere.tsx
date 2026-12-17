@@ -52,9 +52,9 @@ export default function MiniQuantumSphere({ size = 160 }: { size?: number }) {
 
       // Glow behind sphere
       const bg = ctx.createRadialGradient(center, center, 0, center, center, radius * 1.5);
-      bg.addColorStop(0, "rgba(56, 189, 248, 0.3)");
-      bg.addColorStop(0.5, "rgba(139, 92, 246, 0.2)");
-      bg.addColorStop(1, "rgba(6, 12, 27, 0)");
+      bg.addColorStop(0, "rgba(112, 143, 255, 0.28)");
+      bg.addColorStop(0.5, "rgba(124, 92, 255, 0.14)");
+      bg.addColorStop(1, "rgba(255, 255, 255, 0)");
       ctx.fillStyle = bg;
       ctx.beginPath();
       ctx.arc(center, center, radius * 1.5, 0, Math.PI * 2);
@@ -63,7 +63,7 @@ export default function MiniQuantumSphere({ size = 160 }: { size?: number }) {
       // Sphere base circle
       ctx.beginPath();
       ctx.arc(center, center, radius, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
+      ctx.strokeStyle = "rgba(37, 99, 235, 0.4)";
       ctx.lineWidth = 1.2;
       ctx.stroke();
 
@@ -77,7 +77,7 @@ export default function MiniQuantumSphere({ size = 160 }: { size?: number }) {
         if (a === 0) ctx.moveTo(p.x, p.y);
         else ctx.lineTo(p.x, p.y);
       }
-      ctx.strokeStyle = "rgba(139, 92, 246, 0.5)";
+      ctx.strokeStyle = "rgba(124, 92, 255, 0.55)";
       ctx.lineWidth = 1.2;
       ctx.stroke();
 
@@ -88,11 +88,15 @@ export default function MiniQuantumSphere({ size = 160 }: { size?: number }) {
       const qp = project(qx, qy, qz, -time * 0.8, rotX);
       ctx.beginPath();
       ctx.arc(qp.x, qp.y, 4, 0, Math.PI * 2);
-      ctx.fillStyle = "#ffffff";
-      ctx.shadowColor = "#38bdf8";
+      ctx.fillStyle = "#2563eb";
+      ctx.shadowColor = "#2563eb";
       ctx.shadowBlur = 10;
       ctx.fill();
       ctx.shadowBlur = 0;
+      ctx.beginPath();
+      ctx.arc(qp.x, qp.y, 1.8, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
 
       // Projected nodes and connecting links
       const projNodes = nodes.map((n) => {
@@ -111,7 +115,7 @@ export default function MiniQuantumSphere({ size = 160 }: { size?: number }) {
             ctx.beginPath();
             ctx.moveTo(n1.x, n1.y);
             ctx.lineTo(n2.x, n2.y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${0.4 * (1 - dist / 26)})`;
+            ctx.strokeStyle = `rgba(37, 99, 235, ${0.42 * (1 - dist / 26)})`;
             ctx.lineWidth = 0.8;
             ctx.stroke();
           }
@@ -122,7 +126,7 @@ export default function MiniQuantumSphere({ size = 160 }: { size?: number }) {
         if (n.z > -radius * 0.5) {
           ctx.beginPath();
           ctx.arc(n.x, n.y, 2 * n.scale, 0, Math.PI * 2);
-          ctx.fillStyle = "#38bdf8";
+          ctx.fillStyle = "#2563eb";
           ctx.fill();
         }
       });
@@ -130,8 +134,8 @@ export default function MiniQuantumSphere({ size = 160 }: { size?: number }) {
       // Core flare
       ctx.beginPath();
       ctx.arc(center, center, 8, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
-      ctx.shadowColor = "#38bdf8";
+      ctx.fillStyle = "rgba(37, 99, 235, 0.85)";
+      ctx.shadowColor = "#7c5cff";
       ctx.shadowBlur = 14;
       ctx.fill();
       ctx.shadowBlur = 0;

@@ -45,15 +45,15 @@ export default function QuantumParticleCanvas({ className = "" }: QuantumParticl
     let phase = 0;
 
     // Ambient floating particles
-    const particleCount = 45;
+    const particleCount = 40;
     const particles = Array.from({ length: particleCount }).map(() => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      size: Math.random() * 2 + 0.8,
-      speedX: (Math.random() - 0.5) * 0.4,
-      speedY: (Math.random() - 0.5) * 0.4,
-      alpha: Math.random() * 0.7 + 0.2,
-      color: Math.random() > 0.5 ? "rgba(56, 189, 248, " : "rgba(168, 85, 247, ",
+      size: Math.random() * 2 + 0.9,
+      speedX: (Math.random() - 0.5) * 0.35,
+      speedY: (Math.random() - 0.5) * 0.35,
+      alpha: Math.random() * 0.32 + 0.12,
+      color: Math.random() > 0.45 ? "rgba(37, 99, 235, " : "rgba(124, 92, 255, ",
     }));
 
     const render = () => {
@@ -76,8 +76,8 @@ export default function QuantumParticleCanvas({ className = "" }: QuantumParticl
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = `${p.color}${p.alpha})`;
-        ctx.shadowColor = p.color === "rgba(56, 189, 248, " ? "#38bdf8" : "#a855f7";
-        ctx.shadowBlur = 8;
+        ctx.shadowColor = p.color === "rgba(37, 99, 235, " ? "#2563eb" : "#7c5cff";
+        ctx.shadowBlur = 5;
         ctx.fill();
         ctx.shadowBlur = 0;
       }
@@ -106,16 +106,16 @@ export default function QuantumParticleCanvas({ className = "" }: QuantumParticl
 
           const y = baseY + (r - rows / 2) * zSpacing + wave1 + wave2 + mouseLift;
 
-          // Color gradient between cyan and purple
+          // Color gradient between royal blue and electric violet
           const colRatio = (c / cols + r / rows) % 1;
-          const isCyan = colRatio < 0.55;
-          const alpha = 0.2 + rowDepthFactor * 0.6;
+          const isBlue = colRatio < 0.55;
+          const alpha = 0.1 + rowDepthFactor * 0.22;
 
           ctx.beginPath();
           ctx.arc(x, y, 1.4 * perspectiveScale, 0, Math.PI * 2);
-          ctx.fillStyle = isCyan
-            ? `rgba(56, 189, 248, ${alpha})`
-            : `rgba(168, 85, 247, ${alpha})`;
+          ctx.fillStyle = isBlue
+            ? `rgba(37, 99, 235, ${alpha})`
+            : `rgba(124, 92, 255, ${alpha})`;
           ctx.fill();
 
           // Connect with neighbor node to form fine quantum mesh
@@ -128,7 +128,7 @@ export default function QuantumParticleCanvas({ className = "" }: QuantumParticl
             ctx.beginPath();
             ctx.moveTo(prevX, prevY);
             ctx.lineTo(x, y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${alpha * 0.15})`;
+            ctx.strokeStyle = `rgba(37, 99, 235, ${alpha * 0.25})`;
             ctx.lineWidth = 0.7;
             ctx.stroke();
           }
