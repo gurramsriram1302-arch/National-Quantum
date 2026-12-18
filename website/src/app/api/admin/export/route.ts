@@ -40,7 +40,7 @@ export async function GET(req: NextRequest) {
       `"${(r.whatsappNumber || "").replace(/"/g, '""')}"`,
       `"${r.institution.replace(/"/g, '""')}"`,
       `"${r.department.replace(/"/g, '""')}"`,
-      `"${r.designation.replace(/"/g, '""')}"`,
+      `"${(r.designation || "").replace(/"/g, '""')}"`,
       `"${r.category.replace(/"/g, '""')}"`,
       `"${r.cityState.replace(/"/g, '""')}"`,
       `"${(r.areasOfInterest || "").replace(/"/g, '""')}"`,

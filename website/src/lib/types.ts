@@ -18,7 +18,7 @@ export interface Registration {
   whatsappNumber?: string;
   institution: string;
   department: string;
-  designation: string;
+  designation?: string;
   category: ParticipantCategory;
   cityState: string;
   areasOfInterest?: string;
@@ -38,7 +38,7 @@ export interface RegistrationInput {
   whatsappNumber: string;
   institution: string;
   department: string;
-  designation: string;
+  designation?: string;
   category: ParticipantCategory;
   cityState: string;
   areasOfInterest?: string;

@@ -102,13 +102,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!designation || typeof designation !== "string" || designation.trim().length < 1) {
-      return NextResponse.json(
-        { error: "Please select or enter your designation." },
-        { status: 400 }
-      );
-    }
-
     if (!category || !VALID_CATEGORIES.includes(category as ParticipantCategory)) {
       return NextResponse.json(
         { error: `Please choose a valid participant category (${VALID_CATEGORIES.join(", ")}).` },
@@ -150,7 +143,7 @@ export async function POST(req: NextRequest) {
       whatsappNumber: whatsappNumber.trim(),
       institution: institution.trim(),
       department: department.trim(),
-      designation: designation.trim(),
+      designation: typeof designation === "string" ? designation.trim() : "",
       category: parsedCategory,
       cityState: cityState.trim(),
       areasOfInterest: typeof areasOfInterest === "string" ? areasOfInterest.trim() : "",

@@ -12,7 +12,6 @@ import {
   Phone,
   Building,
   Layers,
-  Briefcase,
   Users,
   Compass,
   Crosshair,
@@ -50,17 +49,6 @@ const PARTICIPANT_CATEGORIES: ParticipantCategory[] = [
 ];
 
 const DISPLAYED_FEE_CATEGORIES = ["Students", "Faculty Members"] satisfies ParticipantCategory[];
-
-const DESIGNATIONS = [
-  "Student (UG/PG)",
-  "Research Scholar / Faculty",
-  "Postdoctoral Fellow",
-  "Scientist / R&D Researcher",
-  "Quantum Hardware Engineer",
-  "Software Engineer / Quantum Developer",
-  "Industry Executive / Manager",
-  "Other",
-];
 
 const MAX_RAW_FILE_BYTES = 8 * 1024 * 1024;
 
@@ -108,7 +96,6 @@ export default function RegistrationSection() {
     whatsappNumber: "",
     institution: "",
     department: "",
-    designation: "",
     category: "" as ParticipantCategory | "",
     cityState: "",
     areasOfInterest: "",
@@ -247,10 +234,6 @@ export default function RegistrationSection() {
       setErrorMsg("Please specify your department.");
       return;
     }
-    if (!formData.designation) {
-      setErrorMsg("Please select your designation.");
-      return;
-    }
     if (!formData.category) {
       setErrorMsg("Please select your participant category.");
       return;
@@ -304,7 +287,6 @@ export default function RegistrationSection() {
         whatsappNumber: "",
         institution: "",
         department: "",
-        designation: "",
         category: "",
         cityState: "",
         areasOfInterest: "",
@@ -734,30 +716,6 @@ export default function RegistrationSection() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* Designation Dropdown */}
-                  <div>
-                    <label className="block text-xs font-bold text-[#536581] mb-1.5">
-                      Designation <span className="text-[#2563eb]">*</span>
-                    </label>
-                    <div className="relative">
-                      <Briefcase className="w-4 h-4 text-[#8491a7] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <select
-                        name="designation"
-                        value={formData.designation}
-                        onChange={handleChange}
-                        required
-                        className="symposium-input w-full pl-10 pr-3.5 py-2.5 rounded-lg text-xs sm:text-sm cursor-pointer"
-                      >
-                        <option value="" disabled>Select designation</option>
-                        {DESIGNATIONS.map((d) => (
-                          <option key={d} value={d}>
-                            {d}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
                   {/* Participant Category Dropdown */}
                   <div>
                     <label className="block text-xs font-bold text-[#536581] mb-1.5">
@@ -781,24 +739,24 @@ export default function RegistrationSection() {
                       </select>
                     </div>
                   </div>
-                </div>
 
-                {/* City & State */}
-                <div>
-                  <label className="block text-xs font-bold text-[#536581] mb-1.5">
-                    City &amp; State <span className="text-[#2563eb]">*</span>
-                  </label>
-                  <div className="relative">
-                    <Compass className="w-4 h-4 text-[#8491a7] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="text"
-                      name="cityState"
-                      placeholder="Enter city and state"
-                      value={formData.cityState}
-                      onChange={handleChange}
-                      required
-                      className="symposium-input w-full pl-10 pr-3.5 py-2.5 rounded-lg text-xs sm:text-sm"
-                    />
+                  {/* City & State */}
+                  <div>
+                    <label className="block text-xs font-bold text-[#536581] mb-1.5">
+                      City &amp; State <span className="text-[#2563eb]">*</span>
+                    </label>
+                    <div className="relative">
+                      <Compass className="w-4 h-4 text-[#8491a7] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="text"
+                        name="cityState"
+                        placeholder="Enter city and state"
+                        value={formData.cityState}
+                        onChange={handleChange}
+                        required
+                        className="symposium-input w-full pl-10 pr-3.5 py-2.5 rounded-lg text-xs sm:text-sm"
+                      />
+                    </div>
                   </div>
                 </div>
 

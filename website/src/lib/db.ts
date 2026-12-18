@@ -189,7 +189,7 @@ export async function createRegistration(
     whatsappNumber: input.whatsappNumber.trim(),
     institution: input.institution.trim(),
     department: input.department.trim(),
-    designation: input.designation.trim(),
+    designation: input.designation?.trim() || "",
     category: input.category,
     cityState: input.cityState.trim(),
     areasOfInterest: input.areasOfInterest?.trim() || "",

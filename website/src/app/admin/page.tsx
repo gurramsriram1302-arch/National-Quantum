@@ -621,7 +621,9 @@ export default function AdminPage() {
                           </td>
                           <td className="py-3.5 px-4">
                             <span className="text-white font-medium">{r.category}</span>
-                            <div className="text-[11px] text-slate-400">{r.designation}</div>
+                            {r.designation && (
+                              <div className="text-[11px] text-slate-400">{r.designation}</div>
+                            )}
                           </td>
                           <td className="py-3.5 px-4 max-w-[200px] truncate" title={r.institution}>
                             <div className="truncate text-slate-200">{r.institution}</div>
@@ -837,7 +839,7 @@ export default function AdminPage() {
                 </div>
                 <div>
                   <span className="text-[10px] font-mono uppercase text-slate-500 block">Designation</span>
-                  <span className="font-semibold text-white">{selectedReg.designation}</span>
+                  <span className="font-semibold text-white">{selectedReg.designation || "—"}</span>
                 </div>
               </div>
 

@@ -142,19 +142,25 @@ export default function RegistrationSuccessModal({
           </div>
 
           <div className="grid grid-cols-2 gap-3.5 text-xs">
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div
+              className={`p-3 rounded-xl bg-slate-50 border border-slate-200 ${
+                registration.designation ? "" : "col-span-2"
+              }`}
+            >
               <span className="text-[10px] font-mono uppercase text-slate-500 block mb-0.5">
                 Category
               </span>
               <span className="font-semibold text-slate-900">{registration.category}</span>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <span className="text-[10px] font-mono uppercase text-slate-500 block mb-0.5">
-                Designation
-              </span>
-              <span className="font-semibold text-slate-900">{registration.designation}</span>
-            </div>
+            {registration.designation && (
+              <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <span className="text-[10px] font-mono uppercase text-slate-500 block mb-0.5">
+                  Designation
+                </span>
+                <span className="font-semibold text-slate-900">{registration.designation}</span>
+              </div>
+            )}
 
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 col-span-2">
               <span className="text-[10px] font-mono uppercase text-slate-500 block mb-0.5">
