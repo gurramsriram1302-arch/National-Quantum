@@ -29,6 +29,7 @@ import { VENUE_MAP_URL } from "@/lib/constants";
 interface RegistrationSuccessModalProps {
   registration: Registration;
   whatsappGroupUrl?: string;
+  registrationEmailSent?: boolean;
   onClose: () => void;
   onOpenAlreadyRegistered?: () => void;
 }
@@ -38,6 +39,7 @@ const emptySubscribe = () => () => {};
 export default function RegistrationSuccessModal({
   registration,
   whatsappGroupUrl,
+  registrationEmailSent,
   onClose,
   onOpenAlreadyRegistered,
 }: RegistrationSuccessModalProps) {
@@ -388,6 +390,31 @@ export default function RegistrationSuccessModal({
                   </span>
                 </div>
               </div>
+
+              {registrationEmailSent !== undefined && (
+                <div
+                  className={`rounded-xl p-3 border text-xs leading-relaxed ${
+                    registrationEmailSent
+                      ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                      : "bg-amber-50 border-amber-200 text-amber-900"
+                  }`}
+                  role="status"
+                >
+                  {registrationEmailSent ? (
+                    <p>
+                      Registration acknowledgement sent to{" "}
+                      <strong className="break-all">{registration.email}</strong>.
+                      Please check your inbox or spam folder.
+                    </p>
+                  ) : (
+                    <p>
+                      Your registration is saved, but we could not send the acknowledgement to{" "}
+                      <strong className="break-all">{registration.email}</strong>. Please check
+                      the address and contact the organising team if you do not receive it.
+                    </p>
+                  )}
+                </div>
+              )}
 
               {/* Explanation */}
               <div

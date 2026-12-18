@@ -50,14 +50,12 @@ const PARTICIPANT_CATEGORIES: ParticipantCategory[] = [
   "Other Participants",
 ];
 
+const DISPLAYED_FEE_CATEGORIES = ["Students", "Faculty Members"] satisfies ParticipantCategory[];
+
 const DESIGNATIONS = [
-  "Student (UG / B.Tech / B.Sc)",
-  "Student (PG / M.Tech / M.Sc)",
-  "Research Scholar / PhD Candidate",
+  "Student (UG/PG)",
+  "Research Scholar / Faculty",
   "Postdoctoral Fellow",
-  "Assistant Professor",
-  "Associate Professor",
-  "Professor / Head of Department",
   "Scientist / R&D Researcher",
   "Quantum Hardware Engineer",
   "Software Engineer / Quantum Developer",
@@ -132,6 +130,7 @@ export default function RegistrationSection() {
   const [showAlreadyRegisteredCta, setShowAlreadyRegisteredCta] = useState(false);
   const [registeredItem, setRegisteredItem] = useState<Registration | null>(null);
   const [whatsappUrl, setWhatsappUrl] = useState<string | undefined>(undefined);
+  const [registrationEmailSent, setRegistrationEmailSent] = useState<boolean | undefined>(undefined);
 
   const formCardRef = useRef<HTMLDivElement | null>(null);
 
@@ -297,6 +296,7 @@ export default function RegistrationSection() {
 
       setRegisteredItem(data.registration);
       setWhatsappUrl(data.whatsappGroupUrl);
+      setRegistrationEmailSent(Boolean(data.emailSent));
       // Reset form
       setFormData({
         fullName: "",
@@ -353,6 +353,7 @@ export default function RegistrationSection() {
 
       setRegisteredItem(data.registration);
       setWhatsappUrl(data.whatsappGroupUrl);
+      setRegistrationEmailSent(undefined);
     } catch (err: unknown) {
       if (err instanceof Error) {
         setErrorMsg(err.message);
@@ -427,7 +428,7 @@ export default function RegistrationSection() {
               </div>
 
               <div className="space-y-1.5 text-xs mb-3">
-                {PARTICIPANT_CATEGORIES.map((cat) => (
+                {DISPLAYED_FEE_CATEGORIES.map((cat) => (
                   <div
                     key={cat}
                     className="flex items-center justify-between py-1.5 border-b border-[#edf1f8] last:border-b-0"
@@ -1100,6 +1101,7 @@ export default function RegistrationSection() {
         <RegistrationSuccessModal
           registration={registeredItem}
           whatsappGroupUrl={whatsappUrl}
+          registrationEmailSent={registrationEmailSent}
           onClose={() => setRegisteredItem(null)}
           onOpenAlreadyRegistered={() => {
             const emailToPrefill = registeredItem.email;

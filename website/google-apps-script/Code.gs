@@ -4,13 +4,17 @@
  * SETUP (Takes ~2 minutes):
  * 1. Create a new Google Sheet (e.g., "NSQC 2026 Registrations").
  * 2. Open Extensions -> Apps Script.
- * 3. Delete any code in Code.gs and paste this entire file.
- * 4. (Optional) Set SHARED_SECRET below to match GOOGLE_SHEETS_SECRET in .env.local.
- * 5. Click Deploy -> New deployment -> Select type: "Web app".
+ * 3. Enable "Show appsscript.json manifest file in editor" in Project Settings,
+ *    then copy appsscript.json from this folder into the Apps Script manifest.
+ * 4. Delete any code in Code.gs and paste this entire file.
+ * 5. (Optional) Set SHARED_SECRET below to match GOOGLE_SHEETS_SECRET in .env.local.
+ * 6. Run authorizeRequiredServices from the editor once and approve the requested Sheets, Drive, and
+ *    email permissions. Drive access is required to save payment screenshots.
+ * 7. Click Deploy -> Manage deployments -> Edit the web app deployment.
  *    - Execute as: "Me"
  *    - Who has access: "Anyone"
- * 6. Click Deploy, authorize permissions, and copy the Web App URL (ends with /exec).
- * 7. Paste that URL into GOOGLE_SHEETS_WEBHOOK_URL in .env.local (and Vercel Env Vars).
+ * 8. Select "New version", deploy, and keep the Web App URL (ends with /exec).
+ * 9. Paste that URL into GOOGLE_SHEETS_WEBHOOK_URL in .env.local (and Vercel Env Vars).
  */
 
 var SHEET_NAME = "Registrations";
@@ -147,6 +151,12 @@ function doGet() {
     service: "NSQC 2026 Google Sheets Webhook",
     status: "online"
   });
+}
+
+function authorizeRequiredServices() {
+  SpreadsheetApp.getActiveSpreadsheet().getId();
+  DriveApp.getRootFolder().getName();
+  MailApp.getRemainingDailyQuota();
 }
 
 function doPost(e) {

@@ -6,11 +6,11 @@ export const VENUE_MAP_URL = "https://maps.app.goo.gl/sNcvahjejCses19b8";
 export const DEFAULT_UPI_ID = "nsqc2026.demo@upi";
 export const DEFAULT_UPI_PAYEE_NAME = "Vignan NSQC 2026";
 
-// Placeholder category-wise registration fees (INR) — update when confirmed by organising faculty
+// Category-wise registration fees in INR
 export const PARTICIPANT_FEES: Record<ParticipantCategory, number> = {
-  Students: 300,
+  Students: 100,
   "Research Scholars": 500,
-  "Faculty Members": 800,
+  "Faculty Members": 200,
   "Industry Professionals": 1500,
   "Other Participants": 500,
 };

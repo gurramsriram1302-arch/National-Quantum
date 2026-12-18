@@ -127,12 +127,70 @@ function buildConfirmationEmailContent(registration: Registration) {
   return { subject, textBody, htmlBody };
 }
 
-/**
- * Sends a registration confirmation email via SMTP (if configured) or Google Apps Script MailApp.
- */
-export async function sendConfirmationEmail(registration: Registration): Promise<SendEmailResult> {
-  const { subject, textBody, htmlBody } = buildConfirmationEmailContent(registration);
+function buildRegistrationReceivedEmailContent(registration: Registration) {
+  const subject = `Registration Received – ${registration.registrationId} | NSQC 2026`;
+  const safeName = escapeHtml(registration.fullName);
+  const safeRegId = escapeHtml(registration.registrationId);
+  const safeCategory = escapeHtml(registration.category);
 
+  const textBody = [
+    `Dear ${registration.fullName},`,
+    "",
+    "We have received your registration for the National Symposium on Quantum Computing, Applications and Algorithms (NSQC 2026).",
+    "",
+    `Delegate ID: ${registration.registrationId}`,
+    `Category: ${registration.category}`,
+    "Payment status: Pending verification",
+    "",
+    "The organising team will verify your payment details. We will send another email after your registration is confirmed.",
+    "",
+    "Event Dates: 28–29 December 2026",
+    "Venue: Vignan's Foundation for Science, Technology & Research, Vadlamudi, Guntur, Andhra Pradesh",
+    "",
+    "Warm regards,",
+    "Organising Committee – NSQC 2026",
+    "Vignan's Foundation for Science, Technology & Research",
+  ].join("\n");
+
+  const htmlBody = `
+    <div style="font-family: Arial, Helvetica, sans-serif; background-color: #f4f7ff; color: #14264d; padding: 24px;">
+      <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border: 1px solid #dce6f7; border-radius: 16px; overflow: hidden;">
+        <div style="background: #0b1f4d; padding: 24px;">
+          <p style="margin: 0; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #93c5fd;">
+            Vignan's Foundation for Science, Technology &amp; Research
+          </p>
+          <h1 style="margin: 8px 0 4px; font-size: 20px; color: #ffffff;">Registration Received – NSQC 2026</h1>
+          <p style="margin: 0; font-size: 13px; color: #dbeafe;">National Symposium on Quantum Computing, Applications and Algorithms</p>
+        </div>
+        <div style="padding: 24px; font-size: 14px; line-height: 1.6;">
+          <p style="margin-top: 0;">Dear <strong>${safeName}</strong>,</p>
+          <p>We have received your registration. The organising team will verify your payment details; your registration is not yet confirmed.</p>
+          <div style="background: #f4f7ff; border: 1px solid #dce6f7; border-radius: 12px; padding: 16px; margin: 20px 0;">
+            <p style="margin: 0 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #2563eb;">Registration Details</p>
+            <p style="margin: 4px 0;"><strong>Delegate ID:</strong> <span style="color: #2563eb; font-family: monospace;">${safeRegId}</span></p>
+            <p style="margin: 4px 0;"><strong>Category:</strong> ${safeCategory}</p>
+            <p style="margin: 4px 0;"><strong>Payment status:</strong> Pending verification</p>
+          </div>
+          <p>We will send another email to this address after your registration is confirmed.</p>
+          <p><strong>Event Dates:</strong> 28–29 December 2026<br/>
+          <strong>Venue:</strong> Vignan's Foundation for Science, Technology &amp; Research, Vadlamudi, Guntur, Andhra Pradesh</p>
+          <p style="margin-bottom: 0;">Warm regards,<br/>Organising Committee – NSQC 2026</p>
+        </div>
+      </div>
+    </div>`;
+
+  return { subject, textBody, htmlBody };
+}
+
+/**
+ * Sends email via SMTP (if configured) or Google Apps Script MailApp.
+ */
+async function sendEmailMessage(
+  to: string,
+  subject: string,
+  textBody: string,
+  htmlBody: string
+): Promise<SendEmailResult> {
   const smtpUser = process.env.SMTP_USER?.trim();
   const smtpPass = process.env.SMTP_PASS?.trim();
   const smtpHost = process.env.SMTP_HOST?.trim() || "smtp.gmail.com";
@@ -153,7 +211,7 @@ export async function sendConfirmationEmail(registration: Registration): Promise
       const fromEmail = process.env.FROM_EMAIL?.trim() || smtpUser;
       await transporter.sendMail({
         from: `"Vignan NSQC 2026" <${fromEmail}>`,
-        to: registration.email,
+        to,
         subject,
         text: textBody,
         html: htmlBody
@@ -170,7 +228,7 @@ export async function sendConfirmationEmail(registration: Registration): Promise
 
   if (isGoogleSheetsEnabled()) {
     const fallbackRes = await sendEmailViaGoogleSheets(
-      registration.email,
+      to,
       subject,
       textBody,
       htmlBody
@@ -185,4 +243,16 @@ export async function sendConfirmationEmail(registration: Registration): Promise
     sent: false,
     error: "No email provider configured (set SMTP_USER/SMTP_PASS in .env or connect Google Apps Script)."
   };
+}
+
+export async function sendRegistrationReceivedEmail(
+  registration: Registration
+): Promise<SendEmailResult> {
+  const { subject, textBody, htmlBody } = buildRegistrationReceivedEmailContent(registration);
+  return sendEmailMessage(registration.email, subject, textBody, htmlBody);
+}
+
+export async function sendConfirmationEmail(registration: Registration): Promise<SendEmailResult> {
+  const { subject, textBody, htmlBody } = buildConfirmationEmailContent(registration);
+  return sendEmailMessage(registration.email, subject, textBody, htmlBody);
 }

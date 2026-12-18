@@ -155,7 +155,7 @@ const CONVENERS: Convener[] = [
   },
   {
     id: "rajesh",
-    role: "Co-Convener",
+    role: "Convener",
     name: "Dr T.R.RAJESH",
     designation: "Associate Professor",
     imageSrc: "/images/leadership/tr-rajesh.png",
@@ -387,32 +387,62 @@ export default function SpeakersSection() {
             <span className="mt-2.5 h-1 w-12 rounded-full bg-[#2563eb]" />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-            {CONVENERS.map((convener) => (
-              <article
-                key={convener.id}
-                className="symposium-card-hover rounded-2xl p-5 sm:p-6 flex flex-col items-center text-center border border-[#e5ebf7] bg-[#f9fbff] group"
-              >
-                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-[#dce6f7] shadow-sm bg-white">
-                  <Image
-                    src={convener.imageSrc}
-                    alt={convener.name}
-                    width={256}
-                    height={256}
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <p className="mt-4 text-xs font-mono font-bold uppercase tracking-wider text-[#2563eb]">
-                  {convener.role}
-                </p>
-                <h4 className="font-display mt-1 text-base sm:text-lg font-bold text-[#0b1f4d] tracking-tight">
-                  {convener.name}
-                </h4>
-                <p className="mt-1 text-sm text-[#687894]">
-                  {convener.designation}
-                </p>
-              </article>
-            ))}
+          <div className="flex flex-col gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto w-full gap-4 sm:gap-5">
+              {CONVENERS.filter((convener) => convener.role === "Convener").map((convener) => (
+                <article
+                  key={convener.id}
+                  className="symposium-card-hover rounded-2xl p-5 sm:p-6 flex flex-col items-center text-center border border-[#e5ebf7] bg-[#f9fbff] group"
+                >
+                  <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-[#dce6f7] shadow-sm bg-white">
+                    <Image
+                      src={convener.imageSrc}
+                      alt={convener.name}
+                      width={256}
+                      height={256}
+                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <p className="mt-4 text-xs font-mono font-bold uppercase tracking-wider text-[#2563eb]">
+                    {convener.role}
+                  </p>
+                  <h4 className="font-display mt-1 text-base sm:text-lg font-bold text-[#0b1f4d] tracking-tight">
+                    {convener.name}
+                  </h4>
+                  <p className="mt-1 text-sm text-[#687894]">
+                    {convener.designation}
+                  </p>
+                </article>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              {CONVENERS.filter((convener) => convener.role === "Co-Convener").map((convener) => (
+                <article
+                  key={convener.id}
+                  className="symposium-card-hover rounded-2xl p-5 sm:p-6 flex flex-col items-center text-center border border-[#e5ebf7] bg-[#f9fbff] group"
+                >
+                  <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-[#dce6f7] shadow-sm bg-white">
+                    <Image
+                      src={convener.imageSrc}
+                      alt={convener.name}
+                      width={256}
+                      height={256}
+                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <p className="mt-4 text-xs font-mono font-bold uppercase tracking-wider text-[#2563eb]">
+                    {convener.role}
+                  </p>
+                  <h4 className="font-display mt-1 text-base sm:text-lg font-bold text-[#0b1f4d] tracking-tight">
+                    {convener.name}
+                  </h4>
+                  <p className="mt-1 text-sm text-[#687894]">
+                    {convener.designation}
+                  </p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       </div>

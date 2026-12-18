@@ -48,6 +48,7 @@ The website and admin portal are currently live and running locally:
   - Real-time client-side and server-side validation.
   - Duplicate registration rejection.
   - Instant generation of unique Delegate ID (e.g., `NSQC-2026-XXXX`).
+  - Registration-received email sent to the address provided by the participant; payment confirmation is emailed after admin verification.
   - Confetti celebration and digital delegate pass with printable view.
 - **H. Contact & FAQs:** Slide 4 / Image 4 reference. Official helpdesk card (`quantum2026@vignan.ac.in`), telephone helpline placeholder, university address, and 6-question interactive FAQ accordion.
 
@@ -163,6 +164,6 @@ As per prompt instructions, the following items have been given appropriate conf
 1. **Speaker Profiles:** Currently configured with "To Be Announced" categories (Keynote, Plenary, Invited, Chief Guest, Panelists). Names, photos, designations, and affiliations should be updated via the admin portal once signed off.
 2. **Detailed Schedule:** Day 1 & Day 2 contain marked indicative sessions. Detailed talk titles and speaker assignments to be confirmed by the Technical Program Committee.
 3. **Paper & Abstract Submission Workflow:** Call-for-papers guidelines, manuscript submission portal (e.g. Microsoft CMT or EasyChair), template LaTeX/Word files, and review dates are marked as "Details To Be Announced".
-4. **Registration Fee:** Currently noted as expected to be FREE for verified delegates, pending official university ratification.
+4. **Registration Fee:** Students ₹100 and Faculty Members ₹200; other category fees remain as configured.
 5. **Helpline Extension Number:** Telephone listed as `+91 - 863 - 2345 678 (Ext. to be updated)`.
 6. **Official Social Media Handles:** Omitted in accordance with guidelines until verified university links are provided.

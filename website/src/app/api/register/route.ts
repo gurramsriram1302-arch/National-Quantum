@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createRegistration } from "@/lib/db";
 import { getFeeForCategory } from "@/lib/constants";
+import { sendRegistrationReceivedEmail } from "@/lib/email";
 import { RegistrationInput, ParticipantCategory } from "@/lib/types";
 
 const VALID_CATEGORIES: ParticipantCategory[] = [
@@ -179,12 +180,28 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    let emailSent = false;
+    let emailError: string | undefined;
+    try {
+      const emailResult = await sendRegistrationReceivedEmail(result.registration);
+      emailSent = emailResult.sent;
+      emailError = emailResult.error;
+      if (!emailSent) {
+        console.error("Registration acknowledgement email failed:", emailError);
+      }
+    } catch (emailErr) {
+      emailError = emailErr instanceof Error ? emailErr.message : "Email delivery failed.";
+      console.error("Registration acknowledgement email failed:", emailError);
+    }
+
     // Do NOT expose WhatsApp group invite until Admin verifies UTR & sets status to Confirmed
     return NextResponse.json(
       {
         message:
           "Registration and UTR submitted! Once verified by our team, you can unlock your pass & WhatsApp group.",
-        registration: result.registration
+        registration: result.registration,
+        emailSent,
+        emailError
       },
       { status: 201 }
     );
