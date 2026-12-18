@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { QRCodeSVG } from "qrcode.react";
 import {
   UserPlus,
   Calendar,
@@ -852,14 +851,13 @@ export default function RegistrationSection() {
                     </div>
                   ) : (
                     <div className="flex flex-col sm:flex-row items-center gap-4 p-3.5 rounded-xl bg-white border border-[#dce6f7]">
-                      {/* Dynamic UPI QR Code */}
+                      {/* Official Payment UPI QR Code */}
                       <div className="p-2.5 rounded-xl bg-white border border-[#e5ebf7] shadow-xs flex-shrink-0 flex flex-col items-center">
-                        <QRCodeSVG
-                          value={upiUri}
-                          size={124}
-                          level="M"
-                          bgColor="#ffffff"
-                          fgColor="#0b1f4d"
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src="/images/payment-qr.png"
+                          alt="VFSTR-MISCELLANEOUS Official UPI Payment QR Code"
+                          className="w-[124px] h-[124px] object-contain"
                         />
                         <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-[#0b1f4d] mt-1">
                           ₹{selectedFee} • UPI QR

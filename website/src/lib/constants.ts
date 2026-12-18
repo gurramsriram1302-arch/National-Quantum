@@ -2,9 +2,9 @@ import type { ParticipantCategory } from "./types";
 
 export const VENUE_MAP_URL = "https://maps.app.goo.gl/sNcvahjejCses19b8";
 
-// Dummy UPI placeholders — replace via NEXT_PUBLIC_UPI_ID & NEXT_PUBLIC_UPI_PAYEE_NAME in .env
-export const DEFAULT_UPI_ID = "nsqc2026.demo@upi";
-export const DEFAULT_UPI_PAYEE_NAME = "Vignan NSQC 2026";
+// Official university UPI payment defaults — can be overridden via NEXT_PUBLIC_UPI_ID & NEXT_PUBLIC_UPI_PAYEE_NAME
+export const DEFAULT_UPI_ID = "0195009300027226@PUNB0019500.ifsc.npci";
+export const DEFAULT_UPI_PAYEE_NAME = "VFSTR-MISCELLANEOUS";
 
 // Category-wise registration fees in INR
 export const PARTICIPANT_FEES: Record<ParticipantCategory, number> = {
@@ -20,9 +20,13 @@ export function getFeeForCategory(category: ParticipantCategory): number {
 }
 
 export function getUpiConfig() {
-  const upiId = process.env.NEXT_PUBLIC_UPI_ID?.trim() || DEFAULT_UPI_ID;
-  const payeeName = process.env.NEXT_PUBLIC_UPI_PAYEE_NAME?.trim() || DEFAULT_UPI_PAYEE_NAME;
-  const isDemo = upiId === DEFAULT_UPI_ID || upiId.includes("demo");
+  const envUpiId = process.env.NEXT_PUBLIC_UPI_ID?.trim();
+  const isCustomRealId = Boolean(envUpiId && !envUpiId.includes("demo"));
+  const upiId = isCustomRealId ? envUpiId! : DEFAULT_UPI_ID;
+  const envPayeeName = process.env.NEXT_PUBLIC_UPI_PAYEE_NAME?.trim();
+  const payeeName =
+    isCustomRealId && envPayeeName ? envPayeeName : DEFAULT_UPI_PAYEE_NAME;
+  const isDemo = upiId.includes("demo");
   return { upiId, payeeName, isDemo };
 }
 
