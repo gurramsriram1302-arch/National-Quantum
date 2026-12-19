@@ -22,10 +22,6 @@ const FAQ_ITEMS = [
     a: "Yes. Registration fee details for each participant category are being finalised by the university and will be announced shortly. No online payment is collected on this form at this stage; payment details will be shared on this website and with registered participants."
   },
   {
-    q: "Is there any paper or abstract submission?",
-    a: "No. There is no paper or abstract submission for this symposium. Registration covers full participation in keynote talks, technical sessions, and interactive discussions across both days."
-  },
-  {
     q: "How will I receive my registration confirmation?",
     a: "Upon submitting the registration form, you immediately receive a verified Delegate Registration ID (e.g. NSQC-2026-XXXX) and a digital pass card that you can download or print. If automated email service is enabled, a confirmation email will also be dispatched."
   },
@@ -130,12 +126,20 @@ export default function ContactFaqSection() {
                     <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#8491a7] block">
                       Telephone Helpline
                     </span>
-                    <span className="text-sm font-bold text-[#0b1f4d]">
-                      +91 - 863 - 2345 678{" "}
-                      <span className="text-xs text-[#687894] font-normal">
-                        (Ext. to be updated)
-                      </span>
-                    </span>
+                    <div className="flex flex-col text-sm font-bold">
+                      <a
+                        href="tel:+918341985453"
+                        className="text-[#0b1f4d] hover:text-[#2563eb] transition-colors"
+                      >
+                        +91 83419 85453
+                      </a>
+                      <a
+                        href="tel:+919676560542"
+                        className="text-[#0b1f4d] hover:text-[#2563eb] transition-colors"
+                      >
+                        +91 96765 60542
+                      </a>
+                    </div>
                   </div>
                 </div>
 

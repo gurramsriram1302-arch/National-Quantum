@@ -435,14 +435,6 @@ export default function RegistrationSection() {
               </p>
             </div>
 
-            {/* No Paper / Abstract Submission Notice */}
-            <div className="p-4 rounded-xl bg-white border border-[#e2eaf8] text-xs text-[#687894] leading-relaxed">
-              <strong className="text-[#0b1f4d] block mb-1">
-                Paper &amp; Abstract Submissions:
-              </strong>
-              There is <strong className="text-[#0b1f4d]">no paper or abstract submission</strong> for this symposium. Registration is for participant attendance across all technical sessions and talks.
-            </div>
-
             {/* Accommodation Not Provided Notice */}
             <div className="p-4 rounded-xl bg-[#fff8ed] border border-[#f5e1bf] text-xs text-[#7c5313] leading-relaxed flex items-start gap-2.5">
               <AlertCircle className="w-4 h-4 text-[#c68b2e] mt-0.5 flex-shrink-0" />
