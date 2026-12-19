@@ -9,10 +9,10 @@ export const DEFAULT_UPI_PAYEE_NAME = "VFSTR-MISCELLANEOUS";
 // Category-wise registration fees in INR
 export const PARTICIPANT_FEES: Record<ParticipantCategory, number> = {
   Students: 100,
-  "Research Scholars": 500,
+  "Research Scholars": 200,
   "Faculty Members": 200,
-  "Industry Professionals": 1500,
-  "Other Participants": 500,
+  "Industry Professionals": 200,
+  "Other Participants": 200,
 };
 
 export function getFeeForCategory(category: ParticipantCategory): number {

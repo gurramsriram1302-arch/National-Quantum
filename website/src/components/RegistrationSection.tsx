@@ -48,7 +48,7 @@ const PARTICIPANT_CATEGORIES: ParticipantCategory[] = [
   "Other Participants",
 ];
 
-const DISPLAYED_FEE_CATEGORIES = ["Students", "Faculty Members"] satisfies ParticipantCategory[];
+const DISPLAYED_FEE_CATEGORIES = PARTICIPANT_CATEGORIES;
 
 const MAX_RAW_FILE_BYTES = 8 * 1024 * 1024;
 

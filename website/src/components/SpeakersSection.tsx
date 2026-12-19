@@ -3,7 +3,6 @@
 import React from "react";
 import Image from "next/image";
 import {
-  Sparkles,
   CheckCircle2,
   Building2,
 } from "lucide-react";
@@ -23,39 +22,39 @@ interface ConfirmedSpeaker {
 
 const CONFIRMED_SPEAKERS: ConfirmedSpeaker[] = [
   {
-    id: "kapil-kumar-soni",
-    name: "Dr. Kapil Kumar Soni",
-    designation: "Assistant Professor, Dept. of IT",
-    affiliation: "NIT, Raipur",
-    roleLabel: "Resource Person",
-    imageSrc: "/images/speakers/dr-kapil-kumar-soni.jpg",
-    accent: "cyan",
-  },
-  {
-    id: "kumar-gautam",
-    name: "Dr. Kumar Gautam",
-    designation: "Founder CEO, QRACE and Egreen Quanta",
-    affiliation: "RMoC (AIM–NITI Aayog)",
-    roleLabel: "Resource Person",
-    imageSrc: "/images/speakers/dr-kumar-gautam.png",
-    accent: "purple",
-  },
-  {
     id: "ravi-a",
-    name: "Dr. Ravi A",
+    name: "Dr Ravi",
     designation: "HoD - ECE, School of Engineering & Technology",
     affiliation: "MANUU, Darbhanga",
-    roleLabel: "Resource Person",
+    roleLabel: "Speaker",
     imageSrc: "/images/speakers/dr-ravi-a.jpg",
     accent: "cyan",
   },
   {
+    id: "kapil-kumar-soni",
+    name: "Kapil kumar",
+    designation: "Assistant Professor, Dept. of IT",
+    affiliation: "NIT, Raipur",
+    roleLabel: "Speaker",
+    imageSrc: "/images/speakers/dr-kapil-kumar-soni.jpg",
+    accent: "cyan",
+  },
+  {
     id: "gv-eswara-rao",
-    name: "Dr. G.V. Eswara Rao",
+    name: "G.V Eshwar Rao",
     designation: "Assistant Professor",
     specialization: "Quantum Machine Learning, Medical Imaging, Computer Vision & AI",
-    roleLabel: "Resource Person",
+    roleLabel: "Speaker",
     imageSrc: "/images/speakers/dr-gv-eswara-rao.jpg",
+    accent: "purple",
+  },
+  {
+    id: "kumar-gautam",
+    name: "Dr.Kumar Gautam",
+    designation: "Founder CEO, QRACE and Egreen Quanta",
+    affiliation: "RMoC (AIM–NITI Aayog)",
+    roleLabel: "Speaker",
+    imageSrc: "/images/speakers/dr-kumar-gautam.png",
     accent: "purple",
   },
 ];
@@ -219,16 +218,13 @@ export default function SpeakersSection() {
           </div>
         </div>
 
-        {/* Confirmed Resource Persons & Speakers Showcase */}
+        {/* Confirmed Speakers Showcase */}
         <div className="mb-14">
-          <div className="flex flex-wrap items-center justify-center gap-2.5 mb-7">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#eaf8f3] border border-[#cbead9] text-[#27a78a] text-xs font-mono font-bold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5 text-[#27a78a]" />
-              <span>Confirmed Resource Persons</span>
-            </span>
-            <span className="text-xs font-mono text-[#687894]">
-              • More speakers yet to be announced
-            </span>
+          <div className="flex flex-col items-center mb-7">
+            <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0b1f4d] text-center">
+              Speakers
+            </h3>
+            <span className="mt-2.5 h-1 w-12 rounded-full bg-[#2563eb]" />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto">
