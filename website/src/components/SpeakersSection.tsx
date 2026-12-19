@@ -43,6 +43,7 @@ const CONFIRMED_SPEAKERS: ConfirmedSpeaker[] = [
     id: "gv-eswara-rao",
     name: "G.V Eshwar Rao",
     designation: "Assistant Professor",
+    affiliation: "TIET, Punjab",
     specialization: "Quantum Machine Learning, Medical Imaging, Computer Vision & AI",
     roleLabel: "Speaker",
     imageSrc: "/images/speakers/dr-gv-eswara-rao.jpg",
