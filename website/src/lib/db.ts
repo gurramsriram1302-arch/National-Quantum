@@ -16,9 +16,9 @@ const ANNOUNCEMENTS_FILE = path.join(DATA_DIR, "announcements.json");
 const DEFAULT_ANNOUNCEMENTS: Announcement[] = [
   {
     id: "ann-1",
-    title: "Important Update",
+    title: "Paper Presentation",
     message:
-      "The symposium dates have been updated to 28–29 December 2026. Online registration is now open.",
+      "All paper presentation participants must follow the designated NSQCAA-2026 PPT format.",
     type: "info",
     isActive: true,
     createdAt: "2026-11-15T00:00:00Z"

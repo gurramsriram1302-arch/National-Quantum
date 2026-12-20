@@ -10,6 +10,10 @@ interface CompetitionCard {
   imageSrc: string;
   imageAlt: string;
   announcement?: string;
+  announcementLink?: {
+    href: string;
+    label: string;
+  };
   participation: string;
   participationIcon: React.ComponentType<{ className?: string }>;
   prizes: {
@@ -24,7 +28,11 @@ const COMPETITIONS: CompetitionCard[] = [
     icon: Presentation,
     imageSrc: "/images/competitions/paper-presentation.jpg",
     imageAlt: "Presenter speaking at a lectern with a projected slide",
-    announcement: "The paper presentation template will be shared soon.",
+    announcement: "All paper presentation participants must follow this exact format.",
+    announcementLink: {
+      href: "/NSQCAA-2026-Paper-Presentation-Template.pptx",
+      label: "Download the NSQCAA-2026 presentation template",
+    },
     participation: "Team: 2-3",
     participationIcon: Users,
     prizes: [
@@ -191,6 +199,15 @@ export default function HeroFeatureCards() {
                 <p className="mt-1 text-xs text-[#687894]">
                   {competition.announcement}
                 </p>
+                {competition.announcementLink && (
+                  <a
+                    href={competition.announcementLink.href}
+                    download
+                    className="mt-2 inline-flex text-xs font-semibold text-[#2563eb] hover:text-[#1d4ed8]"
+                  >
+                    {competition.announcementLink.label} <span aria-hidden="true" className="ml-1">↓</span>
+                  </a>
+                )}
               </article>
             ))}
           </div>

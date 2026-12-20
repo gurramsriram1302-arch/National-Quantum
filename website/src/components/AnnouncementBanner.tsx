@@ -7,8 +7,8 @@ import { Announcement } from "@/lib/types";
 export default function AnnouncementBanner() {
   const [announcement, setAnnouncement] = useState<Announcement | null>({
     id: "ann-default",
-    title: "Official Update",
-    message: "Symposium dates confirmed for 28–29 December 2026. Online registration is now open.",
+    title: "Paper Presentation",
+    message: "All paper presentation participants must follow the designated NSQCAA-2026 PPT format.",
     type: "info",
     isActive: true,
     createdAt: "2026-11-15T00:00:00Z",
@@ -47,11 +47,22 @@ export default function AnnouncementBanner() {
             {announcement.message}
           </span>
           <a
-            href="#registration"
+            href={
+              announcement.title === "Paper Presentation"
+                ? "/NSQCAA-2026-Paper-Presentation-Template.pptx"
+                : "#registration"
+            }
+            download={announcement.title === "Paper Presentation" || undefined}
             className="text-[#2563eb] hover:text-[#1d4ed8] font-semibold inline-flex items-center gap-0.5 ml-1 transition-colors"
           >
-            <span>Registration details</span>
-            <span aria-hidden="true">↗</span>
+            <span>
+              {announcement.title === "Paper Presentation"
+                ? "Download template"
+                : "Registration details"}
+            </span>
+            <span aria-hidden="true">
+              {announcement.title === "Paper Presentation" ? "↓" : "↗"}
+            </span>
           </a>
         </div>
 

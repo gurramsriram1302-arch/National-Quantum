@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": "reg-1797600791167-rhn3q",
+    "registrationId": "NSQC-2026-2202",
+    "fullName": "Kintali Karteek",
+    "email": "kintalikarteek08@gmail.com",
+    "mobileNumber": "6372713938",
+    "whatsappNumber": "6372713938",
+    "institution": "Vignan University of Technology",
+    "department": "CSE",
+    "designation": "Student (UG / B.Tech / B.Sc)",
+    "category": "Students",
+    "cityState": "Rayagada and Odisha",
+    "areasOfInterest": "",
+    "utrNumber": "48158148148",
+    "paymentAmount": 300,
+    "paymentScreenshotUrl": "/uploads/payments/NSQC-2026-2202.jpg",
+    "paymentStatus": "Pending Verification",
+    "status": "Pending",
+    "createdAt": "2026-12-18T13:33:11.167Z"
+  }
+]
