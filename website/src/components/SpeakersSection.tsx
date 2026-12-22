@@ -25,7 +25,7 @@ const CONFIRMED_SPEAKERS: ConfirmedSpeaker[] = [
     id: "ravi-a",
     name: "Dr Ravi",
     designation: "HoD - ECE, School of Engineering & Technology",
-    affiliation: "MANUU, Darbhanga",
+    affiliation: "MANU-CENTRAL UNIVERSITY,\nDarbhanga",
     roleLabel: "Speaker",
     imageSrc: "/images/speakers/dr-ravi-a.jpg",
     accent: "cyan",
@@ -295,13 +295,15 @@ export default function SpeakersSection() {
                     {speaker.designation}
                   </p>
                   {speaker.affiliation && (
-                    <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#f4f7ff] border border-[#e5ebf7] text-xs font-semibold text-[#14264d] relative z-10">
+                    <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#f4f7ff] border border-[#e5ebf7] text-xs font-semibold text-[#14264d] relative z-10">
                       <Building2
                         className={`w-3.5 h-3.5 flex-shrink-0 ${
                           isBlue ? "text-[#2563eb]" : "text-[#7c5cff]"
                         }`}
                       />
-                      <span>{speaker.affiliation}</span>
+                      <span className="whitespace-pre-line leading-snug text-center">
+                        {speaker.affiliation}
+                      </span>
                     </div>
                   )}
                   {speaker.specialization && (
